@@ -1,0 +1,615 @@
+import AppKit
+import AVFAudio
+import Combine
+import UniformTypeIdentifiers
+
+public final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let settings: AppSettings
+    private let model: AppModel
+
+    private let mic = MicController()
+    private let watcher = MicUsageWatcher()
+    private let callStream = CallStream()
+    private let statusItem = MenuBarController()
+    private let onboardingWindow = OnboardingWindowController()
+    private let settingsWindow = SettingsWindowController()
+    private let hotKey = HotKey()
+    private let crashGuard = CrashGuard()
+    private let discord = DiscordRPCClient()
+
+    private var cancellables = Set<AnyCancellable>()
+    private var pollTimer: Timer?
+    /// Programmatic AVAudioApplication mute changes produce stem-handler
+    /// callbacks; ignore those echoes so they don't toggle the mic again.
+    private var ignoreStemEventsUntil = Date.distantPast
+    private var workspaceObservers: [NSObjectProtocol] = []
+    private var terminating = false
+    private var didShowPermissionAlert = false
+
+    public override init() {
+        let settings = AppSettings.shared
+        self.settings = settings
+        self.model = AppModel(settings: settings)
+        super.init()
+    }
+
+    // MARK: - Launch
+
+    public func applicationDidFinishLaunching(_ notification: Notification) {
+        settings.launchAtLogin = LoginItem.isEnabled
+
+        configureCallbacks()
+        crashGuard.begin(mic: mic)
+        crashGuard.installSignalHandlers { [weak self] in
+            self?.finish()
+            exit(0)
+        }
+
+        statusItem.setup(model: model, settings: settings)
+        configureSettingsObservers()
+        registerStemGesture()
+        // On a fresh install the guide explains the permission before macOS
+        // shows the system prompt, so we only query the current state here.
+        if settings.onboardingCompleted {
+            requestMicrophonePermission()
+        } else {
+            refreshPermissionStatus()
+        }
+
+        watcher.ignoredBundleIDsProvider = { [weak settings] in
+            settings?.ignoredBundleIDs ?? []
+        }
+        watcher.start()
+        if watcher.othersUsingMic {
+            callStream.start()
+        }
+
+        configureHotKey(settings.hotkeyEnabled)
+        installWorkspaceObservers()
+        startPollTimer()
+        refreshUI()
+
+        // On a brand-new install the guide drives the Discord authorization,
+        // so we don't surprise the user with a modal before they read anything.
+        if !settings.onboardingCompleted, settings.storedDiscordToken == nil {
+            model.discordState = .disabled
+        } else {
+            startDiscordIfNeeded()
+        }
+        showOnboardingIfNeeded()
+    }
+
+    public func applicationWillTerminate(_ notification: Notification) {
+        finish()
+    }
+
+    public func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        false
+    }
+
+    public func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
+        true
+    }
+
+    // MARK: - Wiring
+
+    private func configureCallbacks() {
+        statusItem.onToggle = { [weak self] in self?.toggleMute() }
+        statusItem.onSettings = { [weak self] in self?.showSettings() }
+        statusItem.onShowSetup = { [weak self] in self?.showOnboarding() }
+        statusItem.onToggleLogin = { [weak self] in self?.toggleLoginItem() }
+        statusItem.onCopyDiagnostics = { [weak self] in self?.copyDiagnostics() }
+        statusItem.onSaveLog = { [weak self] in self?.saveLog() }
+        statusItem.onRestartDiscord = { [weak self] in self?.restartDiscord() }
+        statusItem.onOpenPrivacy = { [weak self] in self?.openPrivacySettings() }
+
+        mic.onDeviceChanged = { [weak self] _ in
+            guard let self else { return }
+            self.callStream.restart()
+            self.refreshUI()
+        }
+        mic.onExternalMuteChange = { [weak self] muted in
+            self?.handleExternalMuteChange(muted)
+        }
+
+        watcher.onChange = { [weak self] active in
+            guard let self else { return }
+            if active {
+                self.callStream.start()
+            } else {
+                self.callStream.stop()
+            }
+            self.refreshUI()
+        }
+
+        callStream.onFailure = { [weak self] in
+            guard let self else { return }
+            self.model.lastError = "Could not start the silent input stream"
+            self.refreshUI()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                guard self.watcher.othersUsingMic, !self.callStream.isActive else { return }
+                self.callStream.start()
+            }
+        }
+
+        hotKey.onPress = { [weak self] in self?.toggleMute() }
+
+        discord.onStateChange = { [weak self] state in
+            guard let self else { return }
+            self.model.discordState = state
+            if case .connected = state {
+                self.model.lastError = nil
+                if self.settings.mirrorDiscordMute {
+                    self.discord.setMuted(self.mic.isMuted)
+                }
+            }
+            if case .error(let message) = state {
+                self.model.lastError = "Discord: \(message)"
+            }
+            self.refreshUI()
+        }
+        discord.onVoiceSettingsChanged = { [weak self] mute, deaf in
+            guard let self else { return }
+            self.model.discordMuted = mute
+            self.model.discordDeafened = deaf
+            self.refreshUI()
+        }
+        discord.onMuteChanged = { [weak self] muted in
+            guard let self, self.model.discordMuted != muted else { return }
+            self.model.discordMuted = muted
+            self.syncHardwareFromDiscord()
+        }
+        discord.onDeafenChanged = { [weak self] deafened in
+            guard let self, self.model.discordDeafened != deafened else { return }
+            self.model.discordDeafened = deafened
+            self.syncHardwareFromDiscord()
+        }
+        discord.onVoiceConnectionChanged = { [weak self] inVoice in
+            guard let self else { return }
+            self.model.discordInVoice = inVoice
+            self.refreshUI()
+        }
+        discord.onTokenUpdated = { [weak self] token, refreshToken, expiry in
+            self?.settings.storedDiscordToken = token
+            self?.settings.storedDiscordRefreshToken = refreshToken
+            self?.settings.discordTokenExpiry = expiry
+        }
+        discord.onTokenInvalid = { [weak self] in
+            self?.settings.resetDiscordAuthorization()
+        }
+    }
+
+    private func configureSettingsObservers() {
+        settings.$hotkeyEnabled
+            .dropFirst()
+            .sink { [weak self] enabled in self?.configureHotKey(enabled) }
+            .store(in: &cancellables)
+
+        settings.$ignoredBundleIDs
+            .dropFirst()
+            .sink { [weak self] _ in
+                self?.watcher.poll()
+                self?.refreshUI()
+            }
+            .store(in: &cancellables)
+
+        settings.$discordEnabled
+            .dropFirst()
+            .sink { [weak self] enabled in
+                guard let self else { return }
+                if enabled {
+                    self.startDiscordIfNeeded()
+                } else {
+                    self.discord.stop()
+                    self.model.discordState = .disabled
+                    self.refreshUI()
+                }
+            }
+            .store(in: &cancellables)
+    }
+
+    // MARK: - Mute flow
+
+    private func toggleMute() {
+        applyMute(!mic.isMuted, playSound: settings.soundFeedback, sendToDiscord: true)
+    }
+
+    private func applyMute(_ muted: Bool, playSound: Bool, sendToDiscord: Bool) {
+        let changed = mic.isMuted != muted
+        mic.setMuted(muted)
+        if changed {
+            // Never call this from inside the stem-press handler: AVFAudio is
+            // already on its AudioSession queue and re-entering deadlocks.
+            setInputMutedSilently(muted)
+        }
+        crashGuard.noteMuted(muted)
+
+        if changed {
+            model.lastError = nil
+            if playSound {
+                muted ? Feedback.playMute() : Feedback.playUnmute()
+            }
+        }
+        refreshUI()
+
+        guard sendToDiscord, model.discordState.isConnected else { return }
+        discord.setMuted(muted) { [weak self] error in
+            guard let self, let error else { return }
+            if case DiscordRPCError.notAuthenticated = error { return }
+            self.model.lastError = "Discord: \(error.localizedDescription)"
+            self.refreshUI()
+        }
+        if !muted, settings.undeafenOnUnmute, model.discordDeafened == true {
+            discord.setDeafened(false)
+        }
+    }
+
+    private func handleStemGesture(muted: Bool) {
+        // AVFAudio calls the handler for our own setInputMuted calls too, and
+        // for the initial state synchronization. Neither is a stem press.
+        guard Date() >= ignoreStemEventsUntil else { return }
+        guard muted != mic.isMuted else { return }
+        Log.app.info("Stem gesture: muted=\(muted)")
+        applyMute(muted, playSound: settings.soundFeedback, sendToDiscord: true)
+    }
+
+    private func handleExternalMuteChange(_ muted: Bool) {
+        // Keep AVFAudio's per-app state aligned with the hardware, so the next
+        // stem press toggles from the state the user actually sees. This runs on
+        // the main queue (CoreAudio/timer), never inside AVFAudio's handler.
+        setInputMutedSilently(muted)
+        crashGuard.noteMuted(muted)
+        refreshUI()
+
+        guard model.discordState.isConnected else { return }
+        discord.setMuted(muted) { [weak self] error in
+            guard let self, let error else { return }
+            if case DiscordRPCError.notAuthenticated = error { return }
+            self.model.lastError = "Discord: \(error.localizedDescription)"
+            self.refreshUI()
+        }
+        if !muted, settings.undeafenOnUnmute, model.discordDeafened == true {
+            discord.setDeafened(false)
+        }
+    }
+
+    /// Discord's mute/deafen changed outside MacMicMuteAirPods; mirror it to the hardware.
+    private func syncHardwareFromDiscord() {
+        refreshUI()
+        guard settings.mirrorDiscordMute else { return }
+        let effectiveMute = (model.discordMuted ?? false) || (model.discordDeafened ?? false)
+        guard mic.isMuted != effectiveMute else { return }
+
+        mic.setMuted(effectiveMute)
+        setInputMutedSilently(effectiveMute)
+        crashGuard.noteMuted(effectiveMute)
+        if settings.soundFeedback {
+            effectiveMute ? Feedback.playMute() : Feedback.playUnmute()
+        }
+        refreshUI()
+    }
+
+    private func refreshUI() {
+        model.usingApps = watcher.activeApps
+        model.deviceName = mic.deviceName
+        model.micState = mic.isMuted ? .muted : .on
+        statusItem.refresh()
+    }
+
+    // MARK: - Stem gesture and permissions
+
+    private func registerStemGesture() {
+        let selector = NSSelectorFromString("privateOptInToStemClickMuting")
+        let optedIn: Bool
+        if AVAudioApplication.shared.responds(to: selector) {
+            _ = AVAudioApplication.shared.perform(selector)
+            optedIn = true
+            Log.app.info("Opted in to stem-click muting")
+        } else {
+            optedIn = false
+            Log.app.error("privateOptInToStemClickMuting unavailable — stem gesture will show the system banner")
+        }
+
+        do {
+            try AVAudioApplication.shared.setInputMuteStateChangeHandler { [weak self] muted in
+                // Always defer: the handler runs on AVFAudio's AudioSession
+                // queue, and re-entering setInputMuted from it traps.
+                DispatchQueue.main.async { self?.handleStemGesture(muted: muted) }
+                return true
+            }
+            model.stemGestureActive = optedIn
+            setInputMutedSilently(mic.isMuted)
+        } catch {
+            model.stemGestureActive = false
+            model.lastError = "Could not register the stem gesture handler"
+            Log.app.error("setInputMuteStateChangeHandler failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    /// Suppresses the stem-handler echo caused by our own mute change.
+    private func setInputMutedSilently(_ muted: Bool) {
+        ignoreStemEventsUntil = Date().addingTimeInterval(0.3)
+        try? AVAudioApplication.shared.setInputMuted(muted)
+    }
+
+    /// Reads the current TCC state without prompting.
+    private func refreshPermissionStatus() {
+        switch AVAudioApplication.shared.recordPermission {
+        case .granted: model.permission = .granted
+        case .denied: model.permission = .denied
+        case .undetermined: model.permission = .unknown
+        @unknown default: model.permission = .unknown
+        }
+        refreshUI()
+    }
+
+    private func requestMicrophonePermission() {
+        switch AVAudioApplication.shared.recordPermission {
+        case .granted:
+            model.permission = .granted
+        case .denied:
+            model.permission = .denied
+            refreshUI()
+            showPermissionAlertOnce()
+        case .undetermined:
+            AVAudioApplication.requestRecordPermission { [weak self] granted in
+                mainAsync {
+                    guard let self else { return }
+                    self.model.permission = granted ? .granted : .denied
+                    self.refreshUI()
+                    if !granted { self.showPermissionAlertOnce() }
+                }
+            }
+        @unknown default:
+            model.permission = .unknown
+        }
+        refreshUI()
+    }
+
+    private func showPermissionAlertOnce() {
+        guard !didShowPermissionAlert else { return }
+        didShowPermissionAlert = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+            guard let self else { return }
+            let alert = NSAlert()
+            alert.messageText = "Microphone access is required"
+            alert.informativeText = """
+            macOS only routes the AirPods stem-press mute gesture to apps that can capture audio.
+            \(AppInfo.name) never records or stores audio — it only discards the buffers.
+
+            Enable \(AppInfo.name) in System Settings → Privacy & Security → Microphone, then relaunch.
+            """
+            alert.addButton(withTitle: "Open System Settings")
+            alert.addButton(withTitle: "Later")
+            NSApp.activate(ignoringOtherApps: true)
+            if alert.runModal() == .alertFirstButtonReturn {
+                self.openPrivacySettings()
+            }
+        }
+    }
+
+    private func openPrivacySettings() {
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") else {
+            return
+        }
+        NSWorkspace.shared.open(url)
+    }
+
+    // MARK: - Hotkey
+
+    private func configureHotKey(_ enabled: Bool) {
+        guard enabled else {
+            hotKey.unregister()
+            return
+        }
+        if !hotKey.register() {
+            model.lastError = "Hotkey ⌥⌘M is already in use"
+            settings.hotkeyEnabled = false
+            refreshUI()
+        }
+    }
+
+    // MARK: - Discord
+
+    private func discordCredentials() -> DiscordCredentials {
+        DiscordCredentials(
+            clientID: settings.discordClientID,
+            token: settings.storedDiscordToken,
+            refreshToken: settings.storedDiscordRefreshToken,
+            tokenExpiry: settings.discordTokenExpiry)
+    }
+
+    private func startDiscordIfNeeded() {
+        guard settings.discordEnabled else {
+            discord.stop()
+            model.discordState = .disabled
+            refreshUI()
+            return
+        }
+        guard settings.discordConfigured else {
+            discord.stop()
+            model.discordState = .notConfigured
+            refreshUI()
+            return
+        }
+        discord.start(credentials: discordCredentials())
+    }
+
+    private func restartDiscord() {
+        model.lastError = nil
+        settings.discordClientID = settings.discordClientID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard settings.discordEnabled, settings.discordConfigured else {
+            startDiscordIfNeeded()
+            return
+        }
+        discord.restart(credentials: discordCredentials())
+    }
+
+    private func resetDiscordAuthorization() {
+        settings.resetDiscordAuthorization()
+        model.discordMuted = nil
+        model.discordDeafened = nil
+        restartDiscord()
+    }
+
+    // MARK: - Onboarding
+
+    private func showOnboardingIfNeeded() {
+        guard !settings.onboardingCompleted else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            self?.showOnboarding()
+        }
+    }
+
+    private func showOnboarding() {
+        let actions = OnboardingActions(
+            onAllowMicrophone: { [weak self] in self?.requestMicrophonePermission() },
+            onOpenMicrophoneSettings: { [weak self] in self?.openPrivacySettings() },
+            onConnectDiscord: { [weak self] in
+                guard let self else { return }
+                self.settings.discordEnabled = true
+                self.restartDiscord()
+            },
+            onOpenDiscordSettings: { [weak self] in
+                guard let self else { return }
+                self.settings.discordEnabled = true
+                self.showSettings()
+            },
+            onOpenDiscord: { [weak self] runningOnly in self?.openDiscord(runningOnly: runningOnly) },
+            onFinish: { [weak self] in self?.finishOnboarding() })
+        onboardingWindow.show(settings: settings, model: model, actions: actions)
+    }
+
+    private func finishOnboarding() {
+        settings.onboardingCompleted = true
+        // If Discord was never authorized, don't keep integration enabled and
+        // trigger a prompt on the next launch. It can be enabled any time.
+        if settings.storedDiscordToken == nil {
+            settings.discordEnabled = false
+        }
+        onboardingWindow.close()
+        refreshUI()
+    }
+
+    // MARK: - Menu actions
+
+    private func toggleLoginItem() {
+        let newValue = !settings.launchAtLogin
+        if LoginItem.setEnabled(newValue) {
+            settings.launchAtLogin = newValue
+        } else {
+            model.lastError = "Could not change the login item"
+        }
+        statusItem.refresh()
+    }
+
+    public func openSettingsWindow() {
+        showSettings()
+    }
+
+    public func toggleMuteFromCLI() {
+        toggleMute()
+    }
+
+    private func showSettings() {
+        let actions = SettingsActions(
+            onSaveDiscord: { [weak self] in self?.restartDiscord() },
+            onRestartDiscord: { [weak self] in self?.restartDiscord() },
+            onResetDiscord: { [weak self] in self?.resetDiscordAuthorization() },
+            onToggleMute: { [weak self] in self?.toggleMute() },
+            onCopyDiagnostics: { [weak self] in self?.copyDiagnostics() },
+            onSaveLog: { [weak self] in self?.saveLog() },
+            onOpenPrivacy: { [weak self] in self?.openPrivacySettings() },
+            onOpenDiscord: { [weak self] runningOnly in self?.openDiscord(runningOnly: runningOnly) })
+        settingsWindow.show(settings: settings, model: model, actions: actions)
+    }
+
+    private func openDiscord(runningOnly: Bool) {
+        DiscordApp.open(runningOnly: runningOnly)
+        // Give Discord a moment to come up, then retry without a manual click.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
+            guard let self, self.settings.discordEnabled else { return }
+            if case .discordNotRunning = self.model.discordState {
+                self.restartDiscord()
+            }
+        }
+    }
+
+    private func copyDiagnostics() {
+        let report = Diagnostics.report(model: model, settings: settings)
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(report, forType: .string)
+    }
+
+    private func saveLog() {
+        do {
+            let text = try Diagnostics.exportLog()
+            let formatter = DateFormatter()
+            formatter.dateFormat = "yyyyMMdd-HHmmss"
+            let panel = NSSavePanel()
+            panel.nameFieldStringValue = "\(AppInfo.name)-log-\(formatter.string(from: Date())).txt"
+            panel.allowedContentTypes = [.plainText]
+            guard panel.runModal() == .OK, let url = panel.url else { return }
+            try text.write(to: url, atomically: true, encoding: .utf8)
+        } catch {
+            model.lastError = "Could not export the log: \(error.localizedDescription)"
+            refreshUI()
+        }
+    }
+
+    // MARK: - Lifecycle helpers
+
+    private func startPollTimer() {
+        let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
+            guard let self else { return }
+            self.mic.poll()
+            self.watcher.poll()
+            self.refreshUI()
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        pollTimer = timer
+    }
+
+    private func installWorkspaceObservers() {
+        let center = NSWorkspace.shared.notificationCenter
+
+        workspaceObservers.append(center.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            Log.app.info("Woke from sleep; rebuilding audio listeners")
+            self.watcher.restart()
+            self.callStream.restartIfDeviceChanged()
+            self.mic.poll()
+            self.discord.reconnectIfNeeded()
+            self.refreshUI()
+        })
+
+        for name in [NSWorkspace.didLaunchApplicationNotification, NSWorkspace.didTerminateApplicationNotification] {
+            workspaceObservers.append(center.addObserver(
+                forName: name, object: nil, queue: .main
+            ) { [weak self] note in
+                guard let self,
+                      let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+                      let bundleID = app.bundleIdentifier,
+                      DiscordApp.bundleIDs.contains(bundleID) else { return }
+                self.restartDiscord()
+            })
+        }
+    }
+
+    private func finish() {
+        guard !terminating else { return }
+        terminating = true
+        pollTimer?.invalidate()
+        pollTimer = nil
+        hotKey.unregister()
+        watcher.stop()
+        callStream.stop()
+        discord.stop()
+        try? AVAudioApplication.shared.setInputMuted(false)
+        crashGuard.cleanExit(mic: mic)
+        Log.app.info("\(AppInfo.name) terminated cleanly")
+    }
+}
