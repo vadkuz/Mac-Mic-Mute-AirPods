@@ -98,6 +98,7 @@
   .langs a:hover { color: var(--ink); text-decoration: underline; }
 
   .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn svg { width: 14px; height: 14px; display: block; }
   .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
   .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
@@ -161,7 +162,7 @@
       </ol>
       <p>يعمل مع AirPods (الجيل الثالث أو أحدث) وAirPods Pro (جميع الأجيال) وAirPods Max (جميع الأجيال). على سماعات أخرى، يظل شريط القوائم و⌥⌘M يكتم الميكروفون العتادي.</p>
       <p class="note">‏DMG موقّع بهوية محلية ولم يُوثَّق بعد، لذا قد يسأل Gatekeeper مرة واحدة: انقر يميناً على التطبيق → <strong>فتح</strong>، أو شغّل
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="تم النسخ!">نسخ</button>.</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="نسخ" title="نسخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>.</p>
     </section>
 
     <section>
@@ -185,7 +186,7 @@
         <div class="card"><h3>هل يسجّل الصوت؟</h3><p>لا. يحتفظ التطبيق فقط بدفق إدخال صامت أثناء المكالمات ليصل إيماء macOS؛ كل مخزن مؤقت يُرمى. لا شيء يُسجَّل أو يُخزَّن أو يُرسَل.</p></div>
         <div class="card"><h3>أي أجهزة Mac مدعومة؟</h3><p>أجهزة Mac بشريحة Apple Silicon (arm64) بنظام macOS 14 أو أحدث.</p></div>
         <div class="card"><h3>كيف أستخدم مزامنة Discord؟</h3><p>المعرّف المدمج محدود بالمالك و50 مختبِراً مدعواً بعد رفض Discord لموافقة RPC. أنشئ تطبيق Discord المجاني الخاص بك (المالكون معفون من حد المختبِرين)، فعّل OAuth2 → Public Client مع إعادة توجيه http://localhost، والصق Client ID الخاص به في Settings → Discord.</p></div>
-        <div class="card"><h3>يمنع Gatekeeper الإطلاق الأول، ماذا أفعل؟</h3><p>‏DMG موقّع محلياً ولم يُوثَّق بعد. انقر يميناً على التطبيق → <strong>فتح</strong> مرة واحدة، أو شغّل <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="تم النسخ!">نسخ</button>.</p></div>
+        <div class="card"><h3>يمنع Gatekeeper الإطلاق الأول، ماذا أفعل؟</h3><p>‏DMG موقّع محلياً ولم يُوثَّق بعد. انقر يميناً على التطبيق → <strong>فتح</strong> مرة واحدة، أو شغّل <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="نسخ" title="نسخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>.</p></div>
         <div class="card"><h3>هل هو مجاني ومفتوح المصدر؟</h3><p>نعم — ترخيص MIT، المصدر على GitHub، صفر تبعيات، لا قياس عن بعد ولا حسابات.</p></div>
       </div>
     </section>

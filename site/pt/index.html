@@ -98,6 +98,7 @@
   .langs a:hover { color: var(--ink); text-decoration: underline; }
 
   .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn svg { width: 14px; height: 14px; display: block; }
   .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
   .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
@@ -161,7 +162,7 @@
       </ol>
       <p>Funciona com AirPods (3.ª geração ou posterior), AirPods Pro (todas as gerações) e AirPods Max (todas as gerações). Com outros fones, a barra de menus e o ⌥⌘M continuam silenciando o microfone de hardware.</p>
       <p class="note">O DMG é assinado com uma identidade local e ainda não é notarizado, então o Gatekeeper pode perguntar uma vez: clique com o botão direito no app → <strong>Abrir</strong>, ou execute
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Copiado!">Copiar</button>.</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="Copiar" title="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>.</p>
     </section>
 
     <section>
@@ -185,7 +186,7 @@
         <div class="card"><h3>Ele grava áudio?</h3><p>Não. O app mantém apenas um fluxo de entrada silencioso durante as chamadas para o macOS entregar o gesto; cada buffer é descartado. Nada é gravado, armazenado ou transmitido.</p></div>
         <div class="card"><h3>Quais Macs são suportados?</h3><p>Macs com Apple Silicon (arm64) rodando macOS 14 ou mais recente.</p></div>
         <div class="card"><h3>Como uso a sincronização com o Discord?</h3><p>O ID embutido está limitado ao proprietário e a 50 testadores convidados após a recusa da aprovação RPC pelo Discord. Crie seu próprio aplicativo gratuito do Discord (proprietários estão isentos do limite de testadores), ative OAuth2 → Public Client com redirecionamento http://localhost e cole seu Client ID em Settings → Discord.</p></div>
-        <div class="card"><h3>O Gatekeeper bloqueia a primeira inicialização, o que fazer?</h3><p>O DMG é assinado localmente e ainda não é notarizado. Clique com o botão direito no app → <strong>Abrir</strong> uma vez, ou execute <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Copiado!">Copiar</button>.</p></div>
+        <div class="card"><h3>O Gatekeeper bloqueia a primeira inicialização, o que fazer?</h3><p>O DMG é assinado localmente e ainda não é notarizado. Clique com o botão direito no app → <strong>Abrir</strong> uma vez, ou execute <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="Copiar" title="Copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>.</p></div>
         <div class="card"><h3>É gratuito e de código aberto?</h3><p>Sim — licença MIT, código no GitHub, zero dependências, sem telemetria nem contas.</p></div>
       </div>
     </section>

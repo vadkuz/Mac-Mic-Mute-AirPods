@@ -98,6 +98,7 @@
   .langs a:hover { color: var(--ink); text-decoration: underline; }
 
   .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn svg { width: 14px; height: 14px; display: block; }
   .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
   .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
@@ -161,7 +162,7 @@
       </ol>
       <p>AirPods (৩য় প্রজন্ম বা পরবর্তী), AirPods Pro (সব প্রজন্ম) এবং AirPods Max (সব প্রজন্ম)-এর সাথে কাজ করে। অন্য হেডফোনে মেনু বার এবং ⌥⌘M এখনও হার্ডওয়্যার মাইক মিউট করে।</p>
       <p class="note">DMG স্থানীয় পরিচয়ে সাইন করা এবং এখনো নোটারাইজ করা হয়নি, তাই Gatekeeper একবার জিজ্ঞাসা করতে পারে: অ্যাপে রাইট-ক্লিক → <strong>Open</strong>, অথবা চালান
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="কপি হয়েছে!">কপি করুন</button>।</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="কপি করুন" title="কপি করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>।</p>
     </section>
 
     <section>
@@ -185,7 +186,7 @@
         <div class="card"><h3>এটি কি অডিও রেকর্ড করে?</h3><p>না। অ্যাপটি কলের সময় শুধুমাত্র একটি নীরব ইনপুট স্ট্রিম ধরে রাখে যাতে macOS ইশারা পৌঁছে দেয়; প্রতিটি বাফার ফেলে দেওয়া হয়। কিছুই রেকর্ড, সংরক্ষণ বা প্রেরণ করা হয় না।</p></div>
         <div class="card"><h3>কোন Mac সমর্থিত?</h3><p>macOS 14 বা নতুনসহ Apple Silicon Mac (arm64)।</p></div>
         <div class="card"><h3>Discord সিঙ্ক কীভাবে ব্যবহার করব?</h3><p>Discord RPC অনুমোদন প্রত্যাখ্যান করার পর অন্তর্নিহিত ID মালিক এবং 50 জন আমন্ত্রিত পরীক্ষকের মধ্যে সীমাবদ্ধ। নিজের বিনামূল্যে Discord অ্যাপ্লিকেশন তৈরি করুন (মালিকরা পরীক্ষক সীমা থেকে মুক্ত), redirect http://localhost দিয়ে OAuth2 → Public Client সক্ষম করুন, এবং তার Client ID Settings → Discord-এ পেস্ট করুন।</p></div>
-        <div class="card"><h3>Gatekeeper প্রথম লঞ্চ আটকায় — কী করব?</h3><p>DMG স্থানীয়ভাবে সাইন করা এবং এখনো নোটারাইজ করা হয়নি। অ্যাপে রাইট-ক্লিক → <strong>Open</strong> একবার করুন, অথবা চালান <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="কপি হয়েছে!">কপি করুন</button>।</p></div>
+        <div class="card"><h3>Gatekeeper প্রথম লঞ্চ আটকায় — কী করব?</h3><p>DMG স্থানীয়ভাবে সাইন করা এবং এখনো নোটারাইজ করা হয়নি। অ্যাপে রাইট-ক্লিক → <strong>Open</strong> একবার করুন, অথবা চালান <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="কপি করুন" title="কপি করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>।</p></div>
         <div class="card"><h3>এটি কি বিনামূল্যে এবং ওপেন সোর্স?</h3><p>হ্যাঁ — MIT লাইসেন্স, সোর্স GitHub-এ, শূন্য নির্ভরতা, কোনো টেলিমেট্রি বা অ্যাকাউন্ট নেই।</p></div>
       </div>
     </section>

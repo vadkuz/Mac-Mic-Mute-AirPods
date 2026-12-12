@@ -106,6 +106,7 @@
   .langs a:hover { color: var(--ink); text-decoration: underline; }
 
   .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn svg { width: 14px; height: 14px; display: block; }
   .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
   .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
@@ -171,7 +172,7 @@
       <p>Работает с AirPods (3-го поколения и новее), AirPods Pro (всех поколений) и AirPods Max (всех поколений). На других наушниках строка меню и ⌥⌘M по-прежнему глушат аппаратный микрофон.</p>
       <p class="note">DMG подписан локальной идентичностью и пока не нотаризован, поэтому Gatekeeper
       может спросить один раз: правый клик по приложению → <strong>Открыть</strong>, или выполните
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Скопировано!">Копировать</button>.</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="Копировать" title="Копировать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>.</p>
     </section>
 
     <section>
@@ -200,7 +201,7 @@
         <div class="card"><h3>Приложение записывает аудио?</h3><p>Нет. Приложение держит только тихий входной поток во время звонков, чтобы macOS доставила жест; каждый буфер отбрасывается. Ничего не записывается, не хранится и не передаётся.</p></div>
         <div class="card"><h3>Какие Mac поддерживаются?</h3><p>Mac с Apple Silicon (arm64) и macOS 14 или новее.</p></div>
         <div class="card"><h3>Как использовать синхронизацию с Discord?</h3><p>Встроенный ID ограничен владельцем и 50 приглашёнными тестерами после отказа Discord в RPC-одобрении. Создайте своё бесплатное приложение Discord (владельцы освобождены от лимита тестеров), включите OAuth2 → Public Client с redirect http://localhost и вставьте его Client ID в Settings → Discord.</p></div>
-        <div class="card"><h3>Gatekeeper блокирует первый запуск?</h3><p>DMG подписан локально и пока не нотаризован. Правый клик по приложению → <strong>Открыть</strong> один раз, или выполните <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Скопировано!">Копировать</button>.</p></div>
+        <div class="card"><h3>Gatekeeper блокирует первый запуск?</h3><p>DMG подписан локально и пока не нотаризован. Правый клик по приложению → <strong>Открыть</strong> один раз, или выполните <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" aria-label="Копировать" title="Копировать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>.</p></div>
         <div class="card"><h3>Это бесплатно и с открытым исходным кодом?</h3><p>Да — лицензия MIT, исходный код на GitHub, ноль зависимостей, никакой телеметрии и аккаунтов.</p></div>
       </div>
     </section>

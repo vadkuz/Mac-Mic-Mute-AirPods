@@ -54,6 +54,8 @@
     });
   }
 
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>';
+
   function copyText(text) {
     if (typeof navigator !== 'undefined' && navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text);
@@ -81,11 +83,11 @@
         (function (btn) {
           btn.addEventListener('click', function () {
             copyText(btn.getAttribute('data-copy')).then(function () {
-              var orig = btn.textContent;
-              btn.textContent = btn.getAttribute('data-copied') || 'Copied!';
+              var orig = btn.innerHTML;
+              btn.innerHTML = CHECK_SVG;
               btn.classList.add('copied');
               setTimeout(function () {
-                btn.textContent = orig;
+                btn.innerHTML = orig;
                 btn.classList.remove('copied');
               }, 1600);
             }).catch(function () { /* clipboard unavailable: ignore */ });
