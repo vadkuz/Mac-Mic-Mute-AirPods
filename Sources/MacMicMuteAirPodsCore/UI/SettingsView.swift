@@ -102,7 +102,7 @@ public struct SettingsView: View {
                         actions.onToggleMute()
                     }
                     Spacer()
-                    Text("Left-click the menu bar icon to toggle.")
+                    Text("Keyboard: ⌥⌘M toggles from anywhere.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -114,17 +114,27 @@ public struct SettingsView: View {
     private var statusCard: some View {
         GroupBox("Status") {
             VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 10) {
-                    Image(systemName: iconName)
-                        .font(.title2)
-                        .foregroundStyle(model.micState == .muted ? Color.red : Color.primary)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(model.statusTitle).font(.headline)
-                        Text(model.deviceName ?? "No input device")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                Button { actions.onToggleMute() } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: iconName)
+                            .font(.title2)
+                            .foregroundStyle(model.micState == .muted ? Color.red : Color.primary)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(model.statusTitle)
+                                .font(.headline)
+                                .accessibilityAddTraits(.isHeader)
+                            Text(model.deviceName ?? "No input device")
+                                .font(.caption)
+                                .foregroundStyle(.primary)
+                        }
+                        Spacer()
                     }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(model.statusTitle). Activate to toggle the microphone.")
+                .accessibilityHint("Keyboard shortcut Option-Command-M also toggles.")
                 Divider()
                 statusRow("Stem gesture", model.stemGestureActive ? "Active" : "Unavailable",
                           good: model.stemGestureActive)
@@ -133,7 +143,7 @@ public struct SettingsView: View {
                 statusRow("Discord", model.discordTitle, good: model.discordState.isConnected)
                 if let error = model.lastError {
                     Text(error)
-                        .font(.caption)
+                        .font(.callout)
                         .foregroundStyle(.red)
                 }
             }
@@ -159,16 +169,18 @@ public struct SettingsView: View {
             Text(title)
             Spacer()
             Text(value)
-                .foregroundStyle(good ? Color.secondary : Color.red)
+                .foregroundStyle(good ? Color.primary : Color.red)
         }
     }
 
     // MARK: - Ignored apps
 
     private var ignored: some View {
+      ScrollView {
         VStack(alignment: .leading, spacing: 12) {
             Text("Apps that should not arm \(AppInfo.name)")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             Text("If you run an auto-recorder, add it here so the two apps don't keep each other's streams alive. The mute itself is hardware-wide, so it still applies to ignored apps.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -193,6 +205,7 @@ public struct SettingsView: View {
                                 Button(settings.ignoredBundleIDs.contains(app.bundleID) ? "Ignored" : "Ignore") {
                                     settings.ignoredBundleIDs.insert(app.bundleID)
                                 }
+                                .accessibilityLabel("Ignore \(app.name)")
                                 .disabled(app.bundleID.isEmpty || settings.ignoredBundleIDs.contains(app.bundleID))
                             }
                             .padding(.vertical, 2)
@@ -215,6 +228,7 @@ public struct SettingsView: View {
                                 Text(id).font(.system(.body, design: .monospaced))
                                 Spacer()
                                 Button("Remove") { settings.ignoredBundleIDs.remove(id) }
+                                .accessibilityLabel("Remove \(id) from ignored apps")
                             }
                         }
                     }
@@ -225,15 +239,19 @@ public struct SettingsView: View {
             HStack {
                 TextField("com.example.recorder", text: $ui.newIgnoredID)
                     .textFieldStyle(.roundedBorder)
+                    .accessibilityLabel("Bundle identifier to ignore")
+                    .accessibilityHint("For example, com.example.recorder")
                 Button("Add") {
                     let value = ui.newIgnoredID.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard !value.isEmpty else { return }
                     settings.ignoredBundleIDs.insert(value)
                     ui.newIgnoredID = ""
                 }
+                .accessibilityLabel("Add bundle identifier to ignored apps")
             }
         }
         .padding(4)
+      }
     }
 
     // MARK: - Discord
@@ -260,7 +278,7 @@ public struct SettingsView: View {
                         .controlSize(.small)
                 }
             case .error(let message):
-                Text(message).font(.caption).foregroundStyle(.orange)
+                Text(message).font(.callout).foregroundStyle(.red)
             case .notConfigured:
                 Text("Add a Client ID below to enable Discord sync.")
                     .font(.caption)
@@ -280,6 +298,7 @@ public struct SettingsView: View {
                             Circle()
                                 .fill(model.discordState.isConnected ? Color.green : Color.orange)
                                 .frame(width: 8, height: 8)
+                                .accessibilityHidden(true)
                             Text(model.discordTitle)
                             Spacer()
                             if model.discordInVoice {
@@ -303,6 +322,8 @@ public struct SettingsView: View {
 
                         TextField("Client ID", text: $settings.discordClientID)
                             .textFieldStyle(.roundedBorder)
+                            .accessibilityLabel("Discord Client ID")
+                            .accessibilityHint("Public application identifier. Authorization uses PKCE, so no Client Secret is needed.")
 
                         HStack {
                             Button("Connect") { actions.onSaveDiscord() }

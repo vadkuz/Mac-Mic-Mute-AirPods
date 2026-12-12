@@ -39,6 +39,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.launchAtLogin = LoginItem.isEnabled
 
         configureCallbacks()
+        installMainMenu()
         crashGuard.begin(mic: mic)
         crashGuard.installSignalHandlers { [weak self] in
             self?.finish()
@@ -93,6 +94,42 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Wiring
 
+    /// A menu-bar-only app still needs a main menu: without one, standard
+    /// keyboard shortcuts (⌘Q, ⌘,, Edit commands in text fields) and
+    /// VoiceOver menu navigation have nothing to attach to while a window
+    /// is key. The app's visible surface stays the status item.
+    private func installMainMenu() {
+        let main = NSMenu()
+
+        let appItem = NSMenuItem()
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: "About \(AppInfo.name)", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(.separator())
+        let settingsItem = appMenu.addItem(withTitle: "Settings…", action: #selector(openSettingsWindow), keyEquivalent: ",")
+        settingsItem.target = self
+        appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: "Hide \(AppInfo.name)", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
+        let quitItem = appMenu.addItem(withTitle: "Quit \(AppInfo.name)", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        quitItem.target = NSApp
+        appItem.submenu = appMenu
+        main.addItem(appItem)
+
+        let editItem = NSMenuItem(title: "Edit", action: nil, keyEquivalent: "")
+        let editMenu = NSMenu(title: "Edit")
+        editMenu.addItem(withTitle: "Undo", action: #selector(UndoManager.undo), keyEquivalent: "z")
+        editMenu.addItem(withTitle: "Redo", action: #selector(UndoManager.redo), keyEquivalent: "Z")
+        editMenu.addItem(.separator())
+        editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editItem.submenu = editMenu
+        main.addItem(editItem)
+
+        NSApp.mainMenu = main
+    }
+
     private func configureCallbacks() {
         statusItem.onToggle = { [weak self] in self?.toggleMute() }
         statusItem.onSettings = { [weak self] in self?.showSettings() }
@@ -133,6 +170,28 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         hotKey.onPress = { [weak self] in self?.toggleMute() }
+
+        // VoiceOver announcements: mute can change from the stem, the hotkey,
+        // the menu, System Settings or Discord — none of those paths should
+        // leave a screen-reader user guessing. Observing the model covers
+        // every path exactly once, deduplicated.
+        model.$micState
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.announceToVoiceOver(self.model.statusTitle + ".")
+            }
+            .store(in: &cancellables)
+
+        model.$lastError
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] error in
+                guard let self, let error else { return }
+                self.announceToVoiceOver(error)
+            }
+            .store(in: &cancellables)
 
         discord.onStateChange = { [weak self] state in
             guard let self else { return }
@@ -294,6 +353,19 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         model.deviceName = mic.deviceName
         model.micState = mic.isMuted ? .muted : .on
         statusItem.refresh()
+    }
+
+    /// Posts a VoiceOver announcement. Safe to call on the main queue only;
+    /// all mute/error paths above run there.
+    private func announceToVoiceOver(_ message: String) {
+        let element: AnyObject = (NSApp.mainWindow as AnyObject?) ?? NSApp
+        NSAccessibility.post(
+            element: element,
+            notification: .announcementRequested,
+            userInfo: [
+                .announcement: message,
+                .priority: NSAccessibilityPriorityLevel.high.rawValue
+            ])
     }
 
     // MARK: - Stem gesture and permissions
@@ -503,7 +575,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.refresh()
     }
 
-    public func openSettingsWindow() {
+    @objc public func openSettingsWindow() {
         showSettings()
     }
 

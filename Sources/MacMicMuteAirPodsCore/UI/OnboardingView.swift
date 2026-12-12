@@ -42,14 +42,21 @@ public struct OnboardingView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            header
-            microphoneStep
-            discordStep
-            gestureTip
-            Spacer(minLength: 0)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    header
+                    microphoneStep
+                    discordStep
+                    gestureTip
+                }
+                .padding(24)
+                .padding(.bottom, 4)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
             footer
+                .padding(.horizontal, 24)
+                .padding(.bottom, 20)
         }
-        .padding(24)
         .frame(minWidth: 560, minHeight: 540)
     }
 
@@ -58,9 +65,11 @@ public struct OnboardingView: View {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
                 .frame(width: 64, height: 64)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Welcome to \(AppInfo.name)")
                     .font(.title2).bold()
+                    .accessibilityAddTraits(.isHeader)
                 Text("Squeeze the AirPods stem to mute the microphone everywhere — no matter which app is recording.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
@@ -190,8 +199,11 @@ public struct OnboardingView: View {
                     .foregroundStyle(.white)
                     .frame(width: 24, height: 24)
                     .background(Circle().fill(Color.accentColor))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(title).font(.headline)
+                    Text(title)
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text(detail)
                         .font(.callout)
                         .foregroundStyle(.secondary)
@@ -200,10 +212,12 @@ public struct OnboardingView: View {
                         Circle()
                             .fill(statusGood ? Color.green : Color.orange)
                             .frame(width: 7, height: 7)
+                            .accessibilityHidden(true)
                         Text(status)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                    .accessibilityElement(children: .combine)
                 }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 6) {
