@@ -257,15 +257,30 @@ public final class DiscordRPCClient {
             return
         }
 
-        guard let path = Self.findSocketPath() else {
+        let candidates = Self.findSocketPaths()
+        guard !candidates.isEmpty else {
             setState(.discordNotRunning)
             scheduleReconnect()
             return
         }
 
-        guard let newFD = Self.openSocket(path: path) else {
+        // A socket file in a shared temp dir could belong to another local
+        // user/process squatting the well-known name. Only talk to sockets
+        // owned by the current user (Discord runs as the same user).
+        var opened: (fd: Int32, path: String)?
+        for path in candidates {
+            guard let candidate = Self.openSocket(path: path) else { continue }
+            if Self.isOwnedByCurrentUser(candidate) {
+                opened = (candidate, path)
+                break
+            }
+            Log.discord.error("Rejecting Discord socket owned by another user at \(path, privacy: .public)")
+            Darwin.close(candidate)
+        }
+
+        guard let (newFD, path) = opened else {
             socketFailures += 1
-            Log.discord.error("Could not open Discord socket at \(path, privacy: .public)")
+            Log.discord.error("Could not open a verified Discord socket (tried \(candidates, privacy: .public))")
             if socketFailures >= 3 {
                 setState(.error("Could not open Discord's local socket — restart Discord and try again."))
             } else {
@@ -797,15 +812,22 @@ public final class DiscordRPCClient {
 
     // MARK: - Socket helpers
 
-    private static func findSocketPath() -> String? {
+    private static func findSocketPaths() -> [String] {
         let bases = [NSTemporaryDirectory(), "/var/tmp/", "/tmp/"]
+        var paths: [String] = []
         for base in bases {
             for index in 0..<10 {
                 let path = base + "discord-ipc-\(index)"
-                if access(path, F_OK) == 0 { return path }
+                if access(path, F_OK) == 0 { paths.append(path) }
             }
         }
-        return nil
+        return paths
+    }
+
+    private static func isOwnedByCurrentUser(_ descriptor: Int32) -> Bool {
+        var info = stat()
+        guard fstat(descriptor, &info) == 0 else { return false }
+        return info.st_uid == getuid()
     }
 
     private static func openSocket(path: String) -> Int32? {

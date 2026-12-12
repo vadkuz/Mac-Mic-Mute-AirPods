@@ -33,8 +33,9 @@ public final class MenuBarController: NSObject, NSMenuDelegate {
 
         let symbol = model.isMuted ? "mic.slash.fill" : "mic.fill"
         button.image = NSImage(systemSymbolName: symbol, accessibilityDescription: model.statusTitle)
+        button.setAccessibilityLabel(model.statusTitle)
         button.contentTintColor = model.micState == .muted ? .systemRed : nil
-        button.toolTip = "\(model.statusTitle)\nClick to mute · Right-click for menu"
+        button.toolTip = "\(model.statusTitle)\n\(model.isMuted ? "Click to unmute" : "Click to mute") · Right-click for menu"
 
         if item.menu != nil {
             buildMenu(model: model, settings: settings)

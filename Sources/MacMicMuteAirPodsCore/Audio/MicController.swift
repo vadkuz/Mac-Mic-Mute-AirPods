@@ -20,6 +20,11 @@ public final class MicController {
     /// listener/poll echoes in that window, or the state flips back and forth.
     private var lastLocalChange: Date?
     private var lastLocalMuted = false
+    /// Element probing (HasProperty/IsPropertySettable per element) is static
+    /// for a given device; cache it and drop it when the device changes,
+    /// instead of re-probing on every 2-second poll.
+    private var elementsCache: [AudioObjectPropertySelector: [AudioObjectPropertyElement]] = [:]
+    private var elementsCacheDeviceID: AudioDeviceID = kAudioObjectUnknown
 
     public init() {
         deviceID = Self.defaultInputDevice()
@@ -128,6 +133,13 @@ public final class MicController {
 
     /// Elements (main, then channels 1-2) on which the device exposes a settable property.
     private func elements(supporting selector: AudioObjectPropertySelector) -> [AudioObjectPropertyElement] {
+        guard deviceID != kAudioObjectUnknown else { return [] }
+        if elementsCacheDeviceID != deviceID {
+            elementsCacheDeviceID = deviceID
+            elementsCache.removeAll()
+        }
+        if let cached = elementsCache[selector] { return cached }
+
         let candidates: [AudioObjectPropertyElement] = [kAudioObjectPropertyElementMain, 1, 2]
         var result: [AudioObjectPropertyElement] = []
         for element in candidates {
@@ -136,10 +148,14 @@ public final class MicController {
             if AudioObjectHasProperty(deviceID, &address),
                AudioObjectIsPropertySettable(deviceID, &address, &settable) == noErr,
                settable.boolValue {
-                if element == kAudioObjectPropertyElementMain { return [element] }
+                if element == kAudioObjectPropertyElementMain {
+                    elementsCache[selector] = [element]
+                    return [element]
+                }
                 result.append(element)
             }
         }
+        elementsCache[selector] = result
         return result
     }
 

@@ -50,7 +50,7 @@ public struct OnboardingView: View {
             footer
         }
         .padding(24)
-        .frame(width: 560, height: 540)
+        .frame(minWidth: 560, minHeight: 540)
     }
 
     private var header: some View {

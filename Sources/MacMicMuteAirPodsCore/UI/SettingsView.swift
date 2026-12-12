@@ -69,7 +69,7 @@ public struct SettingsView: View {
                 .tag(Tab.diagnostics)
         }
         .padding(16)
-        .frame(width: 660, height: 500)
+        .frame(minWidth: 660, minHeight: 500)
     }
 
     // MARK: - General

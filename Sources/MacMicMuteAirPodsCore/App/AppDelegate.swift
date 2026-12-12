@@ -543,32 +543,90 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func saveLog() {
-        do {
-            let text = try Diagnostics.exportLog()
-            let formatter = DateFormatter()
-            formatter.dateFormat = "yyyyMMdd-HHmmss"
-            let panel = NSSavePanel()
-            panel.nameFieldStringValue = "\(AppInfo.name)-log-\(formatter.string(from: Date())).txt"
-            panel.allowedContentTypes = [.plainText]
-            guard panel.runModal() == .OK, let url = panel.url else { return }
-            try text.write(to: url, atomically: true, encoding: .utf8)
-        } catch {
-            model.lastError = "Could not export the log: \(error.localizedDescription)"
-            refreshUI()
+        // Scanning the unified log store can take a moment; keep it off the
+        // main thread. The save panel itself must be shown on main.
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            do {
+                let text = try Diagnostics.exportLog()
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    let formatter = DateFormatter()
+                    formatter.dateFormat = "yyyyMMdd-HHmmss"
+                    let panel = NSSavePanel()
+                    panel.nameFieldStringValue = "\(AppInfo.name)-log-\(formatter.string(from: Date())).txt"
+                    panel.allowedContentTypes = [.plainText]
+                    guard panel.runModal() == .OK, let url = panel.url else { return }
+                    DispatchQueue.global(qos: .utility).async { [weak self] in
+                        do {
+                            try text.write(to: url, atomically: true, encoding: .utf8)
+                        } catch {
+                            DispatchQueue.main.async { [weak self] in
+                                self?.model.lastError = "Could not save the log: \(error.localizedDescription)"
+                                self?.refreshUI()
+                            }
+                        }
+                    }
+                }
+            } catch {
+                DispatchQueue.main.async { [weak self] in
+                    self?.model.lastError = "Could not export the log: \(error.localizedDescription)"
+                    self?.refreshUI()
+                }
+            }
         }
     }
 
     // MARK: - Lifecycle helpers
 
+    // Polling stays on the main run loop: the CoreAudio listeners are
+    // registered on .main and their callbacks drive the keeper stream and the
+    // status item. What changes is the cost when idle: the interval backs off
+    // (2s -> 5s -> 10s) while nothing changes, resets on any change, and the
+    // UI (including the CoreAudio device-name probe in refreshUI) is only
+    // rebuilt when the observable state actually changed.
+    private var quietPolls = 0
+
+    private struct PollSignature: Equatable {
+        var muted: Bool
+        var deviceID: AudioDeviceID
+        var othersUsingMic: Bool
+        var activeApps: [MicUser]
+    }
+
+    private func pollSignature() -> PollSignature {
+        PollSignature(
+            muted: mic.isMuted,
+            deviceID: mic.deviceID,
+            othersUsingMic: watcher.othersUsingMic,
+            activeApps: watcher.activeApps)
+    }
+
     private func startPollTimer() {
-        let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
-            guard let self else { return }
-            self.mic.poll()
-            self.watcher.poll()
-            self.refreshUI()
+        schedulePoll(after: 2)
+    }
+
+    private func schedulePoll(after interval: TimeInterval) {
+        pollTimer?.invalidate()
+        let timer = Timer(timeInterval: interval, repeats: false) { [weak self] _ in
+            self?.pollTick()
         }
         RunLoop.main.add(timer, forMode: .common)
         pollTimer = timer
+    }
+
+    private func pollTick() {
+        guard !terminating else { return }
+        let before = pollSignature()
+        mic.poll()
+        watcher.poll()
+        if pollSignature() != before {
+            quietPolls = 0
+            refreshUI()
+        } else {
+            quietPolls += 1
+        }
+        let interval: TimeInterval = quietPolls < 3 ? 2 : (quietPolls < 10 ? 5 : 10)
+        schedulePoll(after: interval)
     }
 
     private func installWorkspaceObservers() {

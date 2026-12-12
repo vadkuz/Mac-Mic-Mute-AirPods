@@ -16,10 +16,11 @@ public final class OnboardingWindowController {
         let root = OnboardingView(settings: settings, model: model, actions: actions)
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 560, height: 540),
-            styleMask: [.titled, .closable],
+            styleMask: [.titled, .closable, .resizable],
             backing: .buffered,
             defer: false)
         window.title = "Welcome to \(AppInfo.name)"
+        window.minSize = NSSize(width: 560, height: 540)
         window.contentView = NSHostingView(rootView: root)
         window.isReleasedWhenClosed = false
         window.center()

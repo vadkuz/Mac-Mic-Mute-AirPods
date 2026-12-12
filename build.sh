@@ -40,10 +40,22 @@ IDENTITY="${SIGN_IDENTITY:-}"
 KEYCHAIN_ARGS=()
 HARDENED=()
 
+# Keychain password: SIGN_KEYCHAIN_PASS wins, then the 0600 file written by
+# scripts/setup-signing.sh. There is deliberately no hardcoded default.
+SIGN_PASS="${SIGN_KEYCHAIN_PASS:-}"
+SIGN_PASS_FILE="${SIGN_KEYCHAIN_PASS_FILE:-$HOME/Library/Keychains/macmicmute-signing.password}"
+if [[ -z "$SIGN_PASS" && -f "$SIGN_PASS_FILE" ]]; then
+  SIGN_PASS="$(cat "$SIGN_PASS_FILE")"
+fi
+
 if [[ -z "$IDENTITY" ]] && security find-identity -p codesigning "$LOCAL_KEYCHAIN" 2>/dev/null | grep -q "$LOCAL_ID"; then
   IDENTITY="$LOCAL_ID"
   KEYCHAIN_ARGS=(--keychain "$LOCAL_KEYCHAIN")
-  security unlock-keychain -p "${SIGN_KEYCHAIN_PASS:-macmicmute}" "$LOCAL_KEYCHAIN" 2>/dev/null || true
+  if [[ -n "$SIGN_PASS" ]]; then
+    security unlock-keychain -p "$SIGN_PASS" "$LOCAL_KEYCHAIN" 2>/dev/null || true
+  else
+    echo "WARNING: signing keychain password not found; run ./scripts/setup-signing.sh once" >&2
+  fi
 fi
 
 if [[ "$IDENTITY" == Developer\ ID* ]]; then
