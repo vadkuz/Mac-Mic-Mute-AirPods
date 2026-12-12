@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac-Mic-Mute-AirPods — squeeze di AirPods stem make your Mac mic mute for everiwhere</title>
+<meta name="description" content="Na small macOS menu-bar app: squeeze di AirPods stem to hardware-mute di system microphone for everi app, wit optional Discord mute-state sync. Free, open source, Apple Silicon.">
+<meta name="keywords" content="AirPods, macOS, mute, microphone, menu bar app, Discord RPC, stem press, Apple Silicon, open source">
+<meta name="author" content="Mac-Mic-Mute-AirPods contributors">
+<link rel="canonical" href="https://mac-mic-mute-airpods.vercel.app/pcm/">
+<link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/">
+<link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/">
+<link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/">
+<link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/">
+<link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/">
+<link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/">
+<link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/">
+<link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/">
+<link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/">
+<link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/">
+<link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/">
+<link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/">
+<link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/">
+<meta name="theme-color" content="#1c3fae">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mac-Mic-Mute-AirPods">
+<meta property="og:title" content="Mac-Mic-Mute-AirPods — squeeze di AirPods stem make your Mac mic mute for everiwhere">
+<meta property="og:description" content="Na small macOS menu-bar app: squeeze di AirPods stem to hardware-mute di system microphone for everi app, wit optional Discord mute-state sync.">
+<meta property="og:url" content="https://mac-mic-mute-airpods.vercel.app/pcm/">
+<meta property="og:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac-Mic-Mute-AirPods">
+<meta name="twitter:description" content="Squeeze di AirPods stem make your Mac microphone mute for everiwhere. Free, open source, Apple Silicon.">
+<meta name="twitter:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mac-Mic-Mute-AirPods",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+",
+  "processorRequirements": "Apple Silicon",
+  "url": "https://mac-mic-mute-airpods.vercel.app/pcm/",
+  "downloadUrl": "https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg",
+  "softwareVersion": "1.0.3",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Mac-Mic-Mute-AirPods contributors" },
+  "description": "macOS menu-bar app wey dey mute di system microphone wen you squeeze di AirPods stem, wit optional Discord RPC mute sync."
+}
+</script>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7fb; --card: #ffffff; --ink: #14161c; --muted: #5b6270; --line: #e3e6ee; --brand: #2f6bff; --brand-ink: #ffffff; --radius: 16px; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0f14; --card: #171a21; --ink: #e8eaf0; --muted: #9aa1b1; --line: #262b36; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header.site { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { text-align: center; padding: 48px 0 8px; }
+  .hero img.appicon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 18px 40px rgba(20,40,120,.25); }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; margin: 22px 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: clamp(17px, 2.6vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto 26px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 44px 0 8px; }
+  .shots img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+  @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .steps li { margin-bottom: 10px; }
+  ul.plain { padding-left: 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+  .langs a { color: var(--muted); text-decoration: none; }
+  .langs a:hover { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="" width="32" height="32">
+      Mac-Mic-Mute-AirPods
+    </a>
+    <nav aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#how">Install</a>
+      <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a>
+    </nav>
+  </header>
+
+  <p class="langs" aria-label="Language">
+    <a href="/">English</a> · <a href="/ru/">Русский</a> · <a href="/zh-cn/">中文简体</a> · <a href="/es/">Español</a> · <a href="/hi/">हिन्दी</a> · <a href="/fr/">Français</a> · <a href="/ar/">العربية</a> · <a href="/bn/">বাংলা</a> · <a href="/pt/">Português</a> · <a href="/ur/">اردو</a> · <a href="/id/">Bahasa Indonesia</a> · <a href="/de/">Deutsch</a> · <a href="/ja/">日本語</a> · <strong>Naijá</strong>
+  </p>
+
+  <main>
+    <div class="hero">
+      <img class="appicon" src="/assets/icon.png" alt="Mac-Mic-Mute-AirPods app icon" width="128" height="128">
+      <h1>Squeeze di AirPods stem.<br>Mute your Mac mic for everiwhere.</h1>
+      <p class="lede">Na small macOS menu-bar app wey dey hardware-mute di system microphone
+      wen you squeeze di AirPods stem — for everi app, no be only one — and e dey keep
+      Discord own mute icon for sync. Dem no dey record any audio at all.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg">Download for macOS</a>
+        <a class="btn ghost" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">See source for GitHub</a>
+      </div>
+      <p class="note">v1.0.3 · Apple Silicon (arm64) · macOS 14+ · MIT · DMG 1.8 MB</p>
+      <div class="shots">
+        <img src="/assets/onboarding.png" alt="First-run guide: microphone access and optional Discord sync" width="560" height="480">
+        <img src="/assets/settings.png" alt="Settings window wit live mic, permission and Discord status" width="690" height="430">
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card"><h3>Press stem = mute for everiwhere</h3><p>Real CoreAudio hardware mute, so Discord, Zoom, Meet and dictation all go silent at once.</p></div>
+        <div class="card"><h3>Discord dey stay sync</h3><p>Optional RPC sync dey mirror mute/deafen for both directions, so people go see di right icon for Discord.</p></div>
+        <div class="card"><h3>Three ways to toggle</h3><p>Stem press, ⌥⌘M hotkey, or click di menu-bar mic. Right-click go open di full menu.</p></div>
+        <div class="card"><h3>Silent tap, nothing dey record</h3><p>Di app only dey hold empty input stream during calls make macOS fit deliver di gesture — dem dey throw away everi buffer.</p></div>
+        <div class="card"><h3>No account, no telemetry</h3><p>Open source, zero dependencies, no analytics. Tokens (if you connect Discord) dey stay for 0600 file for your Mac.</p></div>
+        <div class="card"><h3>Crash-safe</h3><p>If di app die wen e dey muted, di next launch go unmute first. Wake-from-sleep dey rebuild listeners automatically.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Install am for one minute</h2>
+      <ol class="steps">
+        <li>Download di DMG and drag <strong>Mac-Mic-Mute-AirPods</strong> enter <strong>Applications</strong>.</li>
+        <li>Launch am and follow di first-run guide: give microphone access (macOS need am to deliver di stem gesture), connect Discord if you want.</li>
+        <li>Join call and squeeze di AirPods stem. Na dat be all.</li>
+      </ol>
+      <p>E dey work wit AirPods (3rd generation or later), AirPods Pro (all generations) and AirPods Max (all generations). For oda headfones, di menu bar and ⌥⌘M still dey mute di hardware mic.</p>
+      <p class="note">Dem sign di DMG wit local identity and e never notarize yet, so Gatekeeper fit ask once: right-click di app → <strong>Open</strong>, or run
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p>
+    </section>
+
+    <section>
+      <h2>Wetin you need</h2>
+      <ul class="plain">
+        <li>Apple Silicon Mac (arm64), macOS 14 or newer</li>
+        <li>AirPods wit press-sensitive stem (or AirPods Max Digital Crown) for di stem gesture</li>
+        <li>Discord desktop app — optional, only for mute-state sync</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>One note about Discord</h2>
+      <p>Discord don decline RPC approval for di shared built-in app ID, so Discord sync wit di built-in ID dey work only for di owner and up to 50 invited testers. Everibody else fit create im own free Discord application (owners no dey under di tester limit) and paste im Client ID enter Settings → Discord — di README get di exact steps. Di main work of di app, to mute di system microphone, dey work for everibody either way.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="grid">
+        <div class="card"><h3>Wetin AirPods dey work?</h3><p>AirPods (3rd generation or later), AirPods Pro (all generations) and AirPods Max (all generations, through Digital Crown). For oda headfones, di menu bar and ⌥⌘M still dey mute di hardware mic.</p></div>
+        <div class="card"><h3>E dey record audio?</h3><p>No. Di app only dey hold silent input stream during calls make macOS deliver di gesture; dem dey throw away everi buffer. Dem no dey record, store, or send anything.</p></div>
+        <div class="card"><h3>Wetin Mac dem support?</h3><p>Apple Silicon Macs (arm64) wey dey run macOS 14 or newer.</p></div>
+        <div class="card"><h3>How I go use Discord sync?</h3><p>Di built-in ID dey limited to di owner plus 50 invited testers after Discord decline RPC approval. Create your own free Discord application (owners dey exempt from di tester limit), enable OAuth2 → Public Client wit redirect http://localhost, and paste im Client ID enter Settings → Discord.</p></div>
+        <div class="card"><h3>Gatekeeper block di first launch, wetin I go do?</h3><p>Dem sign di DMG locally and e never notarize yet. Right-click di app → <strong>Open</strong> once, or run <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p></div>
+        <div class="card"><h3>E free and open source?</h3><p>Yes — MIT license, source dey for GitHub, zero dependencies, no telemetry or accounts.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mac-Mic-Mute-AirPods · MIT license · Dem build am from di approach of
+    <a href="https://github.com/bryanoliveira/mac-mic-mute">MicMute</a> by Bryan Oliveira.
+    E no get affiliation wit Apple or Discord. ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a> ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases">Releases</a></p>
+  </footer>
+
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wetin AirPods dey work wit Mac-Mic-Mute-AirPods?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AirPods (3rd generation or later), AirPods Pro (all generations) and AirPods Max (all generations, through Digital Crown). For oda headfones, di menu bar and Option-Command-M hotkey still dey mute di hardware microphone." }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac-Mic-Mute-AirPods dey record audio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Di app only dey hold silent input stream during calls make macOS deliver di gesture; dem dey throw away everi buffer. Dem no dey record, store, or send anything." }
+    },
+    {
+      "@type": "Question",
+      "name": "Wetin Mac dem support?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Apple Silicon Macs (arm64) wey dey run macOS 14 or newer." }
+    },
+    {
+      "@type": "Question",
+      "name": "How I go use Discord sync?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Di built-in ID dey limited to di owner plus 50 invited testers after Discord decline RPC approval. Create your own free Discord application (owners dey exempt from di tester limit), enable OAuth2 Public Client wit redirect http://localhost, and paste im Client ID enter settings, then press Connect." }
+    },
+    {
+      "@type": "Question",
+      "name": "Gatekeeper block di first launch, wetin I go do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Dem sign di DMG locally and e never notarize yet. Right-click di app and choose Open once, or run: xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac-Mic-Mute-AirPods free and open source?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. E dey under MIT license, source dey for GitHub, e get zero dependencies, and e no get telemetry or accounts." }
+    }
+  ]
+}
+</script>
+</body>
+</html>

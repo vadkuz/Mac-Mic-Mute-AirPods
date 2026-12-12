@@ -15,6 +15,19 @@ Discord status: in December 2026 Discord Developer Support declined the `rpc`, `
 - [Releases](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases): all versions with DMG downloads and checksums
 - [Full README text (machine-readable)](https://mac-mic-mute-airpods.vercel.app/llms-full.txt): complete documentation in one file
 - [README on GitHub](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/blob/main/README.md): full documentation, available in 14 languages
+- [Русский](https://mac-mic-mute-airpods.vercel.app/ru/): Russian page
+- [中文简体](https://mac-mic-mute-airpods.vercel.app/zh-cn/): Simplified Chinese page
+- [Español](https://mac-mic-mute-airpods.vercel.app/es/): Spanish page
+- [हिन्दी](https://mac-mic-mute-airpods.vercel.app/hi/): Hindi page
+- [Français](https://mac-mic-mute-airpods.vercel.app/fr/): French page
+- [العربية](https://mac-mic-mute-airpods.vercel.app/ar/): Arabic page
+- [বাংলা](https://mac-mic-mute-airpods.vercel.app/bn/): Bengali page
+- [Português](https://mac-mic-mute-airpods.vercel.app/pt/): Portuguese page
+- [اردو](https://mac-mic-mute-airpods.vercel.app/ur/): Urdu page
+- [Bahasa Indonesia](https://mac-mic-mute-airpods.vercel.app/id/): Indonesian page
+- [Deutsch](https://mac-mic-mute-airpods.vercel.app/de/): German page
+- [日本語](https://mac-mic-mute-airpods.vercel.app/ja/): Japanese page
+- [Naijá](https://mac-mic-mute-airpods.vercel.app/pcm/): Nigerian Pidgin page
 
 ## Key facts
 

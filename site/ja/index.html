@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac-Mic-Mute-AirPods — AirPods のステムを握って Mac マイクをどこでもミュート</title>
+<meta name="description" content="小さな macOS メニューバーアプリ：AirPods のステムを握って、すべてのアプリでシステムマイクをハードウェアミュートし、オプションで Discord のミュート状態を同期します。無料、オープンソース、Apple Silicon。">
+<meta name="keywords" content="AirPods, macOS, ミュート, マイク, メニューバーアプリ, Discord RPC, ステム押下, Apple Silicon, オープンソース">
+<meta name="author" content="Mac-Mic-Mute-AirPods contributors">
+<link rel="canonical" href="https://mac-mic-mute-airpods.vercel.app/ja/">
+<link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/">
+<link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/">
+<link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/">
+<link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/">
+<link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/">
+<link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/">
+<link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/">
+<link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/">
+<link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/">
+<link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/">
+<link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/">
+<link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/">
+<link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/">
+<meta name="theme-color" content="#1c3fae">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mac-Mic-Mute-AirPods">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Mac-Mic-Mute-AirPods — AirPods のステムを握って Mac マイクをどこでもミュート">
+<meta property="og:description" content="小さな macOS メニューバーアプリ：AirPods のステムを握って、すべてのアプリでシステムマイクをハードウェアミュートし、オプションで Discord のミュート状態を同期します。">
+<meta property="og:url" content="https://mac-mic-mute-airpods.vercel.app/ja/">
+<meta property="og:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac-Mic-Mute-AirPods">
+<meta name="twitter:description" content="AirPods のステムを握って Mac マイクをどこでもミュート。無料、オープンソース、Apple Silicon。">
+<meta name="twitter:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mac-Mic-Mute-AirPods",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+",
+  "processorRequirements": "Apple Silicon",
+  "url": "https://mac-mic-mute-airpods.vercel.app/ja/",
+  "downloadUrl": "https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg",
+  "softwareVersion": "1.0.3",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Mac-Mic-Mute-AirPods contributors" },
+  "description": "AirPods のステムを握ると Mac のシステムマイクをミュートする macOS メニューバーアプリで、オプションで Discord の RPC ミュート同期に対応します。"
+}
+</script>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7fb; --card: #ffffff; --ink: #14161c; --muted: #5b6270; --line: #e3e6ee; --brand: #2f6bff; --brand-ink: #ffffff; --radius: 16px; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0f14; --card: #171a21; --ink: #e8eaf0; --muted: #9aa1b1; --line: #262b36; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header.site { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { text-align: center; padding: 48px 0 8px; }
+  .hero img.appicon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 18px 40px rgba(20,40,120,.25); }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; margin: 22px 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: clamp(17px, 2.6vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto 26px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 44px 0 8px; }
+  .shots img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+  @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .steps li { margin-bottom: 10px; }
+  ul.plain { padding-left: 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+  .langs a { color: var(--muted); text-decoration: none; }
+  .langs a:hover { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="" width="32" height="32">
+      Mac-Mic-Mute-AirPods
+    </a>
+    <nav aria-label="Primary">
+      <a href="#features">機能</a>
+      <a href="#how">インストール</a>
+      <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a>
+    </nav>
+  </header>
+
+  <p class="langs" aria-label="Language">
+    <a href="/">English</a> · <a href="/ru/">Русский</a> · <a href="/zh-cn/">中文简体</a> · <a href="/es/">Español</a> · <a href="/hi/">हिन्दी</a> · <a href="/fr/">Français</a> · <a href="/ar/">العربية</a> · <a href="/bn/">বাংলা</a> · <a href="/pt/">Português</a> · <a href="/ur/">اردو</a> · <a href="/id/">Bahasa Indonesia</a> · <a href="/de/">Deutsch</a> · <strong>日本語</strong> · <a href="/pcm/">Naijá</a>
+  </p>
+
+  <main>
+    <div class="hero">
+      <img class="appicon" src="/assets/icon.png" alt="Mac-Mic-Mute-AirPods アプリのアイコン" width="128" height="128">
+      <h1>AirPods のステムを握る。<br>Mac マイクをどこでもミュート。</h1>
+      <p class="lede">AirPods のステムを握るとシステム全体のマイクをハードウェアミュートする小さな
+      macOS メニューバーアプリです。Discord、Zoom、Meet を含め、すべてのアプリで効きます。
+      Discord 自身のミュートアイコンも同期し続けます。音声が録音されることは決してありません。</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg">macOS 版をダウンロード</a>
+        <a class="btn ghost" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub でソースを見る</a>
+      </div>
+      <p class="note">v1.0.3 · Apple Silicon（arm64）· macOS 14+ · MIT · DMG 1.8 MB</p>
+      <div class="shots">
+        <img src="/assets/onboarding.png" alt="初回起動ガイド：マイクアクセスとオプションの Discord 同期" width="560" height="480">
+        <img src="/assets/settings.png" alt="ライブのマイク、許可、Discord ステータス付き設定ウィンドウ" width="690" height="430">
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>機能</h2>
+      <div class="grid">
+        <div class="card"><h3>ステム押下＝どこでもミュート</h3><p>本物の CoreAudio ハードウェアミュートなので、Discord、Zoom、Meet、音声入力が同時に対象になります。</p></div>
+        <div class="card"><h3>Discord は同期したまま</h3><p>オプションの RPC 同期がミュート/deafen を両方向にミラーし、Discord で正しいアイコンが見えます。</p></div>
+        <div class="card"><h3>切り替えは3つの方法</h3><p>ステム押下、⌥⌘M ホットキー、またはメニューバーのマイクをクリック。右クリックでフルメニュー。</p></div>
+        <div class="card"><h3>無音タップ、何も録音しない</h3><p>アプリは通話中に空の入力ストリームを保持するだけで、macOS がジェスチャを届けます。すべてのバッファは破棄されます。</p></div>
+        <div class="card"><h3>アカウントなし、テレメトリなし</h3><p>オープンソース、依存関係ゼロ、アナリティクスなし。トークン（Discord 接続時）は Mac 上の 0600 ファイルに残ります。</p></div>
+        <div class="card"><h3>クラッシュ安全</h3><p>ミュート中にアプリが終了しても、次回起動時にまずミュートを解除します。スリープからの復帰ではリスナーが自動的に再構築されます。</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>1分でインストール</h2>
+      <ol class="steps">
+        <li>DMG をダウンロードし、<strong>Mac-Mic-Mute-AirPods</strong> を <strong>Applications</strong> にドラッグします。</li>
+        <li>起動し、初回起動ガイドに従います：マイクアクセスを許可し（macOS がステムジェスチャを届けるために必要）、オプションで Discord を接続します。</li>
+        <li>通話に参加して AirPods のステムを握ります。それだけです。</li>
+      </ol>
+      <p>AirPods（第3世代以降）、AirPods Pro（全世代）、AirPods Max（全世代）に対応します。他のヘッドフォンでは、メニューバーと ⌥⌘M でハードウェアマイクをミュートできます。</p>
+      <p class="note">DMG はローカルアイデンティティで署名されており、まだ公証されていません。そのため Gatekeeper が一度確認する場合があります：アプリを右クリック → <strong>開く</strong>、または次を実行してください：
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>。</p>
+    </section>
+
+    <section>
+      <h2>要件</h2>
+      <ul class="plain">
+        <li>Apple Silicon Mac（arm64）、macOS 14 以降</li>
+        <li>ステムジェスチャ用に圧感ステム付き AirPods（または AirPods Max の Digital Crown）</li>
+        <li>Discord デスクトップアプリ——オプション、ミュート状態の同期用のみ</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Discord についての注意</h2>
+      <p>Discord は共有の組み込みアプリ ID に対する RPC 承認を拒否したため、組み込み ID での Discord 同期は所有者と招待された最大50名の App Testers のみで動作します。他のユーザーは誰でも自分の無料 Discord アプリケーションを作成し（所有者はテスター上限の対象外）、その Client ID を Settings → Discord に貼り付けられます。正確な手順は README にあります。アプリの本業であるシステムマイクのミュートは、どちらにせよ全員に効きます。</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="grid">
+        <div class="card"><h3>どの AirPods が動作しますか？</h3><p>AirPods（第3世代以降）、AirPods Pro（全世代）、AirPods Max（全世代、Digital Crown 経由）。他のヘッドフォンでは、メニューバーと ⌥⌘M でハードウェアマイクをミュートできます。</p></div>
+        <div class="card"><h3>音声は録音されますか？</h3><p>いいえ。アプリは通話中に無音入力ストリームを保持するだけで、macOS がジェスチャを届けます。すべてのバッファは破棄されます。何も録音、保存、送信されません。</p></div>
+        <div class="card"><h3>対応する Mac はどれですか？</h3><p>macOS 14 以降の Apple Silicon Mac（arm64）です。</p></div>
+        <div class="card"><h3>Discord 同期はどう使いますか？</h3><p>Discord が RPC 承認を拒否したため、組み込み ID は所有者と招待された50名のテスターに限定されます。自分の無料 Discord アプリケーションを作成し（所有者はテスター上限の対象外）、リダイレクト http://localhost で OAuth2 → Public Client を有効にして、その Client ID を Settings → Discord に貼り付けてください。</p></div>
+        <div class="card"><h3>Gatekeeper が初回起動をブロックします。どうすれば？</h3><p>DMG はローカルで署名されていますが、まだ公証されていません。アプリを右クリック → <strong>開く</strong>を一度実行するか、次を実行してください：<code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>。</p></div>
+        <div class="card"><h3>無料でオープンソースですか？</h3><p>はい。MIT ライセンス、ソースコードは GitHub、依存関係ゼロ、テレメトリやアカウントもありません。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mac-Mic-Mute-AirPods · MIT ライセンス · Bryan Oliveira の
+    <a href="https://github.com/bryanoliveira/mac-mic-mute">MicMute</a> の方式に基づきます。
+    Apple および Discord との提携はありません。 ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a> ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases">リリース</a></p>
+  </footer>
+
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "どの AirPods が Mac-Mic-Mute-AirPods で動作しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "AirPods（第3世代以降）、AirPods Pro（全世代）、AirPods Max（全世代、Digital Crown 経由）。他のヘッドフォンでは、メニューバーと Option-Command-M ホットキーでハードウェアマイクをミュートできます。" }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac-Mic-Mute-AirPods は音声を録音しますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "いいえ。アプリは通話中に無音入力ストリームを保持するだけで、macOS がジェスチャを届けます。すべてのバッファは破棄されます。何も録音、保存、送信されません。" }
+    },
+    {
+      "@type": "Question",
+      "name": "対応する Mac はどれですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "macOS 14 以降の Apple Silicon Mac（arm64）です。" }
+    },
+    {
+      "@type": "Question",
+      "name": "Discord 同期はどう使いますか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "Discord が RPC 承認を拒否したため、組み込み ID は所有者と招待された50名のテスターに限定されます。自分の無料 Discord アプリケーションを作成し（所有者はテスター上限の対象外）、リダイレクト http://localhost で OAuth2 Public Client を有効にして、その Client ID を設定に貼り付け、Connect を押してください。" }
+    },
+    {
+      "@type": "Question",
+      "name": "Gatekeeper が初回起動をブロックします。どうすればよいですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "DMG はローカルで署名されていますが、まだ公証されていません。アプリを右クリックして開くを一度選択するか、次を実行してください：xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac-Mic-Mute-AirPods は無料でオープンソースですか？",
+      "acceptedAnswer": { "@type": "Answer", "text": "はい。MIT ライセンスで、ソースコードは GitHub にあり、依存関係はゼロ、テレメトリやアカウントもありません。" }
+    }
+  ]
+}
+</script>
+</body>
+</html>

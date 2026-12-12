@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac-Mic-Mute-AirPods — сожмите ножку AirPods, чтобы замьютить микрофон Mac везде</title>
+<meta name="description" content="Маленькое приложение для строки меню macOS: сожмите ножку AirPods, чтобы аппаратно заглушить системный микрофон в каждом приложении, с опциональной синхронизацией мьюта в Discord. Бесплатно, с открытым исходным кодом, Apple Silicon.">
+<meta name="keywords" content="AirPods, macOS, мьют, микрофон, приложение в строке меню, Discord RPC, ножка AirPods, Apple Silicon, открытый исходный код">
+<meta name="author" content="Mac-Mic-Mute-AirPods contributors">
+<link rel="canonical" href="https://mac-mic-mute-airpods.vercel.app/ru/">
+<link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/">
+<link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/">
+<link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/">
+<link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/">
+<link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/">
+<link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/">
+<link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/">
+<link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/">
+<link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/">
+<link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/">
+<link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/">
+<link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/">
+<link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/">
+<meta name="theme-color" content="#1c3fae">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mac-Mic-Mute-AirPods">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Mac-Mic-Mute-AirPods — сожмите ножку AirPods, чтобы замьютить микрофон Mac везде">
+<meta property="og:description" content="Маленькое приложение для строки меню macOS: сожмите ножку AirPods, чтобы аппаратно заглушить системный микрофон в каждом приложении, с опциональной синхронизацией мьюта в Discord.">
+<meta property="og:url" content="https://mac-mic-mute-airpods.vercel.app/ru/">
+<meta property="og:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac-Mic-Mute-AirPods">
+<meta name="twitter:description" content="Сожмите ножку AirPods, чтобы замьютить микрофон Mac везде. Бесплатно, с открытым исходным кодом, Apple Silicon.">
+<meta name="twitter:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mac-Mic-Mute-AirPods",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+",
+  "processorRequirements": "Apple Silicon",
+  "url": "https://mac-mic-mute-airpods.vercel.app/ru/",
+  "downloadUrl": "https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg",
+  "softwareVersion": "1.0.3",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Mac-Mic-Mute-AirPods contributors" },
+  "description": "Приложение для строки меню macOS, которое глушит системный микрофон при нажатии на ножку AirPods, с опциональной синхронизацией мьюта в Discord по RPC."
+}
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7fb; --card: #ffffff; --ink: #14161c; --muted: #5b6270;
+    --line: #e3e6ee; --brand: #2f6bff; --brand-ink: #ffffff;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d0f14; --card: #171a21; --ink: #e8eaf0; --muted: #9aa1b1; --line: #262b36; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header.site { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { text-align: center; padding: 48px 0 8px; }
+  .hero img.appicon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 18px 40px rgba(20,40,120,.25); }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; margin: 22px 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: clamp(17px, 2.6vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto 26px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 44px 0 8px; }
+  .shots img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+  @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .steps { counter-reset: step; }
+  .steps li { margin-bottom: 10px; }
+  ul.plain { padding-left: 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+  .langs a { color: var(--muted); text-decoration: none; }
+  .langs a:hover { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="" width="32" height="32">
+      Mac-Mic-Mute-AirPods
+    </a>
+    <nav aria-label="Primary">
+      <a href="#features">Возможности</a>
+      <a href="#how">Установка</a>
+      <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a>
+    </nav>
+  </header>
+
+  <p class="langs" aria-label="Language">
+    <a href="/">English</a> · <strong>Русский</strong> · <a href="/zh-cn/">中文简体</a> · <a href="/es/">Español</a> · <a href="/hi/">हिन्दी</a> · <a href="/fr/">Français</a> · <a href="/ar/">العربية</a> · <a href="/bn/">বাংলা</a> · <a href="/pt/">Português</a> · <a href="/ur/">اردو</a> · <a href="/id/">Bahasa Indonesia</a> · <a href="/de/">Deutsch</a> · <a href="/ja/">日本語</a> · <a href="/pcm/">Naijá</a>
+  </p>
+
+  <main>
+    <div class="hero">
+      <img class="appicon" src="/assets/icon.png" alt="Иконка приложения Mac-Mic-Mute-AirPods" width="128" height="128">
+      <h1>Сожмите ножку AirPods.<br>Замьютите микрофон Mac везде.</h1>
+      <p class="lede">Маленькое приложение для строки меню macOS, которое аппаратно глушит
+      системный микрофон при нажатии на ножку AirPods — в каждом приложении, а не только в
+      одном, — и держит собственный значок мьюта в Discord в синхронности. Аудио никогда не
+      записывается.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg">Скачать для macOS</a>
+        <a class="btn ghost" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">Исходный код на GitHub</a>
+      </div>
+      <p class="note">v1.0.3 · Apple Silicon (arm64) · macOS 14+ · MIT · DMG 1,8 МБ</p>
+      <div class="shots">
+        <img src="/assets/onboarding.png" alt="Гайд первого запуска: доступ к микрофону и опциональная синхронизация с Discord" width="560" height="480">
+        <img src="/assets/settings.png" alt="Окно настроек с живым статусом микрофона, разрешения и Discord" width="690" height="430">
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Возможности</h2>
+      <div class="grid">
+        <div class="card"><h3>Нажатие на ножку = мьют везде</h3><p>Настоящий аппаратный мьют CoreAudio, поэтому Discord, Zoom, Meet и диктовка замолкают одновременно.</p></div>
+        <div class="card"><h3>Discord остаётся в синхронности</h3><p>Опциональная RPC-синхронизация зеркалит мьют/глухоту в обе стороны, чтобы люди видели правильный значок в Discord.</p></div>
+        <div class="card"><h3>Три способа переключить</h3><p>Нажатие на ножку, горячая клавиша ⌥⌘M или клик по иконке в строке меню. Правый клик открывает полное меню.</p></div>
+        <div class="card"><h3>Тихий тап, ничего не записывается</h3><p>Приложение держит только пустой входной поток во время звонков, чтобы macOS доставила жест; каждый буфер отбрасывается.</p></div>
+        <div class="card"><h3>Нет аккаунтов, нет телеметрии</h3><p>Открытый исходный код, ноль зависимостей, никакой аналитики. Токены (если подключить Discord) лежат в файле 0600 на вашем Mac.</p></div>
+        <div class="card"><h3>Устойчив к крашам</h3><p>Если приложение погибнет в мьюте, следующий запуск сначала снимет мьют. Пробуждение из сна автоматически перестраивает слушатели.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Установка за минуту</h2>
+      <ol class="steps">
+        <li>Скачайте DMG и перетащите <strong>Mac-Mic-Mute-AirPods</strong> в <strong>Программы</strong>.</li>
+        <li>Запустите его и следуйте гиду первого запуска: дайте доступ к микрофону (нужен, чтобы macOS доставила жест ножки), при желании подключите Discord.</li>
+        <li>Войдите в звонок и сожмите ножку AirPods. Всё.</li>
+      </ol>
+      <p>Работает с AirPods (3-го поколения и новее), AirPods Pro (всех поколений) и AirPods Max (всех поколений). На других наушниках строка меню и ⌥⌘M по-прежнему глушат аппаратный микрофон.</p>
+      <p class="note">DMG подписан локальной идентичностью и пока не нотаризован, поэтому Gatekeeper
+      может спросить один раз: правый клик по приложению → <strong>Открыть</strong>, или выполните
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p>
+    </section>
+
+    <section>
+      <h2>Требования</h2>
+      <ul class="plain">
+        <li>Mac с Apple Silicon (arm64), macOS 14 или новее</li>
+        <li>AirPods с чувствительной к нажатию ножкой (или Digital Crown на AirPods Max) для жеста ножки</li>
+        <li>Десктопное приложение Discord — необязательно, только для синхронизации мьюта</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Примечание о Discord</h2>
+      <p>Discord отказал во внешнем RPC-одобрении встроенному общему ID приложения, поэтому
+      синхронизация с Discord по встроенному ID работает у владельца и до 50 приглашённых
+      тестеров. Все остальные могут создать своё бесплатное приложение Discord (владельцы не
+      подпадают под лимит тестеров) и вставить его Client ID в Settings → Discord — точные шаги
+      есть в README. Основная работа приложения, глушение системного микрофона, работает для
+      всех в любом случае.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="grid">
+        <div class="card"><h3>Какие AirPods работают?</h3><p>AirPods (3-го поколения и новее), AirPods Pro (всех поколений) и AirPods Max (всех поколений, через Digital Crown). На других наушниках строка меню и ⌥⌘M по-прежнему глушат аппаратный микрофон.</p></div>
+        <div class="card"><h3>Приложение записывает аудио?</h3><p>Нет. Приложение держит только тихий входной поток во время звонков, чтобы macOS доставила жест; каждый буфер отбрасывается. Ничего не записывается, не хранится и не передаётся.</p></div>
+        <div class="card"><h3>Какие Mac поддерживаются?</h3><p>Mac с Apple Silicon (arm64) и macOS 14 или новее.</p></div>
+        <div class="card"><h3>Как использовать синхронизацию с Discord?</h3><p>Встроенный ID ограничен владельцем и 50 приглашёнными тестерами после отказа Discord в RPC-одобрении. Создайте своё бесплатное приложение Discord (владельцы освобождены от лимита тестеров), включите OAuth2 → Public Client с redirect http://localhost и вставьте его Client ID в Settings → Discord.</p></div>
+        <div class="card"><h3>Gatekeeper блокирует первый запуск?</h3><p>DMG подписан локально и пока не нотаризован. Правый клик по приложению → <strong>Открыть</strong> один раз, или выполните <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p></div>
+        <div class="card"><h3>Это бесплатно и с открытым исходным кодом?</h3><p>Да — лицензия MIT, исходный код на GitHub, ноль зависимостей, никакой телеметрии и аккаунтов.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mac-Mic-Mute-AirPods · Лицензия MIT · Основано на подходе
+    <a href="https://github.com/bryanoliveira/mac-mic-mute">MicMute</a> от Bryan Oliveira.
+    Не аффилировано с Apple и Discord. ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a> ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases">Релизы</a></p>
+  </footer>
+
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Какие AirPods работают с Mac-Mic-Mute-AirPods?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AirPods (3-го поколения и новее), AirPods Pro (всех поколений) и AirPods Max (всех поколений, через Digital Crown). На других наушниках строка меню и горячая клавиша ⌥⌘M по-прежнему глушат аппаратный микрофон." }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac-Mic-Mute-AirPods записывает аудио?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Нет. Приложение держит только тихий входной поток во время звонков, чтобы macOS доставила жест; каждый буфер отбрасывается. Ничего не записывается, не хранится и не передаётся." }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие Mac поддерживаются?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mac с Apple Silicon (arm64) и macOS 14 или новее." }
+    },
+    {
+      "@type": "Question",
+      "name": "Как использовать синхронизацию с Discord?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Встроенный ID ограничен владельцем и 50 приглашёнными тестерами после отказа Discord в RPC-одобрении. Создайте своё бесплатное приложение Discord (владельцы освобождены от лимита тестеров), включите OAuth2 Public Client с redirect http://localhost и вставьте его Client ID в Settings, затем нажмите Connect." }
+    },
+    {
+      "@type": "Question",
+      "name": "Gatekeeper блокирует первый запуск — что делать?",
+      "acceptedAnswer": { "@type": "Answer", "text": "DMG подписан локально и пока не нотаризован. Правый клик по приложению → Открыть один раз, или выполните: xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac-Mic-Mute-AirPods бесплатный и с открытым исходным кодом?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да. Лицензия MIT, исходный код на GitHub, ноль зависимостей, никакой телеметрии и аккаунтов." }
+    }
+  ]
+}
+</script>
+</body>
+</html>

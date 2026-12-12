@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac-Mic-Mute-AirPods — tekan batang AirPods untuk membisukan mic Mac di mana saja</title>
+<meta name="description" content="Aplikasi bilah menu macOS kecil: tekan batang AirPods untuk membisukan mikrofon sistem secara perangkat keras di setiap aplikasi, dengan sinkronisasi opsional status bisu Discord. Gratis, sumber terbuka, Apple Silicon.">
+<meta name="keywords" content="AirPods, macOS, bisu, mikrofon, aplikasi bilah menu, Discord RPC, tekanan batang, Apple Silicon, sumber terbuka">
+<meta name="author" content="Mac-Mic-Mute-AirPods contributors">
+<link rel="canonical" href="https://mac-mic-mute-airpods.vercel.app/id/">
+<link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/">
+<link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/">
+<link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/">
+<link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/">
+<link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/">
+<link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/">
+<link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/">
+<link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/">
+<link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/">
+<link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/">
+<link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/">
+<link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/">
+<link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/">
+<meta name="theme-color" content="#1c3fae">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mac-Mic-Mute-AirPods">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Mac-Mic-Mute-AirPods — tekan batang AirPods untuk membisukan mic Mac di mana saja">
+<meta property="og:description" content="Aplikasi bilah menu macOS kecil: tekan batang AirPods untuk membisukan mikrofon sistem secara perangkat keras di setiap aplikasi, dengan sinkronisasi opsional status bisu Discord.">
+<meta property="og:url" content="https://mac-mic-mute-airpods.vercel.app/id/">
+<meta property="og:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac-Mic-Mute-AirPods">
+<meta name="twitter:description" content="Tekan batang AirPods untuk membisukan mikrofon Mac Anda di mana saja. Gratis, sumber terbuka, Apple Silicon.">
+<meta name="twitter:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mac-Mic-Mute-AirPods",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+",
+  "processorRequirements": "Apple Silicon",
+  "url": "https://mac-mic-mute-airpods.vercel.app/id/",
+  "downloadUrl": "https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg",
+  "softwareVersion": "1.0.3",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Mac-Mic-Mute-AirPods contributors" },
+  "description": "Aplikasi bilah menu macOS yang membisukan mikrofon sistem saat Anda menekan batang AirPods, dengan sinkronisasi bisu Discord opsional melalui RPC."
+}
+</script>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7fb; --card: #ffffff; --ink: #14161c; --muted: #5b6270; --line: #e3e6ee; --brand: #2f6bff; --brand-ink: #ffffff; --radius: 16px; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0f14; --card: #171a21; --ink: #e8eaf0; --muted: #9aa1b1; --line: #262b36; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header.site { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { text-align: center; padding: 48px 0 8px; }
+  .hero img.appicon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 18px 40px rgba(20,40,120,.25); }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; margin: 22px 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: clamp(17px, 2.6vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto 26px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 44px 0 8px; }
+  .shots img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+  @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .steps li { margin-bottom: 10px; }
+  ul.plain { padding-left: 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+  .langs a { color: var(--muted); text-decoration: none; }
+  .langs a:hover { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="" width="32" height="32">
+      Mac-Mic-Mute-AirPods
+    </a>
+    <nav aria-label="Primary">
+      <a href="#features">Fitur</a>
+      <a href="#how">Instal</a>
+      <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a>
+    </nav>
+  </header>
+
+  <p class="langs" aria-label="Language">
+    <a href="/">English</a> · <a href="/ru/">Русский</a> · <a href="/zh-cn/">中文简体</a> · <a href="/es/">Español</a> · <a href="/hi/">हिन्दी</a> · <a href="/fr/">Français</a> · <a href="/ar/">العربية</a> · <a href="/bn/">বাংলা</a> · <a href="/pt/">Português</a> · <a href="/ur/">اردو</a> · <strong>Bahasa Indonesia</strong> · <a href="/de/">Deutsch</a> · <a href="/ja/">日本語</a> · <a href="/pcm/">Naijá</a>
+  </p>
+
+  <main>
+    <div class="hero">
+      <img class="appicon" src="/assets/icon.png" alt="Ikon aplikasi Mac-Mic-Mute-AirPods" width="128" height="128">
+      <h1>Tekan batang AirPods.<br>Bisukan mic Mac Anda di mana saja.</h1>
+      <p class="lede">Aplikasi bilah menu macOS kecil yang membisukan mikrofon sistem secara
+      perangkat keras saat Anda menekan batang AirPods — di setiap aplikasi, bukan hanya satu
+      — dan menjaga ikon bisu Discord sendiri tetap sinkron. Tidak ada audio yang pernah
+      direkam.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg">Unduh untuk macOS</a>
+        <a class="btn ghost" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">Lihat kode di GitHub</a>
+      </div>
+      <p class="note">v1.0.3 · Apple Silicon (arm64) · macOS 14+ · MIT · DMG 1,8 MB</p>
+      <div class="shots">
+        <img src="/assets/onboarding.png" alt="Panduan pertama kali: akses mikrofon dan sinkronisasi Discord opsional" width="560" height="480">
+        <img src="/assets/settings.png" alt="Jendela pengaturan dengan status langsung mikrofon, izin, dan Discord" width="690" height="430">
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Fitur</h2>
+      <div class="grid">
+        <div class="card"><h3>Tekan batang = bisu di mana saja</h3><p>Bisu perangkat keras CoreAudio asli, sehingga Discord, Zoom, Meet, dan diktat semuanya senyap sekaligus.</p></div>
+        <div class="card"><h3>Discord tetap sinkron</h3><p>Sinkronisasi RPC opsional mencerminkan bisu/tuli dua arah, agar orang melihat ikon yang benar di Discord.</p></div>
+        <div class="card"><h3>Tiga cara untuk mengalihkan</h3><p>Tekan batang, hotkey ⌥⌘M, atau klik mikrofon bilah menu. Klik kanan membuka menu lengkap.</p></div>
+        <div class="card"><h3>Tap senyap, tidak ada yang direkam</h3><p>Aplikasi hanya menahan aliran input kosong selama panggilan agar macOS menyampaikan gestur — setiap buffer dibuang.</p></div>
+        <div class="card"><h3>Tanpa akun, tanpa telemetri</h3><p>Sumber terbuka, nol dependensi, tanpa analitik. Token (jika Anda menghubungkan Discord) tetap dalam file 0600 di Mac Anda.</p></div>
+        <div class="card"><h3>Aman dari crash</h3><p>Jika aplikasi mati dalam keadaan bisu, peluncuran berikutnya membatalkan bisu terlebih dahulu. Bangun dari tidur membangun ulang listener secara otomatis.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Instal dalam semenit</h2>
+      <ol class="steps">
+        <li>Unduh DMG dan seret <strong>Mac-Mic-Mute-AirPods</strong> ke <strong>Applications</strong>.</li>
+        <li>Luncurkan dan ikuti panduan pertama kali: berikan akses mikrofon (diperlukan agar macOS menyampaikan gestur batang), hubungkan Discord secara opsional.</li>
+        <li>Bergabunglah dengan panggilan dan tekan batang AirPods. Selesai.</li>
+      </ol>
+      <p>Berfungsi dengan AirPods (generasi ke-3 atau lebih baru), AirPods Pro (semua generasi), dan AirPods Max (semua generasi). Pada headphone lain, bilah menu dan ⌥⌘M tetap membisukan mikrofon perangkat keras.</p>
+      <p class="note">DMG ditandatangani dengan identitas lokal dan belum dinotarisasi, jadi Gatekeeper mungkin bertanya sekali: klik kanan pada aplikasi → <strong>Open</strong>, atau jalankan
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p>
+    </section>
+
+    <section>
+      <h2>Persyaratan</h2>
+      <ul class="plain">
+        <li>Mac Apple Silicon (arm64), macOS 14 atau lebih baru</li>
+        <li>AirPods dengan batang sensitif tekanan (atau Digital Crown AirPods Max) untuk gestur batang</li>
+        <li>Aplikasi desktop Discord — opsional, hanya untuk sinkronisasi bisu</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Catatan tentang Discord</h2>
+      <p>Discord menolak persetujuan RPC untuk ID aplikasi bawaan bersama, jadi sinkronisasi Discord dengan ID bawaan hanya berfungsi untuk pemilik dan hingga 50 penguji yang diundang. Semua orang lain dapat membuat aplikasi Discord gratis mereka sendiri (pemilik dibebaskan dari batas penguji) dan menempelkan Client ID-nya di Settings → Discord — README berisi langkah-langkah persisnya. Tugas utama aplikasi, membisukan mikrofon sistem, berfungsi untuk semua orang dalam kedua kasus.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="grid">
+        <div class="card"><h3>AirPods mana yang berfungsi?</h3><p>AirPods (generasi ke-3 atau lebih baru), AirPods Pro (semua generasi), dan AirPods Max (semua generasi, melalui Digital Crown). Pada headphone lain, bilah menu dan ⌥⌘M tetap membisukan mikrofon perangkat keras.</p></div>
+        <div class="card"><h3>Apakah ini merekam audio?</h3><p>Tidak. Aplikasi hanya menahan aliran input senyap selama panggilan agar macOS menyampaikan gestur; setiap buffer dibuang. Tidak ada yang direkam, disimpan, atau ditransmisikan.</p></div>
+        <div class="card"><h3>Mac mana yang didukung?</h3><p>Mac Apple Silicon (arm64) dengan macOS 14 atau lebih baru.</p></div>
+        <div class="card"><h3>Bagaimana cara menggunakan sinkronisasi Discord?</h3><p>ID bawaan dibatasi pada pemilik dan 50 penguji yang diundang setelah Discord menolak persetujuan RPC. Buat aplikasi Discord gratis Anda sendiri (pemilik dibebaskan dari batas penguji), aktifkan OAuth2 → Public Client dengan redirect http://localhost, dan tempel Client ID-nya di Settings → Discord.</p></div>
+        <div class="card"><h3>Gatekeeper memblokir peluncuran pertama, apa yang harus dilakukan?</h3><p>DMG ditandatangani secara lokal dan belum dinotarisasi. Klik kanan pada aplikasi → <strong>Open</strong> sekali, atau jalankan <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p></div>
+        <div class="card"><h3>Apakah ini gratis dan sumber terbuka?</h3><p>Ya — lisensi MIT, kode di GitHub, nol dependensi, tanpa telemetri atau akun.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mac-Mic-Mute-AirPods · Lisensi MIT · Berdasarkan pendekatan
+    <a href="https://github.com/bryanoliveira/mac-mic-mute">MicMute</a> oleh Bryan Oliveira.
+    Tidak berafiliasi dengan Apple atau Discord. ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a> ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases">Rilis</a></p>
+  </footer>
+
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AirPods mana yang berfungsi dengan Mac-Mic-Mute-AirPods?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AirPods (generasi ke-3 atau lebih baru), AirPods Pro (semua generasi), dan AirPods Max (semua generasi, melalui Digital Crown). Pada headphone lain, bilah menu dan hotkey Option-Command-M tetap membisukan mikrofon perangkat keras." }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah Mac-Mic-Mute-AirPods merekam audio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Tidak. Aplikasi hanya menahan aliran input senyap selama panggilan agar macOS menyampaikan gestur; setiap buffer dibuang. Tidak ada yang direkam, disimpan, atau ditransmisikan." }
+    },
+    {
+      "@type": "Question",
+      "name": "Mac mana yang didukung?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mac Apple Silicon (arm64) dengan macOS 14 atau lebih baru." }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara menggunakan sinkronisasi Discord?",
+      "acceptedAnswer": { "@type": "Answer", "text": "ID bawaan dibatasi pada pemilik dan 50 penguji yang diundang setelah Discord menolak persetujuan RPC. Buat aplikasi Discord gratis Anda sendiri (pemilik dibebaskan dari batas penguji), aktifkan OAuth2 Public Client dengan redirect http://localhost, dan tempel Client ID-nya di pengaturan, lalu tekan Connect." }
+    },
+    {
+      "@type": "Question",
+      "name": "Gatekeeper memblokir peluncuran pertama, apa yang harus dilakukan?",
+      "acceptedAnswer": { "@type": "Answer", "text": "DMG ditandatangani secara lokal dan belum dinotarisasi. Klik kanan pada aplikasi dan pilih Open sekali, atau jalankan: xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah Mac-Mic-Mute-AirPods gratis dan sumber terbuka?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ya. Ini berlisensi MIT, kodenya ada di GitHub, dengan nol dependensi dan tanpa telemetri atau akun." }
+    }
+  ]
+}
+</script>
+</body>
+</html>

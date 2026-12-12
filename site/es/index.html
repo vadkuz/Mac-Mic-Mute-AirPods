@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac-Mic-Mute-AirPods — aprieta la patilla del AirPods para silenciar tu mic en Mac en todas partes</title>
+<meta name="description" content="Una pequeña app de barra de menú para macOS: aprieta la patilla del AirPods para silenciar por hardware el micrófono del sistema en todas las apps, con sincronización opcional del estado de silencio de Discord. Gratis, de código abierto, Apple Silicon.">
+<meta name="keywords" content="AirPods, macOS, silencio, micrófono, app de barra de menú, Discord RPC, patilla, Apple Silicon, código abierto">
+<meta name="author" content="Mac-Mic-Mute-AirPods contributors">
+<link rel="canonical" href="https://mac-mic-mute-airpods.vercel.app/es/">
+<link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/">
+<link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/">
+<link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/">
+<link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/">
+<link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/">
+<link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/">
+<link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/">
+<link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/">
+<link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/">
+<link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/">
+<link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/">
+<link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/">
+<link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/">
+<link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/">
+<meta name="theme-color" content="#1c3fae">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mac-Mic-Mute-AirPods">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Mac-Mic-Mute-AirPods — aprieta la patilla del AirPods para silenciar tu mic en Mac en todas partes">
+<meta property="og:description" content="Una pequeña app de barra de menú para macOS: aprieta la patilla del AirPods para silenciar por hardware el micrófono del sistema en todas las apps, con sincronización opcional del estado de silencio de Discord.">
+<meta property="og:url" content="https://mac-mic-mute-airpods.vercel.app/es/">
+<meta property="og:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac-Mic-Mute-AirPods">
+<meta name="twitter:description" content="Aprieta la patilla del AirPods para silenciar tu micrófono en Mac en todas partes. Gratis, de código abierto, Apple Silicon.">
+<meta name="twitter:image" content="https://mac-mic-mute-airpods.vercel.app/assets/onboarding.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mac-Mic-Mute-AirPods",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14+",
+  "processorRequirements": "Apple Silicon",
+  "url": "https://mac-mic-mute-airpods.vercel.app/es/",
+  "downloadUrl": "https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg",
+  "softwareVersion": "1.0.3",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Mac-Mic-Mute-AirPods contributors" },
+  "description": "App de barra de menú para macOS que silencia el micrófono del sistema cuando aprietas la patilla del AirPods, con sincronización opcional del silencio de Discord vía RPC."
+}
+</script>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7fb; --card: #ffffff; --ink: #14161c; --muted: #5b6270; --line: #e3e6ee; --brand: #2f6bff; --brand-ink: #ffffff; --radius: 16px; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0f14; --card: #171a21; --ink: #e8eaf0; --muted: #9aa1b1; --line: #262b36; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header.site { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .hero { text-align: center; padding: 48px 0 8px; }
+  .hero img.appicon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 18px 40px rgba(20,40,120,.25); }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; margin: 22px 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: clamp(17px, 2.6vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto 26px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 44px 0 8px; }
+  .shots img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+  @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+  section { padding: 34px 0 6px; }
+  h2 { font-size: 28px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .steps li { margin-bottom: 10px; }
+  ul.plain { padding-left: 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: inherit; }
+  .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+  .langs a { color: var(--muted); text-decoration: none; }
+  .langs a:hover { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="brand" href="/">
+      <img src="/assets/icon.png" alt="" width="32" height="32">
+      Mac-Mic-Mute-AirPods
+    </a>
+    <nav aria-label="Primary">
+      <a href="#features">Funciones</a>
+      <a href="#how">Instalar</a>
+      <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a>
+    </nav>
+  </header>
+
+  <p class="langs" aria-label="Language">
+    <a href="/">English</a> · <a href="/ru/">Русский</a> · <a href="/zh-cn/">中文简体</a> · <strong>Español</strong> · <a href="/hi/">हिन्दी</a> · <a href="/fr/">Français</a> · <a href="/ar/">العربية</a> · <a href="/bn/">বাংলা</a> · <a href="/pt/">Português</a> · <a href="/ur/">اردو</a> · <a href="/id/">Bahasa Indonesia</a> · <a href="/de/">Deutsch</a> · <a href="/ja/">日本語</a> · <a href="/pcm/">Naijá</a>
+  </p>
+
+  <main>
+    <div class="hero">
+      <img class="appicon" src="/assets/icon.png" alt="Icono de la app Mac-Mic-Mute-AirPods" width="128" height="128">
+      <h1>Aprieta la patilla del AirPods.<br>Silencia tu mic en Mac en todas partes.</h1>
+      <p class="lede">Una pequeña app de barra de menú para macOS que silencia por hardware el
+      micrófono del sistema cuando aprietas la patilla del AirPods — en todas las apps, no en
+      una sola — y mantiene sincronizado el propio icono de silencio de Discord. Nunca se
+      graba audio.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg">Descargar para macOS</a>
+        <a class="btn ghost" href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">Ver código en GitHub</a>
+      </div>
+      <p class="note">v1.0.3 · Apple Silicon (arm64) · macOS 14+ · MIT · DMG 1,8 MB</p>
+      <div class="shots">
+        <img src="/assets/onboarding.png" alt="Guía de primer uso: acceso al micrófono y sincronización opcional con Discord" width="560" height="480">
+        <img src="/assets/settings.png" alt="Ventana de ajustes con el estado en vivo del micrófono, el permiso y Discord" width="690" height="430">
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Funciones</h2>
+      <div class="grid">
+        <div class="card"><h3>Pulsar la patilla = silencio, en todas partes</h3><p>Silencio real por hardware vía CoreAudio, así que Discord, Zoom, Meet y el dictado se callan a la vez.</p></div>
+        <div class="card"><h3>Discord se mantiene sincronizado</h3><p>La sincronización RPC opcional refleja silencio/sordera en ambos sentidos, para que la gente vea el icono correcto en Discord.</p></div>
+        <div class="card"><h3>Tres formas de alternar</h3><p>Pulsar la patilla, el atajo ⌥⌘M o un clic en el micrófono de la barra de menú. El clic derecho abre el menú completo.</p></div>
+        <div class="card"><h3>Tap silencioso, nada se graba</h3><p>La app solo mantiene un flujo de entrada vacío durante las llamadas para que macOS entregue el gesto; se descarta cada búfer.</p></div>
+        <div class="card"><h3>Sin cuenta, sin telemetría</h3><p>Código abierto, cero dependencias, sin analíticas. Los tokens (si conectas Discord) quedan en un archivo 0600 en tu Mac.</p></div>
+        <div class="card"><h3>Segura ante fallos</h3><p>Si la app muere silenciada, el siguiente inicio desactiva el silencio primero. Al despertar del sueño se reconstruyen los listeners automáticamente.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>Instala en un minuto</h2>
+      <ol class="steps">
+        <li>Descarga el DMG y arrastra <strong>Mac-Mic-Mute-AirPods</strong> a <strong>Aplicaciones</strong>.</li>
+        <li>Ábrela y sigue la guía de primer uso: concede el acceso al micrófono (necesario para que macOS entregue el gesto de la patilla) y, opcionalmente, conecta Discord.</li>
+        <li>Únete a una llamada y aprieta la patilla del AirPods. Eso es todo.</li>
+      </ol>
+      <p>Funciona con AirPods (3.ª generación o posterior), AirPods Pro (todas las generaciones) y AirPods Max (todas las generaciones). Con otros auriculares, la barra de menú y ⌥⌘M siguen silenciando el micrófono por hardware.</p>
+      <p class="note">El DMG está firmado con una identidad local y aún no está notarizado, así que Gatekeeper puede preguntar una vez: clic derecho en la app → <strong>Abrir</strong>, o ejecuta
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p>
+    </section>
+
+    <section>
+      <h2>Requisitos</h2>
+      <ul class="plain">
+        <li>Mac con Apple Silicon (arm64), macOS 14 o posterior</li>
+        <li>AirPods con patilla sensible a la presión (o la Digital Crown del AirPods Max) para el gesto de la patilla</li>
+        <li>App de escritorio de Discord — opcional, solo para sincronizar el silencio</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Una nota sobre Discord</h2>
+      <p>Discord denegó la aprobación RPC para el ID de aplicación integrado compartido, así que la sincronización con Discord usando el ID integrado funciona para el propietario y hasta 50 testers invitados. Todos los demás pueden crear su propia aplicación gratuita de Discord (los propietarios están exentos del límite de testers) y pegar su Client ID en Settings → Discord; el README tiene los pasos exactos. El trabajo principal de la app, silenciar el micrófono del sistema, funciona para todos de cualquier modo.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="grid">
+        <div class="card"><h3>¿Qué AirPods funcionan?</h3><p>AirPods (3.ª generación o posterior), AirPods Pro (todas las generaciones) y AirPods Max (todas las generaciones, vía Digital Crown). Con otros auriculares, la barra de menú y ⌥⌘M siguen silenciando el micrófono por hardware.</p></div>
+        <div class="card"><h3>¿Graba audio?</h3><p>No. La app solo mantiene un flujo de entrada silencioso durante las llamadas para que macOS entregue el gesto; se descarta cada búfer. Nada se graba, almacena ni transmite.</p></div>
+        <div class="card"><h3>¿Qué Mac son compatibles?</h3><p>Mac con Apple Silicon (arm64) con macOS 14 o posterior.</p></div>
+        <div class="card"><h3>¿Cómo uso la sincronización con Discord?</h3><p>El ID integrado está limitado al propietario y a 50 testers invitados tras la denegación de la aprobación RPC por Discord. Crea tu propia aplicación gratuita de Discord (los propietarios están exentos del límite de testers), activa OAuth2 → Public Client con redirect http://localhost y pega su Client ID en Settings → Discord.</p></div>
+        <div class="card"><h3>Gatekeeper bloquea el primer inicio, ¿qué hago?</h3><p>El DMG está firmado localmente y aún no está notarizado. Haz clic derecho en la app → <strong>Abrir</strong> una vez, o ejecuta <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p></div>
+        <div class="card"><h3>¿Es gratis y de código abierto?</h3><p>Sí: licencia MIT, código en GitHub, cero dependencias, sin telemetría ni cuentas.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mac-Mic-Mute-AirPods · Licencia MIT · Basado en el enfoque de
+    <a href="https://github.com/bryanoliveira/mac-mic-mute">MicMute</a> de Bryan Oliveira.
+    Sin afiliación con Apple ni Discord. ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods">GitHub</a> ·
+    <a href="https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases">Releases</a></p>
+  </footer>
+
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué AirPods funcionan con Mac-Mic-Mute-AirPods?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AirPods (3.ª generación o posterior), AirPods Pro (todas las generaciones) y AirPods Max (todas las generaciones, vía Digital Crown). Con otros auriculares, la barra de menú y el atajo Option-Command-M siguen silenciando el micrófono por hardware." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Mac-Mic-Mute-AirPods graba audio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. La app solo mantiene un flujo de entrada silencioso durante las llamadas para que macOS entregue el gesto; se descarta cada búfer. Nada se graba, almacena ni transmite." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué Mac son compatibles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mac con Apple Silicon (arm64) con macOS 14 o posterior." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo uso la sincronización con Discord?",
+      "acceptedAnswer": { "@type": "Answer", "text": "El ID integrado está limitado al propietario y a 50 testers invitados tras la denegación de la aprobación RPC por Discord. Crea tu propia aplicación gratuita de Discord (los propietarios están exentos del límite de testers), activa OAuth2 Public Client con redirect http://localhost y pega su Client ID en Settings, luego pulsa Connect." }
+    },
+    {
+      "@type": "Question",
+      "name": "Gatekeeper bloquea el primer inicio, ¿qué hago?",
+      "acceptedAnswer": { "@type": "Answer", "text": "El DMG está firmado localmente y aún no está notarizado. Haz clic derecho en la app y elige Abrir una vez, o ejecuta: xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Mac-Mic-Mute-AirPods es gratis y de código abierto?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sí. Está bajo licencia MIT, el código está en GitHub, tiene cero dependencias y no incluye telemetría ni cuentas." }
+    }
+  ]
+}
+</script>
+</body>
+</html>
