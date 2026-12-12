@@ -34,8 +34,8 @@ Discord 統合は Discord の公開 RPC プロトコルの独立実装であり�
 - macOS 14 以降（ステムジェスチャ自体には新しい macOS が必要です；非公開 SPI が利用
   できない場合、アプリはメニュー/ホットキーによるミュートに優雅に劣化します）。
 - Apple Silicon Mac（arm64）。
-- ミュートコントロールに対応した圧感ステム付き AirPods（AirPods 4、AirPods Pro 2/3、
-  AirPods Max USB-C）。他のヘッドフォンでは、メニューバーとホットキーでハードウェア
+- ミュートコントロールに対応した圧感ステム付き AirPods（AirPods 5、AirPods Pro 2/3、
+  AirPods Max 2）。他のヘッドフォンでは、メニューバーとホットキーでハードウェア
   マイクをミュートできます。
 - Discord デスクトップアプリ（オプション）。
 - ビルドに必要なもの：Swift 5.9+ ツールチェーン。Xcode 本体は不要で、Command Line

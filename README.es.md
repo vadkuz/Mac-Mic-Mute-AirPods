@@ -39,8 +39,8 @@ de Discord; no se usa código GPL.
   degrada con elegancia al silenciamiento por menú/teclado cuando la SPI privada no
   está disponible).
 - Mac con Apple Silicon (arm64).
-- AirPods con patilla sensible a la presión que admitan control de silencio (AirPods 4,
-  AirPods Pro 2/3, AirPods Max USB-C). Con otros auriculares, la barra de menú y el atajo
+- AirPods con patilla sensible a la presión que admitan control de silencio (AirPods 5,
+  AirPods Pro 2/3, AirPods Max 2). Con otros auriculares, la barra de menú y el atajo
   siguen silenciando el micrófono por hardware.
 - App de escritorio de Discord, opcional.
 - Para compilar: cadena de herramientas Swift 5.9+. No hace falta Xcode completo;

@@ -36,8 +36,8 @@ wird kein GPL-Code verwendet.
   degradiert elegant auf Stummschaltung über Menü/Hotkey, wenn die private SPI nicht
   verfügbar ist).
 - Apple-Silicon-Mac (arm64).
-- AirPods mit druckempfindlichem Stegel und Stummschalt-Steuerung (AirPods 4, AirPods
-  Pro 2/3, AirPods Max USB-C). Bei anderen Kopfhörern schalten Menüleiste und Hotkey das
+- AirPods mit druckempfindlichem Stegel und Stummschalt-Steuerung (AirPods 5, AirPods
+  Pro 2/3, AirPods Max 2). Bei anderen Kopfhörern schalten Menüleiste und Hotkey das
   Hardware-Mikrofon weiterhin stumm.
 - Discord-Desktop-App, optional.
 - Zum Bauen: Swift-5.9+-Toolchain. Vollständiges Xcode ist nicht erforderlich; die
