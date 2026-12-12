@@ -6,3 +6,4 @@ dist/
 *.sha256
 Support/AppIcon.iconset/
 .swiftpm/
+.hallmark/
