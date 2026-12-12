@@ -1,85 +1,295 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/bn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/ur/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mac-mic-mute-airpods.vercel.app/pcm/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mac-mic-mute-airpods.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mac-mic-mute-airpods.vercel.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mac-mic-mute-airpods.vercel.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mac-mic-mute-airpods.vercel.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://mac-mic-mute-airpods.vercel.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mac-mic-mute-airpods.vercel.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mac-mic-mute-airpods.vercel.app/ar/"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://mac-mic-mute-airpods.vercel.app/bn/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mac-mic-mute-airpods.vercel.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mac-mic-mute-airpods.vercel.app/ur/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://mac-mic-mute-airpods.vercel.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mac-mic-mute-airpods.vercel.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mac-mic-mute-airpods.vercel.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="pcm" href="https://mac-mic-mute-airpods.vercel.app/pcm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mac-mic-mute-airpods.vercel.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
