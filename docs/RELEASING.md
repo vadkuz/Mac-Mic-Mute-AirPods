@@ -63,13 +63,21 @@ Notes:
 - Hardened runtime is enabled automatically whenever `SIGN_IDENTITY` starts with
   `Developer ID`. No entitlements are needed for audio input; macOS handles it via TCC.
 
-## 2. Discord: RPC approval
+## 2. Discord: RPC approval — declined
 
-RPC access is restricted while the application is unapproved:
+Status as of December 2026: **Discord Developer Support declined the RPC scopes**
+(ticket #70569101). The reply states the `rpc`, `rpc.voice.read`, `rpc.voice.write`
+and `identify` scopes are listed in the documentation "for completeness' sake",
+"are not usually granted", and the functionality they enable "is not intended to
+be readily available".
 
-- only the app owner and up to **50 testers** can authorize,
-- testers must be added in the Developer Portal,
-- after approval the limit is removed.
+Consequences for the shared built-in application:
+
+- only the app owner and up to **50 App Testers** can authorize — permanently,
+  unless Discord reverses its decision;
+- the app itself is unaffected: system-wide mute works for everyone, and any
+  user can create their **own** Discord application (owners are not subject to
+  the tester limit) and paste its Client ID in Settings → Discord.
 
 ### Portal settings for the shared app
 
@@ -88,9 +96,9 @@ Scopes requested by the app: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identi
 
 RPC is a **private beta**. The Developer Portal has no "Apply for RPC" form, and the
 public docs only describe the tester list. Discord keeps a whitelist of approved
-applications (Overlayed, StreamDeck, Streamkit and a few others); approval is granted
-case by case, usually to established integrations. A small open-source app may simply
-never get an answer, so do not block a release on it.
+applications (Overlayed, StreamDeck, Streamkit and a few others). We applied through
+Developer Support (ticket #70569101) and were declined — do not block releases on
+RPC approval for the shared application.
 
 ### What works today: App Testers (up to 50)
 
@@ -98,12 +106,17 @@ never get an answer, so do not block a release on it.
 2. **App Testers** in the left sidebar.
 3. Add each early user by Discord username or user ID.
 4. They can now authorize the app and use Discord sync; everyone else gets an
-   authorization error until the application is approved.
+   authorization error with the shared ID (permanent unless Discord reverses
+   ticket #70569101) and should use their own application instead.
 
 The owner of the application always has access, which is why "create your own
 application" is a working fallback for advanced users.
 
-### Requesting approval
+### Re-applying (optional, low odds)
+
+If we ever re-apply, reply on ticket #70569101 asking what criteria or partner
+program would qualify an integration like this. The original request (kept for
+reference) was:
 
 1. Open <https://support-dev.discord.com> → **Submit a request** (Developer Support).
 2. Choose the closest category (application review / RPC / API access).
@@ -140,12 +153,13 @@ application" is a working fallback for advanced users.
 4. Wait for a reply. Approval is granted by Discord, not by the app; nothing in the
    codebase can bypass the tester limit.
 
-### Fallbacks
+### Current distribution model
 
-- Ship the app with the 50-tester limit and say so in the README: system-wide mute works
-  for everyone, Discord sync is for testers.
-- Advanced users can create **their own** Discord application (owner access needs no
-  approval) and paste its Client ID in Settings → Discord.
+- The built-in shared Client ID is capped at owner + 50 App Testers. The README
+  says so plainly; system-wide mute works for everyone regardless.
+- The primary path for everyone else: create **your own** Discord application
+  (owner access needs no approval) and paste its Client ID in Settings → Discord.
+  The README documents the exact steps, including enabling Public Client.
 - Discord's Social SDK is the recommended path for new integrations, but it covers
   friends/voice chat, not control of the desktop client's mute state, so it does not
   replace this use case.

@@ -96,26 +96,37 @@ Authorization uses **PKCE**, so a Client ID is the only thing needed — there i
 Client Secret to create, paste or store. Tokens are kept in a `0600` file at
 `~/Library/Application Support/Mac-Mic-Mute-AirPods/secrets.json`, readable only by you.
 
-### If the build already includes an app ID
+### Built-in app ID (testers only)
 
-Some builds ship a shared Discord application ID. In that case:
+Release builds ship a shared Discord application ID, so testers only have to:
 
 1. Open **Settings → Discord**.
 2. Press **Connect**.
 3. Approve the prompt in the Discord desktop app.
 
-### If you build it yourself
+Discord declined RPC approval for that shared application (developer ticket
+#70569101), so it works only for the application owner and up to 50 invited
+**App Testers**. Everyone else gets an authorization error with the built-in ID —
+use your own application below instead.
+
+### Use your own Discord application (recommended)
+
+Creating your own application makes you its owner, and owners are not subject to
+the tester limit:
 
 1. Open <https://discord.com/developers/applications> and create an application.
 2. Under **OAuth2**, add `http://localhost` as a redirect URI.
-3. Copy the **Client ID**.
-4. Build with it baked in, so users never see this step:
+3. Under **OAuth2 → Public Client**, enable it (needed for token refresh without
+   a Client Secret).
+4. Copy the **Client ID**, paste it into **Settings → Discord**, and press
+   **Connect**.
 
-   ```sh
-   DISCORD_CLIENT_ID=123456789012345678 make install
-   ```
+Building from source, you can also bake an ID into the build so users never see
+this step:
 
-   Or paste the ID into **Settings → Discord** and press **Connect**.
+```sh
+DISCORD_CLIENT_ID=123456789012345678 make install
+```
 
 Scopes requested: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 
@@ -123,10 +134,12 @@ Scopes requested: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 > refresh work without a Client Secret. Without it the app simply asks you to
 > authorize again when the token expires.
 
-> Discord restricts RPC to an application's approved testers (up to 50) until the
-> application is approved for RPC access. That limitation is on Discord's side and
-> applies to every RPC client, including this one. For a wider release, add users
-> under **App Testers** in the Developer Portal or get the application approved.
+> Discord RPC is a private beta. In December 2026 Discord Developer Support
+> declined the `rpc` / `rpc.voice.*` / `identify` scopes for the shared built-in
+> application ID (ticket #70569101): these scopes "are not usually granted", and
+> the functionality is "not intended to be readily available". Until Discord says
+> otherwise, the built-in ID is capped at the owner plus 50 App Testers; your own
+> application (above) has no such cap. System-wide muting works either way.
 
 Without Discord integration the app still mutes the hardware microphone everywhere;
 Discord's own UI just won't reflect the state. Revoke access with **Reset authorization**.
