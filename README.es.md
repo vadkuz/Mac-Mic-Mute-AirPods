@@ -1,6 +1,6 @@
 # Mac-Mic-Mute-AirPods
 
-[English](README.md) · [Русский](README.ru.md) · [中文简体](README.zh-CN.md) · **Español** · [हिन्दी](README.hi.md)
+[English](README.md) · [Русский](README.ru.md) · [中文简体](README.zh-CN.md) · **Español** · [हिन्दी](README.hi.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [اردو](README.ur.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Naijá](README.pcm.md)
 
 Una pequeña app de barra de menú para macOS que silencia el **micrófono del sistema en
 todas partes** cuando aprietas la patilla del AirPods, y mantiene el **estado de silencio

@@ -1,6 +1,6 @@
 # Mac-Mic-Mute-AirPods
 
-**English** · [Русский](README.ru.md) · [中文简体](README.zh-CN.md) · [Español](README.es.md) · [हिन्दी](README.hi.md)
+**English** · [Русский](README.ru.md) · [中文简体](README.zh-CN.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [اردو](README.ur.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Naijá](README.pcm.md)
 
 A small macOS menu-bar app that mutes the **system microphone everywhere** when you
 squeeze the AirPods stem, and keeps **Discord's mute state in sync** when you use the

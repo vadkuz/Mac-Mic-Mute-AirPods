@@ -1,6 +1,6 @@
 # Mac-Mic-Mute-AirPods
 
-[English](README.md) · **Русский** · [中文简体](README.zh-CN.md) · [Español](README.es.md) · [हिन्दी](README.hi.md)
+[English](README.md) · **Русский** · [中文简体](README.zh-CN.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [اردو](README.ur.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Naijá](README.pcm.md)
 
 Небольшое приложение для строки меню macOS, которое глушит **системный микрофон везде**,
 когда вы сжимаете ножку AirPods, и поддерживает **состояние мьюта в Discord в

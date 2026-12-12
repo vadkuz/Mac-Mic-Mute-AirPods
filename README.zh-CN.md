@@ -1,6 +1,6 @@
 # Mac-Mic-Mute-AirPods
 
-[English](README.md) · [Русский](README.ru.md) · **中文简体** · [Español](README.es.md) · [हिन्दी](README.hi.md)
+[English](README.md) · [Русский](README.ru.md) · **中文简体** · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [اردو](README.ur.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Naijá](README.pcm.md)
 
 一款小巧的 macOS 菜单栏应用：当你挤压 AirPods 腿（stem）时，它会让**整个系统的麦克风
 静音**；同时，无论你使用菜单栏、快捷键还是其他任何应用，它都会保持 **Discord 自身的

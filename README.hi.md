@@ -1,6 +1,6 @@
 # Mac-Mic-Mute-AirPods
 
-[English](README.md) · [Русский](README.ru.md) · [中文简体](README.zh-CN.md) · [Español](README.es.md) · **हिन्दी**
+[English](README.md) · [Русский](README.ru.md) · [中文简体](README.zh-CN.md) · [Español](README.es.md) · **हिन्दी** · [Français](README.fr.md) · [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Português](README.pt.md) · [اردو](README.ur.md) · [Bahasa Indonesia](README.id.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Naijá](README.pcm.md)
 
 एक छोटा macOS मेनू-बार ऐप जो AirPods स्टेम दबाने पर **सिस्टम माइक्रोफ़ोन को हर जगह
 म्यूट** कर देता है, और जब आप मेनू बार, हॉटकी या किसी अन्य ऐप का उपयोग करते हैं तो
