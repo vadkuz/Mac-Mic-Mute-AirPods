@@ -1,0 +1,4 @@
+Contact: https://github.com/vadkuz/Mac-Mic-Mute-AirPods/security/advisories/new
+Expires: 2027-12-12
+Preferred-Languages: en, ru
+Canonical: https://mac-mic-mute-airpods.vercel.app/.well-known/security.txt

@@ -1,0 +1,9 @@
+/* TEAM */
+Maintainer: Mac-Mic-Mute-AirPods contributors
+GitHub: https://github.com/vadkuz/Mac-Mic-Mute-AirPods
+Based on MicMute (MIT) by Bryan Oliveira: https://github.com/bryanoliveira/mac-mic-mute
+
+/* SITE */
+Last update: 2026-12-12
+Language: English (README available in 14 languages on GitHub)
+Standards: HTML5, plain CSS, no JavaScript frameworks, no tracking

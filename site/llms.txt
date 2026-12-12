@@ -1,0 +1,28 @@
+# Mac-Mic-Mute-AirPods
+
+> A free, open-source macOS menu-bar app (Apple Silicon, macOS 14+) that hardware-mutes the system microphone everywhere when you squeeze the AirPods stem, and optionally keeps Discord's mute/deafen state in sync over local RPC. No audio is recorded, stored, or transmitted. Repository: https://github.com/vadkuz/Mac-Mic-Mute-AirPods
+
+Mac-Mic-Mute-AirPods is a tiny menu-bar utility built on the approach of MicMute (MIT) by Bryan Oliveira: a real CoreAudio hardware mute (`kAudioDevicePropertyMute` on the default input device), not a per-app flag, plus a silent input stream opened only during calls so macOS delivers the AirPods stem-press gesture (private AVAudioApplication SPI `privateOptInToStemClickMuting`, macOS 26+) to the app. Every captured audio buffer is discarded. Optional Discord integration is an independent implementation of Discord's public local RPC protocol over the Unix socket, using OAuth2 with PKCE and a public client (no Client Secret). Tokens are stored locally in a 0600 file.
+
+Supported headphones for the stem/crown gesture: AirPods (3rd generation or later, including AirPods 4 and AirPods 5), AirPods Pro (all generations, including Pro 2 and Pro 3), and AirPods Max (all generations, via Digital Crown press). On other headphones the menu-bar click and the ⌥⌘M hotkey still hardware-mute the microphone. The app is MIT licensed, has zero dependencies and no telemetry, and recovers from crashes by unmuting on next launch (CrashGuard session marker).
+
+Discord status: in December 2026 Discord Developer Support declined the `rpc`, `rpc.voice.read`, `rpc.voice.write`, and `identify` scopes for the shared built-in application ID (ticket #70569101), calling RPC a private beta whose scopes are not usually granted. As a result, Discord sync with the built-in ID works only for the application owner and up to 50 invited App Testers. Any other user can create their own free Discord application (owners are exempt from the tester limit), enable OAuth2 → Public Client with redirect `http://localhost`, and paste its Client ID in Settings → Discord for full sync. Core muting works for everyone regardless.
+
+## Links
+
+- [Download Mac-Mic-Mute-AirPods 1.0.3 (DMG, Apple Silicon)](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.0.3/Mac-Mic-Mute-AirPods-1.0.3.dmg): latest release installer, 1.8 MB, SHA-256 aeca32a4cc01ad7bf82bf938ac95590ed37d3ef0b9237448d4efadb2b94ea289
+- [GitHub repository](https://github.com/vadkuz/Mac-Mic-Mute-AirPods): source code (Swift, SwiftPM, no external dependencies)
+- [Releases](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases): all versions with DMG downloads and checksums
+- [Full README text (machine-readable)](https://mac-mic-mute-airpods.vercel.app/llms-full.txt): complete documentation in one file
+- [README on GitHub](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/blob/main/README.md): full documentation, available in 14 languages
+
+## Key facts
+
+- Platform: macOS 14 or newer, Apple Silicon only (arm64)
+- Price: free; license: MIT
+- Current version: 1.0.3
+- Input devices: AirPods (3rd gen or later), AirPods Pro (all gens), AirPods Max (all gens) for the gesture; any input device for menu/hotkey muting
+- Discord: optional; uses local RPC socket, OAuth2+PKCE, scopes rpc, rpc.voice.read, rpc.voice.write, identify
+- Privacy: no audio recording/storage/transmission, no telemetry, no accounts; OAuth tokens in a local 0600 file
+- Distribution: direct DMG download from GitHub Releases; signed with a local identity, notarization pending (first launch via right-click → Open)
+- Not affiliated with Apple Inc. or Discord Inc.

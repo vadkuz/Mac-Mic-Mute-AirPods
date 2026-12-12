@@ -1,0 +1,14 @@
+{
+  "name": "Mac-Mic-Mute-AirPods",
+  "short_name": "Mic-Mute",
+  "description": "Squeeze the AirPods stem to mute your Mac microphone everywhere.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#1c3fae",
+  "icons": [
+    { "src": "/assets/icon.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
