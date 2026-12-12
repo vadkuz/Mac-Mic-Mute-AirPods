@@ -29,7 +29,7 @@ CoreAudio 硬件静音，而不是某个应用内部的标志，并保持一条�
 - macOS 14 或更高版本（腿部手势本身需要较新的 macOS；当私有 SPI 不可用时，应用会
   优雅降级为菜单/快捷键静音）。
 - Apple 芯片 Mac（arm64）。
-- 支持静音控制的带压感腿部 AirPods（AirPods 5、AirPods Pro 2/3、AirPods Max 2）。
+- 支持静音控制的带压感腿部 AirPods（AirPods（第 3 代及更新机型）、AirPods Pro（所有代）、AirPods Max（所有代））。
   使用其他耳机时，菜单栏与快捷键仍可静音硬件麦克风。
 - Discord 桌面应用（可选）。
 - 编译需要：Swift 5.9+ 工具链。无需完整 Xcode；Command Line Tools 即可，包括

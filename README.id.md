@@ -36,8 +36,7 @@ digunakan.
   menurun dengan anggun ke pembisuan melalui menu/hotkey ketika SPI privat tidak
   tersedia).
 - Mac Apple Silicon (arm64).
-- AirPods dengan batang sensitif tekanan yang mendukung kontrol bisu (AirPods 5, AirPods
-  Pro 2/3, AirPods Max 2). Pada headphone lain, bilah menu dan hotkey tetap membisukan
+- AirPods dengan batang sensitif tekanan yang mendukung kontrol bisu (AirPods (generasi ke-3 atau lebih baru), AirPods Pro (semua generasi), AirPods Max (semua generasi)). Pada headphone lain, bilah menu dan hotkey tetap membisukan
   mikrofon perangkat keras.
 - Aplikasi desktop Discord, opsional.
 - Untuk membangun: toolchain Swift 5.9+. Xcode lengkap tidak diperlukan; Command Line
