@@ -38,9 +38,12 @@ public de Discord ; aucun code GPL n'est utilisé.
   l'application se dégrade gracieusement vers le muet par menu/raccourci lorsque l'SPI
   privée est indisponible).
 - Mac Apple Silicon (arm64).
-- AirPods à tige sensible à la pression prenant en charge le contrôle du muet (AirPods (3e génération ou plus récents),
-  AirPods Pro (toutes générations), AirPods Max (toutes générations)). Sur d'autres casques, la barre de menus et le
-  raccourci coupent toujours le micro matériel.
+- AirPods à tige sensible à la pression prenant en charge le contrôle du muet :
+  - AirPods (3e génération ou plus récents)
+  - AirPods Pro (toutes générations)
+  - AirPods Max (toutes générations)
+
+  Sur d'autres casques, la barre de menus et le raccourci coupent toujours le micro matériel.
 - Application Discord pour bureau, optionnelle.
 - Pour compiler : chaîne d'outils Swift 5.9+. Xcode complet n'est pas requis ; les
   Command Line Tools fonctionnent, y compris `swift test` (la suite utilise Swift

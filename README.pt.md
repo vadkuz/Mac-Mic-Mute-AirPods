@@ -36,8 +36,12 @@ público do Discord; nenhum código GPL é usado.
 - macOS 14 ou mais novo (o gesto da haste em si precisa de um macOS recente; o app degrada
   graciosamente para mudo pelo menu/atalho quando a SPI privada está indisponível).
 - Mac com Apple Silicon (arm64).
-- AirPods com haste sensível à pressão que suporte controle de mudo (AirPods (3.ª geração ou posterior), AirPods Pro (todas as gerações), AirPods Max (todas as gerações)). Em outros fones, a barra de menus e o atalho ainda silenciam
-  o microfone de hardware.
+- AirPods com haste sensível à pressão que suporte controle de mudo:
+  - AirPods (3.ª geração ou posterior)
+  - AirPods Pro (todas as gerações)
+  - AirPods Max (todas as gerações)
+
+  Em outros fones, a barra de menus e o atalho ainda silenciam o microfone de hardware.
 - App para desktop do Discord, opcional.
 - Para compilar: toolchain Swift 5.9+. Xcode completo não é necessário; as Command Line
   Tools funcionam, incluindo `swift test` (a suíte usa o Swift Testing da Apple, que vem

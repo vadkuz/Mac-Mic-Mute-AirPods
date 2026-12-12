@@ -32,9 +32,12 @@ RPC protocol; dem no use any GPL code.
 - macOS 14 or newer (di stem gesture sef need recent macOS; di app go degrade gracefully
   to menu/hotkey muting wen di private SPI no dey available).
 - Apple Silicon Mac (arm64).
-- AirPods wit press-sensitive stem wey support mute control (AirPods (3rd gen or later), AirPods Pro (all generations),
-  AirPods Max (all generations)). For oda headfones, di menu bar and hotkey still dey mute di hardware
-  mic.
+- AirPods wit press-sensitive stem wey support mute control:
+  - AirPods (3rd gen or later)
+  - AirPods Pro (all generations)
+  - AirPods Max (all generations)
+
+  For oda headfones, di menu bar and hotkey still dey mute di hardware mic.
 - Discord desktop app, optional.
 - To build: Swift 5.9+ toolchain. You no need full Xcode; Command Line Tools dey work,
   including `swift test` (di suite dey use Apple Swift Testing wey dey come wit CLT).

@@ -29,9 +29,12 @@ implementation of Discord's public RPC protocol; no GPL code is used.
 - macOS 14 or newer (the stem gesture itself needs a recent macOS; the app degrades
   gracefully to menu/hotkey muting when the private SPI is unavailable).
 - Apple Silicon Mac (arm64).
-- AirPods with a press-sensitive stem that supports mute control (AirPods (3rd generation or later),
-  AirPods Pro (all generations), AirPods Max (all generations)). On other headphones the menu bar and hotkey
-  still mute the hardware mic.
+- AirPods with a press-sensitive stem that supports mute control:
+  - AirPods (3rd generation or later)
+  - AirPods Pro (all generations)
+  - AirPods Max (all generations)
+
+  On other headphones the menu bar and hotkey still mute the hardware mic.
 - Discord desktop app, optional.
 - To build: Swift 5.9+ toolchain. Full Xcode is not required; Command Line Tools work,
   including `swift test` (the suite uses Apple's Swift Testing, which ships with CLT).
