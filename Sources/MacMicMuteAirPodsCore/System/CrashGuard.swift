@@ -1,3 +1,4 @@
+import CoreAudio
 import Foundation
 import Darwin
 
@@ -25,14 +26,25 @@ public final class CrashGuard {
 
     /// Call once the MicController exists, before the app starts reacting.
     public func begin(mic: MicController) {
+        var recovered = true
         if let session = readSession(), !session.clean {
             Log.app.warning("Previous session ended uncleanly (muted=\(session.muted)); recovering")
             if session.muted || mic.isMuted {
-                mic.setMuted(false)
+                if mic.deviceID == kAudioObjectUnknown {
+                    // No input device to unmute yet. Keep the old marker so
+                    // the next launch retries recovery instead of silently
+                    // forgetting the previous session died muted.
+                    recovered = false
+                    Log.app.warning("No input device at launch; keeping crash marker for the next launch")
+                } else {
+                    mic.setMuted(false)
+                }
             }
         }
         lastMuted = mic.isMuted
-        writeSession(muted: mic.isMuted)
+        if recovered {
+            writeSession(muted: mic.isMuted)
+        }
         active = true
     }
 

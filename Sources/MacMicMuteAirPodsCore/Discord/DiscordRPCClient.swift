@@ -528,9 +528,18 @@ public final class DiscordRPCClient {
                 }
                 self.storeTokens(json, token: token)
                 self.authenticate(token: token)
-            case .failure:
+            case .failure(let error):
                 self.accessToken = nil
                 self.tokenExpiry = nil
+                // Only a definitive invalid_grant means the stored refresh
+                // token is dead. Transient failures (offline, 5xx) keep the
+                // stored credentials so the next launch can retry refresh
+                // instead of forcing a full re-authorization.
+                if case DiscordRPCError.http(_, let message) = error,
+                   message.contains("invalid_grant") {
+                    DispatchQueue.main.async { self.onTokenInvalid?() }
+                    self.refreshToken = nil
+                }
                 self.authorize()
             }
         }
@@ -551,9 +560,12 @@ public final class DiscordRPCClient {
             case .failure(let error):
                 self.authenticating = false
                 if case DiscordRPCError.commandFailed(let code, _) = error, code == 4009 {
+                    // Expired access token: refresh first. Stored credentials
+                    // are only wiped if Discord definitively rejects the
+                    // refresh token (see refreshAccessToken), never just
+                    // because we momentarily cannot reach it.
                     self.accessToken = nil
                     self.tokenExpiry = nil
-                    DispatchQueue.main.async { self.onTokenInvalid?() }
                     if self.refreshToken != nil {
                         self.refreshAccessToken()
                     } else {
@@ -833,6 +845,15 @@ public final class DiscordRPCClient {
     private static func openSocket(path: String) -> Int32? {
         let descriptor = socket(AF_UNIX, SOCK_STREAM, 0)
         guard descriptor >= 0 else { return nil }
+
+        // Darwin.write() to a peer-closed socket raises SIGPIPE, whose
+        // default action kills the process. SO_NOSIGPIPE makes it return
+        // EPIPE instead, which sendFrame already handles as a disconnect.
+        var noSigPipe: Int32 = 1
+        _ = withUnsafePointer(to: &noSigPipe) {
+            setsockopt(descriptor, SOL_SOCKET, SO_NOSIGPIPE, $0,
+                       socklen_t(MemoryLayout<Int32>.size))
+        }
 
         var address = sockaddr_un()
         address.sun_family = sa_family_t(AF_UNIX)

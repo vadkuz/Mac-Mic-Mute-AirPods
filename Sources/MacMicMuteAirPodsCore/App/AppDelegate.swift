@@ -24,6 +24,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private var ignoreStemEventsUntil = Date.distantPast
     private var workspaceObservers: [NSObjectProtocol] = []
     private var terminating = false
+    private var streamFailureCount = 0
     private var didShowPermissionAlert = false
 
     public override init() {
@@ -152,6 +153,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         watcher.onChange = { [weak self] active in
             guard let self else { return }
             if active {
+                self.streamFailureCount = 0
                 self.callStream.start()
             } else {
                 self.callStream.stop()
@@ -163,9 +165,17 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             guard let self else { return }
             self.model.lastError = "Could not start the silent input stream"
             self.refreshUI()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            // Bounded backoff: a permanently failing stream (e.g. denied
+            // microphone permission) must not retry every 3s for the whole
+            // call. The counter resets on the next mic-use activation.
+            self.streamFailureCount += 1
+            guard self.streamFailureCount <= 5 else { return }
+            let delay = min(3.0 * pow(2.0, Double(self.streamFailureCount - 1)), 30.0)
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                guard let self else { return }
                 guard self.watcher.othersUsingMic, !self.callStream.isActive else { return }
                 self.callStream.start()
+                if self.callStream.isActive { self.streamFailureCount = 0 }
             }
         }
 
@@ -710,7 +720,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             guard let self else { return }
             Log.app.info("Woke from sleep; rebuilding audio listeners")
             self.watcher.restart()
-            self.callStream.restartIfDeviceChanged()
+            self.callStream.restart()
+            self.mic.reinstallMuteListener()
             self.mic.poll()
             self.discord.reconnectIfNeeded()
             self.refreshUI()

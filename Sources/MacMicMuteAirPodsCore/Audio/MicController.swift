@@ -79,6 +79,14 @@ public final class MicController {
         Self.deviceName(deviceID)
     }
 
+    /// Reinstalls the mute listener after wake: HAL listeners can be
+    /// silently invalidated across sleep, and the 2-10s poll alone would
+    /// leave external mute changes unnoticed until the next tick.
+    public func reinstallMuteListener() {
+        removeMuteListener()
+        installMuteListener()
+    }
+
     // MARK: - Volume fallback
 
     private func setVolumeFallback(muted: Bool) {
