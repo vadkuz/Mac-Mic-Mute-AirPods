@@ -96,6 +96,10 @@
   .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
   .langs a { color: var(--muted); text-decoration: none; }
   .langs a:hover { color: var(--ink); text-decoration: underline; }
+
+  .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
 <script src="/assets/lang.js"></script>
 </head>
@@ -157,7 +161,7 @@
       </ol>
       <p>AirPods (तीसरी पीढ़ी या बाद के), AirPods Pro (सभी पीढ़ियाँ) और AirPods Max (सभी पीढ़ियाँ) के साथ काम करता है। अन्य हेडफ़ोन पर मेनू बार और ⌥⌘M फिर भी हार्डवेयर माइक को म्यूट करते हैं।</p>
       <p class="note">DMG स्थानीय पहचान से साइन किया गया है और अभी नोटराइज़ नहीं है, इसलिए Gatekeeper एक बार पूछ सकता है: ऐप पर राइट-क्लिक → <strong>Open</strong>, या चलाएँ
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>।</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="कॉपी हो गया!">कॉपी करें</button>।</p>
     </section>
 
     <section>
@@ -181,7 +185,7 @@
         <div class="card"><h3>क्या यह ऑडियो रिकॉर्ड करता है?</h3><p>नहीं। ऐप कॉल के दौरान केवल एक मौन इनपुट स्ट्रीम रखता है ताकि macOS इशारा पहुँचाए; हर बफ़र फेंक दिया जाता है। कुछ भी रिकॉर्ड, संग्रहीत या प्रसारित नहीं होता।</p></div>
         <div class="card"><h3>कौन से Mac समर्थित हैं?</h3><p>macOS 14 या नए के साथ Apple सिलिकॉन Mac (arm64)।</p></div>
         <div class="card"><h3>Discord सिंक का उपयोग कैसे करूँ?</h3><p>Discord द्वारा RPC स्वीकृति अस्वीकार किए जाने के बाद अंतर्निहित ID मालिक और 50 आमंत्रित परीक्षकों तक सीमित है। अपना मुफ़्त Discord एप्लिकेशन बनाएँ (मालिक परीक्षक सीमा से मुक्त हैं), OAuth2 → Public Client को redirect http://localhost के साथ सक्षम करें, और उसका Client ID Settings → Discord में चिपकाएँ।</p></div>
-        <div class="card"><h3>Gatekeeper पहले लॉन्च को रोकता है — क्या करूँ?</h3><p>DMG स्थानीय रूप से साइन किया गया है और अभी नोटराइज़ नहीं है। ऐप पर राइट-क्लिक → <strong>Open</strong> एक बार करें, या चलाएँ <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>।</p></div>
+        <div class="card"><h3>Gatekeeper पहले लॉन्च को रोकता है — क्या करूँ?</h3><p>DMG स्थानीय रूप से साइन किया गया है और अभी नोटराइज़ नहीं है। ऐप पर राइट-क्लिक → <strong>Open</strong> एक बार करें, या चलाएँ <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="कॉपी हो गया!">कॉपी करें</button>।</p></div>
         <div class="card"><h3>क्या यह मुफ़्त और ओपन सोर्स है?</h3><p>हाँ — MIT लाइसेंस, सोर्स GitHub पर, शून्य निर्भरताएँ, कोई टेलीमेट्री या खाते नहीं।</p></div>
       </div>
     </section>

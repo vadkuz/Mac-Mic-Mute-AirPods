@@ -54,6 +54,47 @@
     });
   }
 
+  function copyText(text) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand('copy')) resolve();
+        else reject(new Error('copy failed'));
+      } catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', function () {
+      var btns = document.querySelectorAll('[data-copy]');
+      for (var i = 0; i < btns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            copyText(btn.getAttribute('data-copy')).then(function () {
+              var orig = btn.textContent;
+              btn.textContent = btn.getAttribute('data-copied') || 'Copied!';
+              btn.classList.add('copied');
+              setTimeout(function () {
+                btn.textContent = orig;
+                btn.classList.remove('copied');
+              }, 1600);
+            }).catch(function () { /* clipboard unavailable: ignore */ });
+          });
+        })(btns[i]);
+      }
+    });
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { pickLocale: pickLocale, LOCALES: LOCALES };
   }

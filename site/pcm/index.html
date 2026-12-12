@@ -95,6 +95,10 @@
   .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
   .langs a { color: var(--muted); text-decoration: none; }
   .langs a:hover { color: var(--ink); text-decoration: underline; }
+
+  .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
 <script src="/assets/lang.js"></script>
 </head>
@@ -156,7 +160,7 @@
       </ol>
       <p>E dey work wit AirPods (3rd generation or later), AirPods Pro (all generations) and AirPods Max (all generations). For oda headfones, di menu bar and ⌥⌘M still dey mute di hardware mic.</p>
       <p class="note">Dem sign di DMG wit local identity and e never notarize yet, so Gatekeeper fit ask once: right-click di app → <strong>Open</strong>, or run
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Don copy am!">Copy</button>.</p>
     </section>
 
     <section>
@@ -180,7 +184,7 @@
         <div class="card"><h3>E dey record audio?</h3><p>No. Di app only dey hold silent input stream during calls make macOS deliver di gesture; dem dey throw away everi buffer. Dem no dey record, store, or send anything.</p></div>
         <div class="card"><h3>Wetin Mac dem support?</h3><p>Apple Silicon Macs (arm64) wey dey run macOS 14 or newer.</p></div>
         <div class="card"><h3>How I go use Discord sync?</h3><p>Di built-in ID dey limited to di owner plus 50 invited testers after Discord decline RPC approval. Create your own free Discord application (owners dey exempt from di tester limit), enable OAuth2 → Public Client wit redirect http://localhost, and paste im Client ID enter Settings → Discord.</p></div>
-        <div class="card"><h3>Gatekeeper block di first launch, wetin I go do?</h3><p>Dem sign di DMG locally and e never notarize yet. Right-click di app → <strong>Open</strong> once, or run <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p></div>
+        <div class="card"><h3>Gatekeeper block di first launch, wetin I go do?</h3><p>Dem sign di DMG locally and e never notarize yet. Right-click di app → <strong>Open</strong> once, or run <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Don copy am!">Copy</button>.</p></div>
         <div class="card"><h3>E free and open source?</h3><p>Yes — MIT license, source dey for GitHub, zero dependencies, no telemetry or accounts.</p></div>
       </div>
     </section>

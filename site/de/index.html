@@ -96,6 +96,10 @@
   .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
   .langs a { color: var(--muted); text-decoration: none; }
   .langs a:hover { color: var(--ink); text-decoration: underline; }
+
+  .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
 <script src="/assets/lang.js"></script>
 </head>
@@ -158,7 +162,7 @@
       </ol>
       <p>Funktioniert mit AirPods (3. Generation oder neuer), AirPods Pro (alle Generationen) und AirPods Max (alle Generationen). Bei anderen Kopfhörern schalten Menüleiste und ⌥⌘M das Hardware-Mikrofon weiterhin stumm.</p>
       <p class="note">Das DMG ist mit einer lokalen Identität signiert und noch nicht notarisiert, sodass Gatekeeper einmal fragen kann: Rechtsklick auf die App → <strong>Öffnen</strong>, oder führe aus
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Kopiert!">Kopieren</button>.</p>
     </section>
 
     <section>
@@ -182,7 +186,7 @@
         <div class="card"><h3>Zeichnet sie Audio auf?</h3><p>Nein. Die App hält nur einen stillen Eingabestream während Anrufen offen, damit macOS die Geste zustellt; jeder Puffer wird verworfen. Es wird nichts aufgezeichnet, gespeichert oder übertragen.</p></div>
         <div class="card"><h3>Welche Macs werden unterstützt?</h3><p>Apple-Silicon-Macs (arm64) mit macOS 14 oder neuer.</p></div>
         <div class="card"><h3>Wie nutze ich die Discord-Synchronisation?</h3><p>Die eingebaute ID ist nach der Ablehnung der RPC-Freigabe durch Discord auf den Besitzer und 50 eingeladene Tester beschränkt. Erstelle deine eigene kostenlose Discord-Anwendung (Besitzer sind vom Tester-Limit befreit), aktiviere OAuth2 → Public Client mit Redirect http://localhost und füge ihre Client-ID unter Settings → Discord ein.</p></div>
-        <div class="card"><h3>Gatekeeper blockiert den ersten Start — was tun?</h3><p>Das DMG ist lokal signiert und noch nicht notarisiert. Rechtsklick auf die App → <strong>Öffnen</strong> einmalig, oder führe aus <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>.</p></div>
+        <div class="card"><h3>Gatekeeper blockiert den ersten Start — was tun?</h3><p>Das DMG ist lokal signiert und noch nicht notarisiert. Rechtsklick auf die App → <strong>Öffnen</strong> einmalig, oder führe aus <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="Kopiert!">Kopieren</button>.</p></div>
         <div class="card"><h3>Ist sie kostenlos und Open Source?</h3><p>Ja — MIT-Lizenz, Quellcode auf GitHub, null Abhängigkeiten, keine Telemetrie und keine Konten.</p></div>
       </div>
     </section>

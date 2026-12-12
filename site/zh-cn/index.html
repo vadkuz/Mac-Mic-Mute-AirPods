@@ -96,6 +96,10 @@
   .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
   .langs a { color: var(--muted); text-decoration: none; }
   .langs a:hover { color: var(--ink); text-decoration: underline; }
+
+  .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
 <script src="/assets/lang.js"></script>
 </head>
@@ -156,7 +160,7 @@
       </ol>
       <p>适用于 AirPods（第 3 代及更新机型）、AirPods Pro（所有代）和 AirPods Max（所有代）。使用其他耳机时，菜单栏与 ⌥⌘M 仍可静音硬件麦克风。</p>
       <p class="note">DMG 使用本地身份签名，尚未公证，因此 Gatekeeper 可能会询问一次：右键单击应用 → <strong>打开</strong>，或运行
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>。</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="已复制">复制</button>。</p>
     </section>
 
     <section>
@@ -180,7 +184,7 @@
         <div class="card"><h3>它会录音吗？</h3><p>不会。应用仅在通话期间保持静默输入流，让 macOS 送达手势；每个缓冲区都被丢弃。不会录制、存储或传输任何内容。</p></div>
         <div class="card"><h3>支持哪些 Mac？</h3><p>运行 macOS 14 或更高版本的 Apple 芯片 Mac（arm64）。</p></div>
         <div class="card"><h3>如何使用 Discord 同步？</h3><p>Discord 拒绝 RPC 批准后，内置 ID 仅限所有者和 50 位受邀测试者。创建你自己的免费 Discord 应用（所有者不受测试者上限限制），启用 OAuth2 → Public Client 并设置重定向 http://localhost，再将 Client ID 粘贴到 Settings → Discord。</p></div>
-        <div class="card"><h3>Gatekeeper 阻止首次启动怎么办？</h3><p>DMG 使用本地签名，尚未公证。右键单击应用 → <strong>打开</strong>一次，或运行 <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>。</p></div>
+        <div class="card"><h3>Gatekeeper 阻止首次启动怎么办？</h3><p>DMG 使用本地签名，尚未公证。右键单击应用 → <strong>打开</strong>一次，或运行 <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="已复制">复制</button>。</p></div>
         <div class="card"><h3>它是免费开源的吗？</h3><p>是的——MIT 许可证，源码在 GitHub，零依赖，无遥测、无帐户。</p></div>
       </div>
     </section>

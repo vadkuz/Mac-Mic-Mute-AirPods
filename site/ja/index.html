@@ -96,6 +96,10 @@
   .langs { text-align: center; font-size: 14px; color: var(--muted); margin: 2px 0 0; }
   .langs a { color: var(--muted); text-decoration: none; }
   .langs a:hover { color: var(--ink); text-decoration: underline; }
+
+  .copy-btn { margin-inline-start: 8px; padding: 2px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; vertical-align: middle; }
+  .copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .copy-btn.copied { border-color: var(--brand); color: var(--brand); }
 </style>
 <script src="/assets/lang.js"></script>
 </head>
@@ -157,7 +161,7 @@
       </ol>
       <p>AirPods（第3世代以降）、AirPods Pro（全世代）、AirPods Max（全世代）に対応します。他のヘッドフォンでは、メニューバーと ⌥⌘M でハードウェアマイクをミュートできます。</p>
       <p class="note">DMG はローカルアイデンティティで署名されており、まだ公証されていません。そのため Gatekeeper が一度確認する場合があります：アプリを右クリック → <strong>開く</strong>、または次を実行してください：
-      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>。</p>
+      <code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="コピーしました">コピー</button>。</p>
     </section>
 
     <section>
@@ -181,7 +185,7 @@
         <div class="card"><h3>音声は録音されますか？</h3><p>いいえ。アプリは通話中に無音入力ストリームを保持するだけで、macOS がジェスチャを届けます。すべてのバッファは破棄されます。何も録音、保存、送信されません。</p></div>
         <div class="card"><h3>対応する Mac はどれですか？</h3><p>macOS 14 以降の Apple Silicon Mac（arm64）です。</p></div>
         <div class="card"><h3>Discord 同期はどう使いますか？</h3><p>Discord が RPC 承認を拒否したため、組み込み ID は所有者と招待された50名のテスターに限定されます。自分の無料 Discord アプリケーションを作成し（所有者はテスター上限の対象外）、リダイレクト http://localhost で OAuth2 → Public Client を有効にして、その Client ID を Settings → Discord に貼り付けてください。</p></div>
-        <div class="card"><h3>Gatekeeper が初回起動をブロックします。どうすれば？</h3><p>DMG はローカルで署名されていますが、まだ公証されていません。アプリを右クリック → <strong>開く</strong>を一度実行するか、次を実行してください：<code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code>。</p></div>
+        <div class="card"><h3>Gatekeeper が初回起動をブロックします。どうすれば？</h3><p>DMG はローカルで署名されていますが、まだ公証されていません。アプリを右クリック → <strong>開く</strong>を一度実行するか、次を実行してください：<code>xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app</code> <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Mac-Mic-Mute-AirPods.app" data-copied="コピーしました">コピー</button>。</p></div>
         <div class="card"><h3>無料でオープンソースですか？</h3><p>はい。MIT ライセンス、ソースコードは GitHub、依存関係ゼロ、テレメトリやアカウントもありません。</p></div>
       </div>
     </section>
