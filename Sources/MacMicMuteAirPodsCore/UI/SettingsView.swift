@@ -42,9 +42,16 @@ public struct SettingsView: View {
         case general, ignored, discord, diagnostics
     }
 
+    private enum RecordingTarget: Hashable {
+        case mute, settings
+    }
+
     private final class UIState: ObservableObject {
         @Published var selection: Tab = .general
         @Published var newIgnoredID = ""
+        @Published var recordingTarget: RecordingTarget?
+        @Published var hotkeyMessage: String?
+        let recorder = HotkeyRecorder()
     }
 
     public init(settings: AppSettings, model: AppModel, actions: SettingsActions) {
@@ -70,6 +77,80 @@ public struct SettingsView: View {
         }
         .padding(16)
         .frame(minWidth: 660, minHeight: 500)
+        .onChange(of: ui.selection) { _, _ in
+            if ui.recordingTarget != nil { ui.recorder.cancel() }
+        }
+        .onDisappear { ui.recorder.stop() }
+    }
+
+    private func toggleRecording(_ target: RecordingTarget) {
+        if ui.recordingTarget == target {
+            ui.recorder.cancel()
+            return
+        }
+        ui.recordingTarget = target
+        ui.hotkeyMessage = nil
+        ui.recorder.start { outcome in
+            ui.recordingTarget = nil
+            switch outcome {
+            case .cancelled:
+                break
+            case .invalid(let message):
+                ui.hotkeyMessage = message
+            case .captured(let combination):
+                applyRecorded(combination, to: target)
+            }
+        }
+    }
+
+    private func applyRecorded(_ combination: HotkeyCombination, to target: RecordingTarget) {
+        switch target {
+        case .mute:
+            if combination == settings.settingsHotkey {
+                ui.hotkeyMessage = "Already used by the Settings hotkey \(combination.displayString)."
+            } else {
+                settings.muteHotkey = combination
+                ui.hotkeyMessage = "Mute hotkey set to \(combination.displayString)."
+            }
+        case .settings:
+            if combination == settings.muteHotkey {
+                ui.hotkeyMessage = "Already used by the mute hotkey \(combination.displayString)."
+            } else {
+                settings.settingsHotkey = combination
+                ui.hotkeyMessage = "Settings hotkey set to \(combination.displayString)."
+            }
+        }
+    }
+
+    private func resetHotkey(_ target: RecordingTarget) {
+        ui.hotkeyMessage = nil
+        switch target {
+        case .mute: settings.muteHotkey = .defaultMute
+        case .settings: settings.settingsHotkey = .defaultSettings
+        }
+    }
+
+    private func hotkeyRow(
+        title: String,
+        combo: HotkeyCombination,
+        target: RecordingTarget,
+        isDefault: Bool
+    ) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Text(combo.displayString)
+                .font(.system(.body, design: .monospaced))
+                .foregroundStyle(.secondary)
+            Button(ui.recordingTarget == target ? "Press keys… (Esc)" : "Record…") {
+                toggleRecording(target)
+            }
+            .accessibilityLabel("Record a new \(title) hotkey")
+            .accessibilityHint("Press a key combination with Command, Option or Control. Escape cancels.")
+            Button("Reset") { resetHotkey(target) }
+                .disabled(isDefault || ui.recordingTarget != nil)
+                .accessibilityLabel("Reset \(title) hotkey to the default")
+        }
     }
 
     // MARK: - General
@@ -89,7 +170,26 @@ public struct SettingsView: View {
                                 }
                             }
                         ))
-                        Toggle("Global hotkey ⌥⌘M", isOn: $settings.hotkeyEnabled)
+                        Toggle("Global hotkey \(settings.muteHotkey.displayString)", isOn: $settings.hotkeyEnabled)
+                        hotkeyRow(
+                            title: "Mute microphone",
+                            combo: settings.muteHotkey,
+                            target: .mute,
+                            isDefault: settings.muteHotkey == .defaultMute)
+                        hotkeyRow(
+                            title: "Open Settings",
+                            combo: settings.settingsHotkey,
+                            target: .settings,
+                            isDefault: settings.settingsHotkey == .defaultSettings)
+                        if let hotkeyMessage = ui.hotkeyMessage {
+                            Text(hotkeyMessage)
+                                .font(.caption)
+                                .foregroundStyle(hotkeyMessage.hasSuffix(".") && hotkeyMessage.contains("set to") ? Color.secondary : Color.red)
+                        } else {
+                            Text("Record needs ⌘, ⌥ or ⌃ with a key. \(settings.settingsHotkey.displayString) opens Settings from anywhere; Esc cancels recording.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                         Toggle("Sound feedback", isOn: $settings.soundFeedback)
                         Toggle("Mirror Discord mute to system mic", isOn: $settings.mirrorDiscordMute)
                         Toggle("Undeafen when unmuting from AirPods", isOn: $settings.undeafenOnUnmute)
@@ -102,7 +202,7 @@ public struct SettingsView: View {
                         actions.onToggleMute()
                     }
                     Spacer()
-                    Text("Keyboard: ⌥⌘M toggles from anywhere.")
+                    Text("Keyboard: \(settings.muteHotkey.displayString) toggles from anywhere.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -144,7 +244,7 @@ public struct SettingsView: View {
                     : "\(model.statusTitle). Activate to toggle the microphone.")
                 .accessibilityHint(model.permission == .denied
                     ? "Opens System Settings, Privacy and Security, Microphone."
-                    : "Keyboard shortcut Option-Command-M also toggles.")
+                    : "Keyboard shortcut \(settings.muteHotkey.spokenDescription) also toggles.")
                 Divider()
                 statusRow("Stem gesture", model.stemGestureActive ? "Active" : "Unavailable",
                           good: model.stemGestureActive)

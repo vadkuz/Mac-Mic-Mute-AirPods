@@ -36,7 +36,7 @@ public final class MenuBarController: NSObject, NSMenuDelegate {
         button.setAccessibilityLabel(model.statusTitle)
         button.setAccessibilityHelp(
             "\(model.statusTitle). Activate to toggle the microphone. "
-                + "Keyboard: Option-Command-M toggles from anywhere; "
+                + "Keyboard: \(settings.muteHotkey.spokenDescription) toggles from anywhere; "
                 + "the context menu (VoiceOver keys or right-click) opens settings.")
         button.contentTintColor = model.micState == .muted ? .systemRed : nil
         button.toolTip = "\(model.statusTitle)\n\(model.isMuted ? "Click to unmute" : "Click to mute") · Right-click for menu"

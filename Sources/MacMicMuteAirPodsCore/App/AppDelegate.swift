@@ -14,12 +14,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let statusItem = MenuBarController()
     private let onboardingWindow = OnboardingWindowController()
     private let settingsWindow = SettingsWindowController()
-    private let hotKey = HotKey()
-    private let settingsHotKey = HotKey(
-        keyCode: UInt32(kVK_ANSI_Comma),
-        modifiers: UInt32(cmdKey | optionKey),
-        identifier: 2,
-        displayName: "⌥⌘,")
+    private var hotKey: HotKey
+    private var settingsHotKey: HotKey
     private let crashGuard = CrashGuard()
     private let discord = DiscordRPCClient()
 
@@ -37,6 +33,16 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         let settings = AppSettings.shared
         self.settings = settings
         self.model = AppModel(settings: settings)
+        hotKey = HotKey(
+            keyCode: settings.muteHotkey.keyCode,
+            modifiers: settings.muteHotkey.carbonModifiers,
+            identifier: 1,
+            displayName: settings.muteHotkey.displayString)
+        settingsHotKey = HotKey(
+            keyCode: settings.settingsHotkey.keyCode,
+            modifiers: settings.settingsHotkey.carbonModifiers,
+            identifier: 2,
+            displayName: settings.settingsHotkey.displayString)
         super.init()
     }
 
@@ -272,6 +278,18 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         settings.$hotkeyEnabled
             .dropFirst()
             .sink { [weak self] enabled in self?.configureHotKey(enabled) }
+            .store(in: &cancellables)
+
+        settings.$muteHotkey
+            .dropFirst()
+            // @Published emits before the storage is updated, so use the
+            // emitted value instead of reading settings.muteHotkey here.
+            .sink { [weak self] combination in self?.rebuildMuteHotKey(combination) }
+            .store(in: &cancellables)
+
+        settings.$settingsHotkey
+            .dropFirst()
+            .sink { [weak self] combination in self?.rebuildSettingsHotKey(combination) }
             .store(in: &cancellables)
 
         settings.$ignoredBundleIDs
@@ -521,8 +539,37 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         if !hotKey.register() {
-            model.lastError = "Hotkey ⌥⌘M is already in use"
+            model.lastError = "Hotkey \(settings.muteHotkey.displayString) is already in use"
             settings.hotkeyEnabled = false
+            refreshUI()
+        }
+    }
+
+    /// The user recorded a new mute combination: swap the Carbon registration.
+    private func rebuildMuteHotKey(_ combination: HotkeyCombination) {
+        hotKey.unregister()
+        hotKey = HotKey(
+            keyCode: combination.keyCode,
+            modifiers: combination.carbonModifiers,
+            identifier: 1,
+            displayName: combination.displayString)
+        hotKey.onPress = { [weak self] in self?.toggleMute() }
+        if settings.hotkeyEnabled {
+            configureHotKey(true)
+        }
+    }
+
+    /// The user recorded a new open-Settings combination.
+    private func rebuildSettingsHotKey(_ combination: HotkeyCombination) {
+        settingsHotKey.unregister()
+        settingsHotKey = HotKey(
+            keyCode: combination.keyCode,
+            modifiers: combination.carbonModifiers,
+            identifier: 2,
+            displayName: combination.displayString)
+        settingsHotKey.onPress = { [weak self] in self?.showSettings() }
+        if !settingsHotKey.register() {
+            model.lastError = "Settings hotkey \(settings.settingsHotkey.displayString) is already in use"
             refreshUI()
         }
     }

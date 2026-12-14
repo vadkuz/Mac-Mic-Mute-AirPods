@@ -11,6 +11,10 @@ public final class AppSettings: ObservableObject {
         static let ignored = "ignoredBundleIDs"
         static let sound = "soundFeedback"
         static let hotkey = "hotkeyEnabled"
+        static let muteHotkeyKeyCode = "muteHotkeyKeyCode"
+        static let muteHotkeyModifiers = "muteHotkeyModifiers"
+        static let settingsHotkeyKeyCode = "settingsHotkeyKeyCode"
+        static let settingsHotkeyModifiers = "settingsHotkeyModifiers"
         static let mirror = "mirrorDiscordMute"
         static let undeafen = "undeafenOnUnmute"
         static let discordEnabled = "discordEnabled"
@@ -34,6 +38,22 @@ public final class AppSettings: ObservableObject {
 
     @Published public var hotkeyEnabled: Bool {
         didSet { defaults.set(hotkeyEnabled, forKey: Keys.hotkey) }
+    }
+
+    /// Global mute-toggle combination (⌥⌘M unless the user recorded another).
+    @Published public var muteHotkey: HotkeyCombination {
+        didSet {
+            defaults.set(Int(muteHotkey.keyCode), forKey: Keys.muteHotkeyKeyCode)
+            defaults.set(Int(muteHotkey.carbonModifiers), forKey: Keys.muteHotkeyModifiers)
+        }
+    }
+
+    /// Global open-Settings combination (⌥⌘, unless recorded otherwise).
+    @Published public var settingsHotkey: HotkeyCombination {
+        didSet {
+            defaults.set(Int(settingsHotkey.keyCode), forKey: Keys.settingsHotkeyKeyCode)
+            defaults.set(Int(settingsHotkey.carbonModifiers), forKey: Keys.settingsHotkeyModifiers)
+        }
     }
 
     /// Mirror Discord's own mute state to the hardware mic, and vice versa.
@@ -74,11 +94,23 @@ public final class AppSettings: ObservableObject {
             Keys.hotkey: true,
             Keys.mirror: true,
             Keys.undeafen: true,
-            Keys.discordEnabled: true
+            Keys.discordEnabled: true,
+            Keys.muteHotkeyKeyCode: Int(HotkeyCombination.defaultMute.keyCode),
+            Keys.muteHotkeyModifiers: Int(HotkeyCombination.defaultMute.carbonModifiers),
+            Keys.settingsHotkeyKeyCode: Int(HotkeyCombination.defaultSettings.keyCode),
+            Keys.settingsHotkeyModifiers: Int(HotkeyCombination.defaultSettings.carbonModifiers)
         ])
         ignoredBundleIDs = Set(defaults.stringArray(forKey: Keys.ignored) ?? [])
         soundFeedback = defaults.bool(forKey: Keys.sound)
         hotkeyEnabled = defaults.bool(forKey: Keys.hotkey)
+        muteHotkey = Self.loadCombination(
+            keyCode: defaults.integer(forKey: Keys.muteHotkeyKeyCode),
+            modifiers: defaults.integer(forKey: Keys.muteHotkeyModifiers),
+            fallback: .defaultMute)
+        settingsHotkey = Self.loadCombination(
+            keyCode: defaults.integer(forKey: Keys.settingsHotkeyKeyCode),
+            modifiers: defaults.integer(forKey: Keys.settingsHotkeyModifiers),
+            fallback: .defaultSettings)
         mirrorDiscordMute = defaults.bool(forKey: Keys.mirror)
         undeafenOnUnmute = defaults.bool(forKey: Keys.undeafen)
         discordEnabled = defaults.bool(forKey: Keys.discordEnabled)
@@ -86,6 +118,11 @@ public final class AppSettings: ObservableObject {
         discordClientID = savedClientID.isEmpty ? Self.builtInDiscordClientID : savedClientID
         onboardingCompleted = defaults.bool(forKey: Keys.onboardingCompleted)
         launchAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    private static func loadCombination(keyCode: Int, modifiers: Int, fallback: HotkeyCombination) -> HotkeyCombination {
+        guard keyCode > 0, modifiers != 0 else { return fallback }
+        return HotkeyCombination(keyCode: UInt32(keyCode), carbonModifiers: UInt32(modifiers))
     }
 
     /// Bundle identifier used before the app was renamed. Existing installs keep

@@ -154,7 +154,7 @@ public struct OnboardingView: View {
         GroupBox {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Squeeze the AirPods stem during a call to mute or unmute.", systemImage: "airpods")
-                Label("Press ⌥⌘M or left-click the menu bar mic to toggle from the Mac.", systemImage: "keyboard")
+                Label("Press \(settings.muteHotkey.displayString) or left-click the menu bar mic to toggle from the Mac.", systemImage: "keyboard")
                 Label("Right-click the menu bar icon for settings, diagnostics and quit.", systemImage: "computermouse")
             }
             .font(.callout)
