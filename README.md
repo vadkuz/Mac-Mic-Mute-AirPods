@@ -144,8 +144,9 @@ Scopes requested: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 > Discord RPC is a private beta. In December 2026 Discord Developer Support
 > declined the `rpc` / `rpc.voice.*` / `identify` scopes for the shared built-in
 > application ID (ticket #70569101): these scopes "are not usually granted", and
-> the functionality is "not intended to be readily available". Until Discord says
-> otherwise, the built-in ID is capped at the owner plus 50 App Testers; your own
+> the functionality is "not intended to be readily available". On Dec 14, 2026,
+> Discord confirmed there is no partner path to these scopes, so the built-in ID
+> remains capped at the owner plus 50 App Testers; your own
 > application (above) has no such cap. System-wide muting works either way.
 
 Without Discord integration the app still mutes the hardware microphone everywhere;

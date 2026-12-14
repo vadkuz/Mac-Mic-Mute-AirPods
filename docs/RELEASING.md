@@ -79,6 +79,10 @@ Consequences for the shared built-in application:
   user can create their **own** Discord application (owners are not subject to
   the tester limit) and paste its Client ID in Settings → Discord.
 
+A follow-up asking about a partner program was answered on Dec 14, 2026: Discord
+does not offer OAuth2 scopes through any partner path, and the ticket was closed
+for good. Do not re-apply unless Discord announces a program.
+
 ### Portal settings for the shared app
 
 1. <https://discord.com/developers/applications> → your application.
