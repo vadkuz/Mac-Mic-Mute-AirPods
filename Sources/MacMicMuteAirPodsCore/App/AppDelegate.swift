@@ -19,7 +19,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let crashGuard = CrashGuard()
     private let discord = DiscordRPCClient()
 
-    private var mouseButtonMonitor: Any?
     private var cancellables = Set<AnyCancellable>()
     private var pollTimer: Timer?
     /// Programmatic AVAudioApplication mute changes produce stem-handler
@@ -86,7 +85,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         configureHotKey(settings.hotkeyEnabled)
         settingsHotKey.register()
-        applyMuteMouseButton()
         installWorkspaceObservers()
         startPollTimer()
         refreshUI()
@@ -294,10 +292,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] combination in self?.rebuildSettingsHotKey(combination) }
             .store(in: &cancellables)
 
-        settings.$muteMouseButton
-            .dropFirst()
-            .sink { [weak self] _ in self?.applyMuteMouseButton() }
-            .store(in: &cancellables)
 
         settings.$ignoredBundleIDs
             .dropFirst()
@@ -581,27 +575,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// (Re)installs the global mouse-button monitor for the mute trigger.
-    /// Listen-only: clicks still reach the app under the cursor, so e.g. a
-    /// browser side button keeps its Back meaning while also toggling us.
-    private func applyMuteMouseButton() {
-        if let mouseButtonMonitor {
-            NSEvent.removeMonitor(mouseButtonMonitor)
-            self.mouseButtonMonitor = nil
-        }
-        let button = settings.muteMouseButton
-        guard button >= 1 else { return }
-        mouseButtonMonitor = NSEvent.addGlobalMonitorForEvents(
-            matching: [.rightMouseDown, .otherMouseDown]
-        ) { [weak self] event in
-            guard let self else { return }
-            let pressed = event.type == .rightMouseDown ? 1 : Int(event.buttonNumber)
-            guard pressed == self.settings.muteMouseButton else { return }
-            self.toggleMute()
-        }
-        Log.app.info("Mouse-button mute trigger installed: \(MouseButtonName.name(for: button))")
-    }
-
     // MARK: - Discord
 
     private func discordCredentials() -> DiscordCredentials {
@@ -865,10 +838,6 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         pollTimer = nil
         hotKey.unregister()
         settingsHotKey.unregister()
-        if let mouseButtonMonitor {
-            NSEvent.removeMonitor(mouseButtonMonitor)
-            self.mouseButtonMonitor = nil
-        }
         watcher.stop()
         callStream.stop()
         discord.stop()

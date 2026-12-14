@@ -27,7 +27,6 @@ public enum Diagnostics {
         Microphone permission: \(permission)
         Hotkey: \(settings.hotkeyEnabled ? "\(settings.muteHotkey.displayString) enabled" : "disabled")
         Settings hotkey: \(settings.settingsHotkey.displayString)
-        Mute microphone (mouse): \(settings.muteMouseButton >= 1 ? MouseButtonName.name(for: settings.muteMouseButton) : "none")
         Sound feedback: \(settings.soundFeedback ? "on" : "off")
         Mirror Discord mute: \(settings.mirrorDiscordMute ? "on" : "off")
         Discord: \(model.discordTitle)

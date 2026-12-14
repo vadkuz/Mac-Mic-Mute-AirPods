@@ -50,10 +50,8 @@ public struct SettingsView: View {
         @Published var selection: Tab = .general
         @Published var newIgnoredID = ""
         @Published var recordingTarget: RecordingTarget?
-        @Published var recordingMouse = false
         @Published var hotkeyMessage: String?
         let recorder = HotkeyRecorder()
-        let mouseRecorder = MouseButtonRecorder()
     }
 
     public init(settings: AppSettings, model: AppModel, actions: SettingsActions) {
@@ -81,36 +79,11 @@ public struct SettingsView: View {
         .frame(minWidth: 660, minHeight: 500)
         .onChange(of: ui.selection) { _, _ in
             if ui.recordingTarget != nil { ui.recorder.cancel() }
-            if ui.recordingMouse { ui.mouseRecorder.cancel() }
         }
-        .onDisappear {
-            ui.recorder.stop()
-            ui.mouseRecorder.stop()
-        }
-    }
-
-    private func toggleMouseRecording() {
-        if ui.recordingMouse {
-            ui.mouseRecorder.cancel()
-            return
-        }
-        if ui.recordingTarget != nil { ui.recorder.cancel() }
-        ui.recordingMouse = true
-        ui.hotkeyMessage = nil
-        ui.mouseRecorder.start { outcome in
-            ui.recordingMouse = false
-            switch outcome {
-            case .cancelled:
-                break
-            case .captured(let button):
-                settings.muteMouseButton = button
-                ui.hotkeyMessage = "Mute microphone (mouse) set to \(MouseButtonName.name(for: button)) — it toggles the mic too."
-            }
-        }
+        .onDisappear { ui.recorder.stop() }
     }
 
     private func toggleRecording(_ target: RecordingTarget) {
-        if ui.recordingMouse { ui.mouseRecorder.cancel() }
         if ui.recordingTarget == target {
             ui.recorder.cancel()
             return
@@ -203,29 +176,6 @@ public struct SettingsView: View {
                             combo: settings.muteHotkey,
                             target: .mute,
                             isDefault: settings.muteHotkey == .defaultMute)
-                        HStack {
-                            Text("Mute microphone (mouse)")
-                            Spacer()
-                            Text(settings.muteMouseButton >= 1
-                                ? MouseButtonName.name(for: settings.muteMouseButton)
-                                : "None")
-                                .font(.system(.body, design: .monospaced))
-                                .foregroundStyle(.secondary)
-                            Button(ui.recordingMouse ? "Click a button… (Esc)" : "Record…") {
-                                toggleMouseRecording()
-                            }
-                            .accessibilityLabel("Record a mouse button to toggle the microphone")
-                            .accessibilityHint("Then click the mouse button anywhere. Left click or Escape cancels.")
-                            if settings.muteMouseButton >= 1 {
-                                Button("Clear") {
-                                    settings.muteMouseButton = -1
-                                    ui.hotkeyMessage = nil
-                                }
-                                .disabled(ui.recordingMouse)
-                                .accessibilityLabel("Clear the mouse button trigger")
-                            }
-                        }
-                        .padding(.leading, 16)
                         hotkeyRow(
                             title: "Open Settings",
                             combo: settings.settingsHotkey,
@@ -237,11 +187,6 @@ public struct SettingsView: View {
                                 .foregroundStyle(hotkeyMessage.hasSuffix(".") && hotkeyMessage.contains("set to") ? Color.secondary : Color.red)
                         } else {
                             Text("Record needs ⌘, ⌥ or ⌃ with a key. \(settings.settingsHotkey.displayString) opens Settings from anywhere; Esc cancels recording.")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        if settings.muteMouseButton >= 1 {
-                            Text("The mouse button works in every app, like the keyboard hotkey.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

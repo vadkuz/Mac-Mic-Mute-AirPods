@@ -19,7 +19,7 @@ implementation of Discord's public RPC protocol; no GPL code is used.
 - AirPods stem press toggles mute (macOS 26+; the private `privateOptInToStemClickMuting` SPI).
 - Optional Discord RPC sync: mute/deafen in either direction, per your settings.
 - Left-click the menu bar icon to toggle; right-click for the full menu.
-- Global hotkeys ⌥⌘M (mute) and ⌥⌘S (Settings) by default — record your own combinations in Settings. A mouse button (middle/side) can additionally toggle the mute.
+- Global hotkeys ⌥⌘M (mute) and ⌥⌘S (Settings) by default — record your own combinations in Settings.
 - Optional sound feedback and "start at login".
 - Ignored-apps list so auto-recorders don't keep the silent tap alive.
 - Crash recovery: if the app dies while muted, the next launch unmutes first.

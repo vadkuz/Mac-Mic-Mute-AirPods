@@ -15,7 +15,6 @@ public final class AppSettings: ObservableObject {
         static let muteHotkeyModifiers = "muteHotkeyModifiers"
         static let settingsHotkeyKeyCode = "settingsHotkeyKeyCode"
         static let settingsHotkeyModifiers = "settingsHotkeyModifiers"
-        static let muteMouseButton = "muteMouseButton"
         static let mirror = "mirrorDiscordMute"
         static let undeafen = "undeafenOnUnmute"
         static let discordEnabled = "discordEnabled"
@@ -80,13 +79,6 @@ public final class AppSettings: ObservableObject {
         didSet { defaults.set(onboardingCompleted, forKey: Keys.onboardingCompleted) }
     }
 
-    /// Extra mute trigger: a mouse button number (1 = right, 2 = middle,
-    /// 3+ = side buttons), or -1 when unset. Works in other apps only with
-    /// Accessibility permission (global event monitors).
-    @Published public var muteMouseButton: Int {
-        didSet { defaults.set(muteMouseButton, forKey: Keys.muteMouseButton) }
-    }
-
     /// Reflects SMAppService; the setter is applied by the UI through LoginItem.
     @Published public var launchAtLogin: Bool
 
@@ -106,8 +98,7 @@ public final class AppSettings: ObservableObject {
             Keys.muteHotkeyKeyCode: Int(HotkeyCombination.defaultMute.keyCode),
             Keys.muteHotkeyModifiers: Int(HotkeyCombination.defaultMute.carbonModifiers),
             Keys.settingsHotkeyKeyCode: Int(HotkeyCombination.defaultSettings.keyCode),
-            Keys.settingsHotkeyModifiers: Int(HotkeyCombination.defaultSettings.carbonModifiers),
-            Keys.muteMouseButton: -1
+            Keys.settingsHotkeyModifiers: Int(HotkeyCombination.defaultSettings.carbonModifiers)
         ])
         ignoredBundleIDs = Set(defaults.stringArray(forKey: Keys.ignored) ?? [])
         soundFeedback = defaults.bool(forKey: Keys.sound)
@@ -128,7 +119,7 @@ public final class AppSettings: ObservableObject {
         discordEnabled = defaults.bool(forKey: Keys.discordEnabled)
         let savedClientID = defaults.string(forKey: Keys.discordClientID) ?? ""
         discordClientID = savedClientID.isEmpty ? Self.builtInDiscordClientID : savedClientID
-        muteMouseButton = defaults.integer(forKey: Keys.muteMouseButton)
+        defaults.removeObject(forKey: "muteMouseButton") // mouse trigger removed in 1.2.2
         onboardingCompleted = defaults.bool(forKey: Keys.onboardingCompleted)
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
