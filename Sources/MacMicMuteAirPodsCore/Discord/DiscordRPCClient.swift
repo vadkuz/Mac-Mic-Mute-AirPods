@@ -133,6 +133,10 @@ public final class DiscordRPCClient {
     private var suppressDeafenUntil: Date?
     private var initialSyncDone = false
     private var retryDelay: TimeInterval = 1
+    /// Last socket path that connected successfully; tried first on reconnect
+    /// instead of re-scanning every candidate every cycle.
+    private var lastGoodSocketPath: String?
+    private var lastAuthorizeAt: Date?
     /// A freshly started Discord takes a moment to create its socket; a couple
     /// of quiet retries are better than flashing an error at the user.
     private var socketFailures = 0
@@ -247,17 +251,23 @@ public final class DiscordRPCClient {
 
         guard DiscordApp.isInstalled else {
             setState(.discordNotInstalled)
-            scheduleReconnect()
+            scheduleReconnect(delay: 30)
             return
         }
 
         guard DiscordApp.isRunning else {
             setState(.discordNotRunning)
-            scheduleReconnect()
+            scheduleReconnect(delay: 30)
             return
         }
 
-        let candidates = Self.findSocketPaths()
+        let found = Self.findSocketPaths()
+        let candidates: [String]
+        if let lastGoodSocketPath, found.contains(lastGoodSocketPath) {
+            candidates = [lastGoodSocketPath] + found.filter { $0 != lastGoodSocketPath }
+        } else {
+            candidates = found
+        }
         guard !candidates.isEmpty else {
             setState(.discordNotRunning)
             scheduleReconnect()
@@ -291,6 +301,7 @@ public final class DiscordRPCClient {
         }
 
         socketFailures = 0
+        lastGoodSocketPath = path
         fd = newFD
         readBuffer.removeAll(keepingCapacity: false)
         Log.discord.info("Connected to Discord socket at \(path, privacy: .public)")
@@ -333,9 +344,9 @@ public final class DiscordRPCClient {
         }
     }
 
-    private func scheduleReconnect() {
+    private func scheduleReconnect(delay overrideDelay: TimeInterval? = nil) {
         guard shouldRun, reconnectWork == nil else { return }
-        let delay = retryDelay
+        let delay = overrideDelay ?? retryDelay
         retryDelay = min(retryDelay * 2, 15)
         let work = DispatchWorkItem { [weak self] in
             guard let self else { return }
@@ -395,7 +406,14 @@ public final class DiscordRPCClient {
         authorize()
     }
 
-    private func authorize() {
+    private func authorize(force: Bool = false) {
+        if !force, let lastAuthorizeAt, Date().timeIntervalSince(lastAuthorizeAt) < 60 {
+            Log.discord.info("Throttling AUTHORIZE (previous attempt <60s ago); waiting for the reconnect cycle")
+            setState(.connecting)
+            scheduleReconnect()
+            return
+        }
+        lastAuthorizeAt = Date()
         setState(.authorizing)
 
         // PKCE: Discord treats this as a public client, so no client secret
@@ -540,7 +558,7 @@ public final class DiscordRPCClient {
                     DispatchQueue.main.async { self.onTokenInvalid?() }
                     self.refreshToken = nil
                 }
-                self.authorize()
+                self.authorize(force: true)
             }
         }
     }
@@ -853,6 +871,12 @@ public final class DiscordRPCClient {
         _ = withUnsafePointer(to: &noSigPipe) {
             setsockopt(descriptor, SOL_SOCKET, SO_NOSIGPIPE, $0,
                        socklen_t(MemoryLayout<Int32>.size))
+        }
+        // Bounded send so a wedged peer cannot stall the RPC queue forever.
+        var sendTimeout = timeval(tv_sec: 2, tv_usec: 0)
+        _ = withUnsafePointer(to: &sendTimeout) {
+            setsockopt(descriptor, SOL_SOCKET, SO_SNDTIMEO, $0,
+                       socklen_t(MemoryLayout<timeval>.size))
         }
 
         var address = sockaddr_un()

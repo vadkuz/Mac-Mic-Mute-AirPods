@@ -9,9 +9,22 @@ public final class HotKey {
     private var registered = false
 
     private let signature: OSType = 0x4D43504C // 'MCPL'
-    private let identifier: UInt32 = 1
+    private let identifier: UInt32
+    private let keyCode: UInt32
+    private let modifiers: UInt32
+    private let displayName: String
 
-    public init() {}
+    public init(
+        keyCode: UInt32 = UInt32(kVK_ANSI_M),
+        modifiers: UInt32 = UInt32(cmdKey | optionKey),
+        identifier: UInt32 = 1,
+        displayName: String = "⌥⌘M"
+    ) {
+        self.keyCode = keyCode
+        self.modifiers = modifiers
+        self.identifier = identifier
+        self.displayName = displayName
+    }
 
     @discardableResult
     public func register() -> Bool {
@@ -22,9 +35,19 @@ public final class HotKey {
             eventKind: UInt32(kEventHotKeyPressed))
 
         let userData = Unmanaged.passUnretained(self).toOpaque()
-        let callback: EventHandlerUPP = { _, _, userData in
-            guard let userData else { return noErr }
+        let callback: EventHandlerUPP = { _, event, userData in
+            guard let userData, let event else { return noErr }
             let hotKey = Unmanaged<HotKey>.fromOpaque(userData).takeUnretainedValue()
+            // Several HotKey instances share one event target; only the
+            // instance whose ID matches handles the event, others pass it
+            // down the chain so the right handler eventually fires.
+            var id = EventHotKeyID()
+            let err = GetEventParameter(
+                event, EventParamName(kEventParamDirectObject), OSType(0x686B6964) /* 'hkid' */,
+                nil, Int(MemoryLayout<EventHotKeyID>.size), nil, &id)
+            guard err == noErr, id.signature == hotKey.signature, id.id == hotKey.identifier else {
+                return OSStatus(eventNotHandledErr)
+            }
             hotKey.onPress?()
             return noErr
         }
@@ -38,8 +61,8 @@ public final class HotKey {
 
         let hotKeyID = EventHotKeyID(signature: signature, id: identifier)
         let status = RegisterEventHotKey(
-            UInt32(kVK_ANSI_M),
-            UInt32(cmdKey | optionKey),
+            keyCode,
+            modifiers,
             hotKeyID,
             GetApplicationEventTarget(),
             0,
@@ -55,7 +78,7 @@ public final class HotKey {
         }
 
         registered = true
-        Log.app.info("Registered global hotkey ⌥⌘M")
+        Log.app.info("Registered global hotkey \(self.displayName)")
         return true
     }
 

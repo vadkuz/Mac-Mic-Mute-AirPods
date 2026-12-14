@@ -25,6 +25,13 @@ public final class MicController {
     /// instead of re-probing on every 2-second poll.
     private var elementsCache: [AudioObjectPropertySelector: [AudioObjectPropertyElement]] = [:]
     private var elementsCacheDeviceID: AudioDeviceID = kAudioObjectUnknown
+    /// Device names are static per device; cache keyed by deviceID instead of
+    /// an IPC read on every UI refresh.
+    private var cachedDeviceName: String?
+    private var cachedNameDeviceID: AudioDeviceID = kAudioObjectUnknown
+    /// Last user-visible failure (e.g. device exposes no mute/volume control),
+    /// consumed by the UI layer so failures are not silent log lines only.
+    public private(set) var lastError: String?
 
     public init() {
         deviceID = Self.defaultInputDevice()
@@ -40,18 +47,29 @@ public final class MicController {
         let muteElements = elements(supporting: kAudioDevicePropertyMute)
         if !muteElements.isEmpty {
             var value: UInt32 = muted ? 1 : 0
+            var anyFailed = false
             for element in muteElements {
                 var address = Self.inputAddress(kAudioDevicePropertyMute, element: element)
                 let status = AudioObjectSetPropertyData(
                     deviceID, &address, 0, nil, UInt32(MemoryLayout<UInt32>.size), &value)
                 if status != noErr {
+                    anyFailed = true
                     log.error("Failed to set mute on element \(element): \(status)")
                 }
+            }
+            if anyFailed {
+                lastError = "Could not change the input device mute state"
             }
         } else {
             setVolumeFallback(muted: muted)
         }
         isMuted = muted
+    }
+
+    /// Returns and clears the last surfaced error, if any.
+    public func consumeLastError() -> String? {
+        defer { lastError = nil }
+        return lastError
     }
 
     @discardableResult
@@ -76,7 +94,21 @@ public final class MicController {
     }
 
     public var deviceName: String? {
-        Self.deviceName(deviceID)
+        if cachedNameDeviceID != deviceID {
+            cachedNameDeviceID = deviceID
+            cachedDeviceName = Self.deviceName(deviceID)
+        }
+        return cachedDeviceName
+    }
+
+    /// Current nominal sample rate of an input device, if readable.
+    public static func nominalSampleRate(of device: AudioDeviceID) -> Float64? {
+        guard device != kAudioObjectUnknown else { return nil }
+        var address = inputAddress(kAudioDevicePropertyNominalSampleRate, element: kAudioObjectPropertyElementMain)
+        var rate: Float64 = 0
+        var size = UInt32(MemoryLayout<Float64>.size)
+        guard AudioObjectGetPropertyData(device, &address, 0, nil, &size, &rate) == noErr else { return nil }
+        return rate
     }
 
     /// Reinstalls the mute listener after wake: HAL listeners can be
@@ -93,6 +125,7 @@ public final class MicController {
         let volumeElements = elements(supporting: kAudioDevicePropertyVolumeScalar)
         guard !volumeElements.isEmpty else {
             log.error("Device \(self.deviceID) has neither mute nor volume control")
+            lastError = "This input device exposes no mute or volume control"
             return
         }
         for element in volumeElements {

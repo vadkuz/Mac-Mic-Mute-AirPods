@@ -8,6 +8,9 @@ import Foundation
 public final class FileSecretStore: SecretStore {
     private let url: URL
     private let lock = NSLock()
+    /// In-memory mirror of the file: reads happen on token checks and must
+    /// not re-read (and re-parse) the file every time.
+    private var cachedValues: [String: String]?
 
     public init(directory: URL? = nil) {
         let base = directory
@@ -66,6 +69,13 @@ public final class FileSecretStore: SecretStore {
     }
 
     private func contents() -> [String: String] {
+        if let cachedValues { return cachedValues }
+        let values = readFromDisk()
+        cachedValues = values
+        return values
+    }
+
+    private func readFromDisk() -> [String: String] {
         guard let data = try? Data(contentsOf: url),
               let values = try? JSONDecoder().decode([String: String].self, from: data)
         else { return [:] }
@@ -73,6 +83,7 @@ public final class FileSecretStore: SecretStore {
     }
 
     private func write(_ values: [String: String]) {
+        cachedValues = values
         guard let data = try? JSONEncoder().encode(values) else { return }
         try? data.write(to: url, options: [.atomic])
         try? FileManager.default.setAttributes(

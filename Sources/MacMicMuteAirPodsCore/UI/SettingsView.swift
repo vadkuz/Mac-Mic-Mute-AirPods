@@ -114,7 +114,13 @@ public struct SettingsView: View {
     private var statusCard: some View {
         GroupBox("Status") {
             VStack(alignment: .leading, spacing: 8) {
-                Button { actions.onToggleMute() } label: {
+                Button {
+                    if model.permission == .denied {
+                        actions.onOpenPrivacy()
+                    } else {
+                        actions.onToggleMute()
+                    }
+                } label: {
                     HStack(spacing: 10) {
                         Image(systemName: iconName)
                             .font(.title2)
@@ -133,8 +139,12 @@ public struct SettingsView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(model.statusTitle). Activate to toggle the microphone.")
-                .accessibilityHint("Keyboard shortcut Option-Command-M also toggles.")
+                .accessibilityLabel(model.permission == .denied
+                    ? "\(model.statusTitle). Activate to open Microphone settings."
+                    : "\(model.statusTitle). Activate to toggle the microphone.")
+                .accessibilityHint(model.permission == .denied
+                    ? "Opens System Settings, Privacy and Security, Microphone."
+                    : "Keyboard shortcut Option-Command-M also toggles.")
                 Divider()
                 statusRow("Stem gesture", model.stemGestureActive ? "Active" : "Unavailable",
                           good: model.stemGestureActive)

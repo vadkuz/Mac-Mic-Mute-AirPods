@@ -6,6 +6,12 @@ public enum LoginItem {
         SMAppService.mainApp.status == .enabled
     }
 
+    /// True when registration succeeded but macOS still needs the user to
+    /// approve the item in System Settings.
+    public static var requiresApproval: Bool {
+        SMAppService.mainApp.status == .requiresApproval
+    }
+
     /// SMAppService only works for a bundled app in a stable location.
     @discardableResult
     public static func setEnabled(_ enabled: Bool) -> Bool {

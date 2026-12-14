@@ -66,15 +66,39 @@ public final class MicUsageWatcher {
     public func restart() {
         stop()
         start()
+        resync(force: true)
     }
 
     /// Called on a timer: HAL listeners can be silently invalidated.
     public func poll() {
+        pollsSinceSync += 1
         resync()
     }
 
-    private func resync() {
+    private var cachedObjects: Set<AudioObjectID>?
+    private var pollsSinceSync = 0
+
+    private func resync(force: Bool = false) {
         let objects = Self.processObjects()
+        let objectSet = Set(objects)
+
+        if !force, let cached = cachedObjects, cached == objectSet, pollsSinceSync < 15 {
+            // Same process set as last time: per-process listeners still
+            // track changes. Skip the full re-scan (and its IPC) until the
+            // periodic forced rebuild below, which also resurrects any
+            // listener the HAL silently dropped.
+            return
+        }
+        let rebuildAll = force || cachedObjects == objectSet
+        cachedObjects = objectSet
+        pollsSinceSync = 0
+        if rebuildAll {
+            for (object, block) in processListeners {
+                var address = Self.globalAddress(kAudioProcessPropertyIsRunningInput)
+                AudioObjectRemovePropertyListenerBlock(object, &address, .main, block)
+            }
+            processListeners.removeAll()
+        }
 
         for gone in Set(processListeners.keys).subtracting(objects) {
             if let block = processListeners.removeValue(forKey: gone) {
@@ -105,9 +129,11 @@ public final class MicUsageWatcher {
             let pid = Self.pid(of: object)
             guard pid != ownPID else { continue }
             let bundleID = Self.bundleID(of: object) ?? ""
-            guard !ignored.contains(bundleID) else { continue }
             let name = NSRunningApplication(processIdentifier: pid)?.localizedName
                 ?? (bundleID.isEmpty ? "pid \(pid)" : bundleID)
+            // Unbundled CLI processes have no bundle ID to ignore by;
+            // matching the displayed name covers them as well.
+            guard !ignored.contains(bundleID), !ignored.contains(name) else { continue }
             let key = "\(bundleID)#\(name)"
             guard seen.insert(key).inserted else { continue }
             users.append(MicUser(bundleID: bundleID, name: name))

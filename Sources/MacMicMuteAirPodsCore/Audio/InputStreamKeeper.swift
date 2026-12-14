@@ -6,6 +6,9 @@ import Foundation
 /// macOS only routes the AirPods stem-press gesture to processes with an
 /// active input stream. Buffers are rendered and discarded; nothing is stored.
 final class InputStreamKeeper {
+    /// Client format sample rate this unit was built with (Hz).
+    private(set) var sampleRate: Float64 = 0
+
     private var unit: AudioUnit?
     private var bufferList: UnsafeMutableAudioBufferListPointer?
     private var bufferCapacityBytes: UInt32 = 0
@@ -68,6 +71,7 @@ final class InputStreamKeeper {
             mChannelsPerFrame: channels,
             mBitsPerChannel: 32,
             mReserved: 0)
+        sampleRate = clientFormat.mSampleRate
         guard AudioUnitSetProperty(unit, kAudioUnitProperty_StreamFormat,
                                    kAudioUnitScope_Output, 1, &clientFormat,
                                    UInt32(MemoryLayout<AudioStreamBasicDescription>.size)) == noErr

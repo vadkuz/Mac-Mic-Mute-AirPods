@@ -1,5 +1,6 @@
 import AppKit
 import AVFAudio
+import Carbon.HIToolbox
 import Combine
 import UniformTypeIdentifiers
 
@@ -14,6 +15,11 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let onboardingWindow = OnboardingWindowController()
     private let settingsWindow = SettingsWindowController()
     private let hotKey = HotKey()
+    private let settingsHotKey = HotKey(
+        keyCode: UInt32(kVK_ANSI_Comma),
+        modifiers: UInt32(cmdKey | optionKey),
+        identifier: 2,
+        displayName: "⌥⌘,")
     private let crashGuard = CrashGuard()
     private let discord = DiscordRPCClient()
 
@@ -41,7 +47,12 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         configureCallbacks()
         installMainMenu()
-        crashGuard.begin(mic: mic)
+        guard crashGuard.begin(mic: mic) else {
+            // Another instance owns the session lock (e.g. binary launched
+            // directly, bypassing LaunchServices' single-instance rule).
+            DispatchQueue.main.async { NSApp.terminate(nil) }
+            return
+        }
         crashGuard.installSignalHandlers { [weak self] in
             self?.finish()
             exit(0)
@@ -67,6 +78,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         configureHotKey(settings.hotkeyEnabled)
+        settingsHotKey.register()
         installWorkspaceObservers()
         startPollTimer()
         refreshUI()
@@ -128,6 +140,13 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         editItem.submenu = editMenu
         main.addItem(editItem)
 
+        let windowItem = NSMenuItem(title: "Window", action: nil, keyEquivalent: "")
+        let windowMenu = NSMenu(title: "Window")
+        windowMenu.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        windowMenu.addItem(withTitle: "Zoom", action: #selector(NSWindow.performZoom(_:)), keyEquivalent: "")
+        windowItem.submenu = windowMenu
+        main.addItem(windowItem)
+
         NSApp.mainMenu = main
     }
 
@@ -180,6 +199,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         hotKey.onPress = { [weak self] in self?.toggleMute() }
+        settingsHotKey.onPress = { [weak self] in self?.showSettings() }
 
         // VoiceOver announcements: mute can change from the stem, the hotkey,
         // the menu, System Settings or Discord — none of those paths should
@@ -359,6 +379,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func refreshUI() {
+        if let micError = mic.consumeLastError() {
+            model.lastError = micError
+        }
         model.usingApps = watcher.activeApps
         model.deviceName = mic.deviceName
         model.micState = mic.isMuted ? .muted : .on
@@ -416,11 +439,24 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Reads the current TCC state without prompting.
     private func refreshPermissionStatus() {
+        let newPermission: PermissionStatus
         switch AVAudioApplication.shared.recordPermission {
-        case .granted: model.permission = .granted
-        case .denied: model.permission = .denied
-        case .undetermined: model.permission = .unknown
-        @unknown default: model.permission = .unknown
+        case .granted: newPermission = .granted
+        case .denied: newPermission = .denied
+        case .undetermined: newPermission = .unknown
+        @unknown default: newPermission = .unknown
+        }
+        guard newPermission != model.permission else { return }
+        let wasDenied = model.permission == .denied
+        model.permission = newPermission
+        switch newPermission {
+        case .denied:
+            announceToVoiceOver(
+                "Microphone access denied. Enable \(AppInfo.name) in System Settings, Privacy and Security, Microphone.")
+        case .granted where wasDenied:
+            announceToVoiceOver("Microphone access granted.")
+        case .unknown, .granted:
+            break
         }
         refreshUI()
     }
@@ -579,6 +615,11 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         let newValue = !settings.launchAtLogin
         if LoginItem.setEnabled(newValue) {
             settings.launchAtLogin = newValue
+            if newValue && LoginItem.requiresApproval {
+                model.lastError = "Approve Mac-Mic-Mute-AirPods in System Settings → General → Login Items"
+            } else {
+                announceToVoiceOver(newValue ? "Start at login on." : "Start at login off.")
+            }
         } else {
             model.lastError = "Could not change the login item"
         }
@@ -698,9 +739,11 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func pollTick() {
         guard !terminating else { return }
+        refreshPermissionStatus()
         let before = pollSignature()
         mic.poll()
         watcher.poll()
+        if callStream.isActive { callStream.checkSampleRateChanged() }
         if pollSignature() != before {
             quietPolls = 0
             refreshUI()
@@ -746,6 +789,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         pollTimer?.invalidate()
         pollTimer = nil
         hotKey.unregister()
+        settingsHotKey.unregister()
         watcher.stop()
         callStream.stop()
         discord.stop()
