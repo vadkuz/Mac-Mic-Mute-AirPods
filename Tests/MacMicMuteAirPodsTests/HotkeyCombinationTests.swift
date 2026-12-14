@@ -59,6 +59,14 @@ struct HotkeyCombinationTests {
         #expect(HotkeyCombination.capture(keyCode: 12, modifierFlags: [.command, .option]).isSuccess)
     }
 
+    @Test func mouseButtonNames() {
+        #expect(MouseButtonName.name(for: -1) == "None")
+        #expect(MouseButtonName.name(for: 1) == "Right button")
+        #expect(MouseButtonName.name(for: 2) == "Middle button")
+        #expect(MouseButtonName.name(for: 3) == "Button 4")
+        #expect(MouseButtonName.name(for: 4) == "Button 5")
+    }
+
     @Test func combinationsPersistInSettings() {
         let suiteName = "HotkeyCombinationTests.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
@@ -75,6 +83,10 @@ struct HotkeyCombinationTests {
         let reloaded = AppSettings(defaults: defaults, secrets: secrets)
         #expect(reloaded.muteHotkey.displayString == "⌥⌘K")
         #expect(reloaded.settingsHotkey.displayString == "⌘O")
+
+        #expect(settings.muteMouseButton == -1)
+        settings.muteMouseButton = 3
+        #expect(AppSettings(defaults: defaults, secrets: secrets).muteMouseButton == 3)
 
         // Installs still on the pre-1.1.1 ⌥⌘, default migrate to ⌥⌘S.
         settings.settingsHotkey = .legacyDefaultSettings
