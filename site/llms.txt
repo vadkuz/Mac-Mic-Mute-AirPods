@@ -6,7 +6,7 @@ Mac-Mic-Mute-AirPods is a tiny menu-bar utility built on the approach of MicMute
 
 Supported headphones for the stem/crown gesture: AirPods (3rd generation or later, including AirPods 4 and AirPods 5), AirPods Pro (all generations, including Pro 2 and Pro 3), and AirPods Max (all generations, via Digital Crown press). On other headphones the menu-bar click and the ⌥⌘M hotkey still hardware-mute the microphone. The app is MIT licensed, has zero dependencies and no telemetry, and recovers from crashes by unmuting on next launch (CrashGuard session marker).
 
-Discord status: in December 2026 Discord Developer Support declined the `rpc`, `rpc.voice.read`, `rpc.voice.write`, and `identify` scopes for the shared built-in application ID (ticket #70569101), calling RPC a private beta whose scopes are not usually granted. As a result, Discord sync with the built-in ID works only for the application owner and up to 50 invited App Testers. Any other user can create their own free Discord application (owners are exempt from the tester limit), enable OAuth2 → Public Client with redirect `http://localhost`, and paste its Client ID in Settings → Discord for full sync. Core muting works for everyone regardless.
+Discord status: Discord does not grant RPC scopes to public applications, so the shared built-in ID works only for the owner and up to 50 invited App Testers. Any other user can create their own free Discord application (owners exempt from the tester limit) and paste its Client ID in Settings → Discord. Core muting works for everyone regardless.
 
 ## Links
 

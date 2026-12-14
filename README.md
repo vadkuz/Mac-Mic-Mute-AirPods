@@ -29,24 +29,24 @@ implementation of Discord's public RPC protocol; no GPL code is used.
 ## Requirements
 
 - macOS 14 or newer (the stem gesture itself needs a recent macOS; the app degrades
-  gracefully to menu/hotkey muting when the private SPI is unavailable).
+ gracefully to menu/hotkey muting when the private SPI is unavailable).
 - Apple Silicon Mac (arm64).
 - AirPods with a press-sensitive stem that supports mute control:
-  - AirPods (3rd generation or later)
-  - AirPods Pro (all generations)
-  - AirPods Max (all generations)
+ - AirPods (3rd generation or later)
+ - AirPods Pro (all generations)
+ - AirPods Max (all generations)
 
-  On other headphones the menu bar and hotkey still mute the hardware mic.
+ On other headphones the menu bar and hotkey still mute the hardware mic.
 - Discord desktop app, optional.
 - To build: Swift 5.9+ toolchain. Full Xcode is not required; Command Line Tools work,
-  including `swift test` (the suite uses Apple's Swift Testing, which ships with CLT).
+ including `swift test` (the suite uses Apple's Swift Testing, which ships with CLT).
 
 ## Install (release build)
 
 1. Open `Mac-Mic-Mute-AirPods-<version>.dmg` and drag **Mac-Mic-Mute-AirPods** into
-   **Applications**.
+  **Applications**.
 2. Launch it. The first-run guide asks for microphone access and offers Discord
-   sync. The app lives in the menu bar — it has no Dock icon.
+  sync. The app lives in the menu bar — it has no Dock icon.
 3. Left-click the mic icon to mute, right-click for the menu, or press ⌥⌘M.
 
 The build targets Apple Silicon (arm64). A notarized release opens with a
@@ -57,11 +57,11 @@ double-click. An unnotarized build is blocked by Gatekeeper: right-click the app
 ## Build and install from source
 
 ```sh
-make test     # Swift Testing suite: frame codec, settings, model
-make build    # builds dist/Mac-Mic-Mute-AirPods.app (arm64)
-make install  # copies it to /Applications
+make test   # Swift Testing suite: frame codec, settings, model
+make build  # builds dist/Mac-Mic-Mute-AirPods.app (arm64)
+make install # copies it to /Applications
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # builds a distributable .dmg with a SHA-256 checksum
+make dmg   # builds a distributable .dmg with a SHA-256 checksum
 ```
 
 macOS ties microphone permission to the code signature. Ad-hoc signatures change on
@@ -111,8 +111,7 @@ Release builds ship a shared Discord application ID, so testers only have to:
 2. Press **Connect**.
 3. Approve the prompt in the Discord desktop app.
 
-Discord declined RPC approval for that shared application (developer ticket
-#70569101), so it works only for the application owner and up to 50 invited
+Discord declined RPC approval for that shared application, so it works only for the application owner and up to 50 invited
 **App Testers**. Everyone else gets an authorization error with the built-in ID —
 use your own application below instead.
 
@@ -124,9 +123,9 @@ the tester limit:
 1. Open <https://discord.com/developers/applications> and create an application.
 2. Under **OAuth2**, add `http://localhost` as a redirect URI.
 3. Under **OAuth2 → Public Client**, enable it (needed for token refresh without
-   a Client Secret).
+  a Client Secret).
 4. Copy the **Client ID**, paste it into **Settings → Discord**, and press
-   **Connect**.
+  **Connect**.
 
 Building from source, you can also bake an ID into the build so users never see
 this step:
@@ -141,13 +140,7 @@ Scopes requested: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 > refresh work without a Client Secret. Without it the app simply asks you to
 > authorize again when the token expires.
 
-> Discord RPC is a private beta. In December 2026 Discord Developer Support
-> declined the `rpc` / `rpc.voice.*` / `identify` scopes for the shared built-in
-> application ID (ticket #70569101): these scopes "are not usually granted", and
-> the functionality is "not intended to be readily available". On Dec 14, 2026,
-> Discord confirmed there is no partner path to these scopes, so the built-in ID
-> remains capped at the owner plus 50 App Testers; your own
-> application (above) has no such cap. System-wide muting works either way.
+> Discord RPC is a private beta whose scopes are not granted to public applications. The built-in ID is therefore limited to the app owner plus 50 invited testers; your own application (above) has no such cap. System-wide muting works either way.
 
 Without Discord integration the app still mutes the hardware microphone everywhere;
 Discord's own UI just won't reflect the state. Revoke access with **Reset authorization**.
@@ -168,7 +161,7 @@ Highlights of the reliability work:
 
 - The stem handler never re-enters AVFAudio's queue (it defers to the main queue).
 - The first `GET_VOICE_SETTINGS` snapshot is not treated as a user action, so connecting
-  to Discord can't flip the microphone.
+ to Discord can't flip the microphone.
 - A session marker recovers from SIGKILL/panic: an unclean exit unmutes on next launch.
 - Wake-from-sleep rebuilds the watchers and reconnects Discord.
 - Discord reconnects with exponential backoff and restarts when the Discord app does.
@@ -176,14 +169,14 @@ Highlights of the reliability work:
 ## Troubleshooting
 
 - **"Stem gesture unavailable"** — the private SPI changed or was removed by a macOS
-  update. Menu bar and hotkey muting still work. Check the Diagnostics tab.
+ update. Menu bar and hotkey muting still work. Check the Diagnostics tab.
 - **"Microphone access denied"** — enable the app in System Settings → Privacy &
-  Security → Microphone, then relaunch.
+ Security → Microphone, then relaunch.
 - **Discord: setup needed** — no Client ID yet. **Discord: not running** — press
-  **Open Discord** next to the status; the app reconnects by itself.
-  **Discord: not installed** — get the desktop app from discord.com/download.
+ **Open Discord** next to the status; the app reconnects by itself.
+ **Discord: not installed** — get the desktop app from discord.com/download.
 - Logs: `log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'`
-  or **Save Log…** in the menu.
+ or **Save Log…** in the menu.
 
 ## License
 

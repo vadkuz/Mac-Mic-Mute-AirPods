@@ -27,24 +27,24 @@ CoreAudio 硬件静音，而不是某个应用内部的标志，并保持一条�
 ## 系统要求
 
 - macOS 14 或更高版本（腿部手势本身需要较新的 macOS；当私有 SPI 不可用时，应用会
-  优雅降级为菜单/快捷键静音）。
+ 优雅降级为菜单/快捷键静音）。
 - Apple 芯片 Mac（arm64）。
 - 支持静音控制的带压感腿部 AirPods：
-  - AirPods（第 3 代及更新机型）
-  - AirPods Pro（所有代）
-  - AirPods Max（所有代）
+ - AirPods（第 3 代及更新机型）
+ - AirPods Pro（所有代）
+ - AirPods Max（所有代）
 
-  使用其他耳机时，菜单栏与快捷键仍可静音硬件麦克风。
+ 使用其他耳机时，菜单栏与快捷键仍可静音硬件麦克风。
 - Discord 桌面应用（可选）。
 - 编译需要：Swift 5.9+ 工具链。无需完整 Xcode；Command Line Tools 即可，包括
-  `swift test`（测试套件使用随 CLT 附带的 Apple Swift Testing）。
+ `swift test`（测试套件使用随 CLT 附带的 Apple Swift Testing）。
 
 ## 安装（发布版本）
 
 1. 打开 `Mac-Mic-Mute-AirPods-<version>.dmg`，将 **Mac-Mic-Mute-AirPods** 拖入
-   **Applications**。
+  **Applications**。
 2. 启动它。首次运行向导会请求麦克风权限，并提供 Discord 同步选项。应用位于菜单栏
-   ——没有 Dock 图标。
+  ——没有 Dock 图标。
 3. 左键单击麦克风图标静音，右键单击打开菜单，或按 ⌥⌘M。
 
 该构建面向 Apple 芯片（arm64）。已公证的版本可双击打开。未经公证的构建会被
@@ -54,11 +54,11 @@ Gatekeeper 阻止：右键单击应用 → **打开**一次，或运行
 ## 从源码构建与安装
 
 ```sh
-make test     # Swift Testing 测试套件：帧编解码、设置、模型
-make build    # 构建 dist/Mac-Mic-Mute-AirPods.app（arm64）
-make install  # 复制到 /Applications
+make test   # Swift Testing 测试套件：帧编解码、设置、模型
+make build  # 构建 dist/Mac-Mic-Mute-AirPods.app（arm64）
+make install # 复制到 /Applications
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # 构建可分发的 .dmg，附带 SHA-256 校验和
+make dmg   # 构建可分发的 .dmg，附带 SHA-256 校验和
 ```
 
 macOS 将麦克风权限与代码签名绑定。临时签名（ad-hoc）在每次重新构建时都会变化，
@@ -106,7 +106,7 @@ Secret。令牌保存在权限为 `0600` 的文件中：
 2. 点击 **Connect**。
 3. 在 Discord 桌面应用中批准提示。
 
-Discord 已拒绝该共享应用的 RPC 批准（开发者工单 #70569101），因此它仅对应用所有者
+Discord 已拒绝该共享应用的 RPC 批准，因此它仅对应用所有者
 以及最多 50 位受邀的 **App Testers** 有效。其他人使用内置 ID 会授权失败——请改用下文
 自己的应用。
 
@@ -117,7 +117,7 @@ Discord 已拒绝该共享应用的 RPC 批准（开发者工单 #70569101），
 1. 打开 <https://discord.com/developers/applications> 并创建一个应用。
 2. 在 **OAuth2** 下添加重定向 URI `http://localhost`。
 3. 在 **OAuth2 → Public Client** 中启用它（无需 Client Secret 即可刷新令牌；
-   详情见下方说明）。
+  详情见下方说明）。
 4. 复制 **Client ID**，粘贴到 **Settings → Discord**，然后点击 **Connect**。
 
 从源码构建时，你也可以把 ID 烘焙进构建，使用户无需看到此步骤：
@@ -128,11 +128,10 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 
 请求的 scopes：`rpc`、`rpc.voice.read`、`rpc.voice.write`、`identify`。
 
-> 在开发者门户中，OAuth2 → **Public Client** 可让每周一次的令牌刷新无需 Client
-> Secret 即可工作。未启用时，应用只会在令牌过期时简单地要求重新授权。
+> Discord RPC 是私有测试版，其 scopes 不向公开应用授予。因此内置 ID 仅限所有者加 50 位受邀测试者；你自己的应用（上文）没有此限制。无论哪种方式，全系统静音都有效。
 
 > Discord RPC 是私有测试版。2026 年 12 月，Discord Developer Support 拒绝了为共享
-> 内置应用 ID 授予 `rpc` / `rpc.voice.*` / `identify` scopes（工单 #70569101）：这些
+> 内置应用 ID 授予 `rpc` / `rpc.voice.*` / `identify` scopes：这些
 > scopes“通常不会被授予”，其所启用的功能“并非有意广泛开放”。在 Discord 改变决定
 > 之前，内置 ID 仅限所有者加 50 位 App Testers；你自己的应用（上文）没有此限制。
 > 无论哪种方式，全系统静音都有效。
@@ -156,7 +155,7 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 
 - 腿部处理器从不重入 AVFAudio 的队列（它会延迟到主队列执行）。
 - 第一个 `GET_VOICE_SETTINGS` 快照不会被当作用户操作，因此连接 Discord 不会翻转
-  麦克风。
+ 麦克风。
 - 会话标记可从 SIGKILL/panic 中恢复：异常退出后，下次启动会先解除静音。
 - 从睡眠唤醒时会重建监听器并重新连接 Discord。
 - Discord 以指数退避重连，并在 Discord 应用重启时同步重启。
@@ -164,14 +163,14 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 ## 故障排除
 
 - **“Stem gesture unavailable”**——私有 SPI 已更改或被 macOS 更新移除。菜单栏与快捷键
-  静音仍可用。请查看 Diagnostics 标签页。
+ 静音仍可用。请查看 Diagnostics 标签页。
 - **“Microphone access denied”**——在系统设置 → 隐私与安全性 → 麦克风中启用本应用，
-  然后重新启动。
+ 然后重新启动。
 - **Discord: setup needed**——尚无 Client ID。**Discord: not running**——点击状态旁的
-  **Open Discord**；应用会自行重连。
-  **Discord: not installed**——从 discord.com/download 获取桌面应用。
+ **Open Discord**；应用会自行重连。
+ **Discord: not installed**——从 discord.com/download 获取桌面应用。
 - 日志：`log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'`
-  或菜单中的 **Save Log…**。
+ 或菜单中的 **Save Log…**。
 
 ## 许可证
 

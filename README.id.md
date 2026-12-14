@@ -16,43 +16,43 @@ digunakan.
 ## Fitur
 
 - Bisu perangkat keras di seluruh sistem — berfungsi di setiap aplikasi, termasuk
-  aplikasi yang mengabaikan bisu Discord.
+ aplikasi yang mengabaikan bisu Discord.
 - Menekan batang AirPods mengalihkan bisu (macOS 26+; SPI privat
-  `privateOptInToStemClickMuting`).
+ `privateOptInToStemClickMuting`).
 - Sinkronisasi RPC Discord opsional: bisu/tuli dua arah, sesuai pengaturan Anda.
 - Klik kiri ikon bilah menu untuk mengalihkan; klik kanan untuk menu lengkap.
 - Hotkey global ⌥⌘M (dapat dikonfigurasi aktif/nonaktif).
 - Umpan balik suara opsional dan "mulai saat login".
 - Daftar aplikasi yang diabaikan agar perekam otomatis tidak menjaga tap senyap tetap
-  hidup.
+ hidup.
 - Pemulihan crash: jika aplikasi mati dalam keadaan bisu, peluncuran berikutnya akan
-  membatalkan bisu terlebih dahulu.
+ membatalkan bisu terlebih dahulu.
 - Laporan diagnostik dan ekspor log dari menu.
 - Tidak ada audio yang direkam, disimpan, atau ditransmisikan.
 
 ## Persyaratan
 
 - macOS 14 atau lebih baru (gestur batang itu sendiri memerlukan macOS terkini; aplikasi
-  menurun dengan anggun ke pembisuan melalui menu/hotkey ketika SPI privat tidak
-  tersedia).
+ menurun dengan anggun ke pembisuan melalui menu/hotkey ketika SPI privat tidak
+ tersedia).
 - Mac Apple Silicon (arm64).
 - AirPods dengan batang sensitif tekanan yang mendukung kontrol bisu:
-  - AirPods (generasi ke-3 atau lebih baru)
-  - AirPods Pro (semua generasi)
-  - AirPods Max (semua generasi)
+ - AirPods (generasi ke-3 atau lebih baru)
+ - AirPods Pro (semua generasi)
+ - AirPods Max (semua generasi)
 
-  Pada headphone lain, bilah menu dan hotkey tetap membisukan mikrofon perangkat keras.
+ Pada headphone lain, bilah menu dan hotkey tetap membisukan mikrofon perangkat keras.
 - Aplikasi desktop Discord, opsional.
 - Untuk membangun: toolchain Swift 5.9+. Xcode lengkap tidak diperlukan; Command Line
-  Tools berfungsi, termasuk `swift test` (suite menggunakan Swift Testing bawaan Apple,
-  yang dikirim bersama CLT).
+ Tools berfungsi, termasuk `swift test` (suite menggunakan Swift Testing bawaan Apple,
+ yang dikirim bersama CLT).
 
 ## Instalasi (build rilis)
 
 1. Buka `Mac-Mic-Mute-AirPods-<version>.dmg` dan seret **Mac-Mic-Mute-AirPods** ke
-   **Applications**.
+  **Applications**.
 2. Luncurkan. Panduan pertama kali meminta akses mikrofon dan menawarkan sinkronisasi
-   Discord. Aplikasi tinggal di bilah menu — tidak memiliki ikon Dock.
+  Discord. Aplikasi tinggal di bilah menu — tidak memiliki ikon Dock.
 3. Klik kiri ikon mikrofon untuk membisukan, klik kanan untuk menu, atau tekan ⌥⌘M.
 
 Build ini menargetkan Apple Silicon (arm64). Rilis yang dinotarisasi terbuka dengan klik
@@ -63,11 +63,11 @@ dua kali. Build yang belum dinotarisasi diblokir Gatekeeper: klik kanan pada apl
 ## Membangun dan memasang dari sumber
 
 ```sh
-make test     # suite Swift Testing: codec frame, pengaturan, model
-make build    # membangun dist/Mac-Mic-Mute-AirPods.app (arm64)
-make install  # menyalin ke /Applications
+make test   # suite Swift Testing: codec frame, pengaturan, model
+make build  # membangun dist/Mac-Mic-Mute-AirPods.app (arm64)
+make install # menyalin ke /Applications
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # membangun .dmg yang dapat didistribusikan dengan checksum SHA-256
+make dmg   # membangun .dmg yang dapat didistribusikan dengan checksum SHA-256
 ```
 
 macOS mengikat izin mikrofon ke tanda tangan kode. Tanda tangan ad-hoc berubah pada
@@ -119,8 +119,7 @@ Build rilis dikirim dengan ID aplikasi Discord bersama, sehingga penguji hanya p
 2. Menekan **Connect**.
 3. Menyetujui prompt di aplikasi desktop Discord.
 
-Discord menolak persetujuan RPC untuk aplikasi bersama tersebut (tiket pengembang
-#70569101), jadi hanya berfungsi untuk pemilik aplikasi dan hingga 50 **App Testers**
+Discord menolak persetujuan RPC untuk aplikasi bersama tersebut, jadi hanya berfungsi untuk pemilik aplikasi dan hingga 50 **App Testers**
 yang diundang. Semua orang lain akan mendapatkan kesalahan otorisasi dengan ID bawaan —
 gunakan aplikasi Anda sendiri di bawah sebagai gantinya.
 
@@ -132,7 +131,7 @@ batas penguji:
 1. Buka <https://discord.com/developers/applications> dan buat sebuah aplikasi.
 2. Di bawah **OAuth2**, tambahkan `http://localhost` sebagai URI pengalihan.
 3. Di bawah **OAuth2 → Public Client**, aktifkan (diperlukan untuk penyegaran token tanpa
-   Client Secret).
+  Client Secret).
 4. Salin **Client ID**, tempel ke **Settings → Discord**, dan tekan **Connect**.
 
 Saat membangun dari sumber, Anda juga dapat memanggang ID ke dalam build agar pengguna
@@ -144,13 +143,10 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 
 Scopes yang diminta: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 
-> Di Developer Portal, OAuth2 → **Public Client** membuat penyegaran token mingguan
-> berfungsi tanpa Client Secret. Tanpanya, aplikasi cukup meminta Anda mengotorisasi
-> ulang saat token kedaluwarsa.
+> Discord RPC adalah beta privat dan scopes-nya tidak diberikan ke aplikasi publik. Jadi ID bawaan terbatas pada pemilik ditambah 50 penguji yang diundang; aplikasi Anda sendiri (di atas) tidak memiliki batasan tersebut. Pembisuan di seluruh sistem berfungsi dalam kedua kasus.
 
 > Discord RPC adalah beta privat. Pada Desember 2026, Discord Developer Support menolak
-> scopes `rpc` / `rpc.voice.*` / `identify` untuk ID aplikasi bawaan bersama (tiket
-> #70569101): scopes ini "biasanya tidak diberikan", dan fungsionalitas yang mereka
+> scopes `rpc` / `rpc.voice.*` / `identify` untuk ID aplikasi bawaan bersama: scopes ini "biasanya tidak diberikan", dan fungsionalitas yang mereka
 > aktifkan "tidak dimaksudkan untuk tersedia dengan mudah". Hingga Discord mengatakan
 > sebaliknya, ID bawaan dibatasi pada pemilik ditambah 50 App Testers; aplikasi Anda
 > sendiri (di atas) tidak memiliki batasan tersebut. Pembisuan di seluruh sistem berfungsi
@@ -175,26 +171,26 @@ hanya UI Discord sendiri yang tidak akan mencerminkan statusnya. Cabut akses den
 Sorotan pekerjaan keandalan:
 
 - Handler batang tidak pernah masuk kembali ke antrean AVFAudio (ia menunda ke antrean
-  utama).
+ utama).
 - Snapshot `GET_VOICE_SETTINGS` pertama tidak diperlakukan sebagai tindakan pengguna,
-  sehingga menghubungkan ke Discord tidak dapat membalik mikrofon.
+ sehingga menghubungkan ke Discord tidak dapat membalik mikrofon.
 - Penanda sesi pulih dari SIGKILL/panic: keluar yang tidak bersih membatalkan bisu pada
-  peluncuran berikutnya.
+ peluncuran berikutnya.
 - Bangun dari tidur membangun ulang watcher dan menghubungkan kembali Discord.
 - Discord terhubung kembali dengan backoff eksponensial dan restart saat aplikasi
-  Discord restart.
+ Discord restart.
 
 ## Pemecahan masalah
 
 - **"Stem gesture unavailable"** — SPI privat berubah atau dihapus oleh pembaruan macOS.
-  Pembisuan melalui bilah menu dan hotkey tetap berfungsi. Periksa tab Diagnostics.
+ Pembisuan melalui bilah menu dan hotkey tetap berfungsi. Periksa tab Diagnostics.
 - **"Microphone access denied"** — aktifkan aplikasi di System Settings → Privacy &
-  Security → Microphone, lalu luncurkan ulang.
+ Security → Microphone, lalu luncurkan ulang.
 - **Discord: setup needed** — belum ada Client ID. **Discord: not running** — tekan
-  **Open Discord** di samping status; aplikasi terhubung kembali sendiri.
-  **Discord: not installed** — dapatkan aplikasi desktop dari discord.com/download.
+ **Open Discord** di samping status; aplikasi terhubung kembali sendiri.
+ **Discord: not installed** — dapatkan aplikasi desktop dari discord.com/download.
 - Log: `log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'` atau
-  **Save Log…** di menu.
+ **Save Log…** di menu.
 
 ## Lisensi
 

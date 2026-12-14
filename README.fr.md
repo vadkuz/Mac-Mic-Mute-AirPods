@@ -16,48 +16,48 @@ public de Discord ; aucun code GPL n'est utilisé.
 ## Fonctionnalités
 
 - Muet matériel à l'échelle du système — fonctionne dans toutes les applications, y
-  compris celles qui ignorent le muet de Discord.
+ compris celles qui ignorent le muet de Discord.
 - Appuyer sur la tige des AirPods bascule le muet (macOS 26+ ; l'SPI privée
-  `privateOptInToStemClickMuting`).
+ `privateOptInToStemClickMuting`).
 - Synchronisation RPC Discord optionnelle : muet/sourd dans les deux sens, selon vos
-  réglages.
+ réglages.
 - Clic gauche sur l'icône de la barre de menus pour basculer ; clic droit pour le menu
-  complet.
+ complet.
 - Raccourci global ⌥⌘M (activable/désactivable).
 - Retour sonore optionnel et « démarrer à l'ouverture de la session ».
 - Liste d'applications ignorées pour que les enregistreurs automatiques ne maintiennent
-  pas le tap silencieux en vie.
+ pas le tap silencieux en vie.
 - Reprise après plantage : si l'application meurt en muet, le lancement suivant
-  réactive le son en premier.
+ réactive le son en premier.
 - Rapport de diagnostic et export du journal depuis le menu.
 - Aucun audio n'est enregistré, stocké ni transmis.
 
 ## Prérequis
 
 - macOS 14 ou plus récent (le geste de la tige nécessite lui-même un macOS récent ;
-  l'application se dégrade gracieusement vers le muet par menu/raccourci lorsque l'SPI
-  privée est indisponible).
+ l'application se dégrade gracieusement vers le muet par menu/raccourci lorsque l'SPI
+ privée est indisponible).
 - Mac Apple Silicon (arm64).
 - AirPods à tige sensible à la pression prenant en charge le contrôle du muet :
-  - AirPods (3e génération ou plus récents)
-  - AirPods Pro (toutes générations)
-  - AirPods Max (toutes générations)
+ - AirPods (3e génération ou plus récents)
+ - AirPods Pro (toutes générations)
+ - AirPods Max (toutes générations)
 
-  Sur d'autres casques, la barre de menus et le raccourci coupent toujours le micro matériel.
+ Sur d'autres casques, la barre de menus et le raccourci coupent toujours le micro matériel.
 - Application Discord pour bureau, optionnelle.
 - Pour compiler : chaîne d'outils Swift 5.9+. Xcode complet n'est pas requis ; les
-  Command Line Tools fonctionnent, y compris `swift test` (la suite utilise Swift
-  Testing d'Apple, livré avec CLT).
+ Command Line Tools fonctionnent, y compris `swift test` (la suite utilise Swift
+ Testing d'Apple, livré avec CLT).
 
 ## Installation (version publiée)
 
 1. Ouvrez `Mac-Mic-Mute-AirPods-<version>.dmg` et faites glisser **Mac-Mic-Mute-AirPods**
-   dans **Applications**.
+  dans **Applications**.
 2. Lancez-la. Le guide de premier lancement demande l'accès au microphone et propose la
-   synchronisation Discord. L'application vit dans la barre de menus — elle n'a pas
-   d'icône dans le Dock.
+  synchronisation Discord. L'application vit dans la barre de menus — elle n'a pas
+  d'icône dans le Dock.
 3. Cliquez à gauche sur l'icône du micro pour couper le son, à droite pour le menu, ou
-   appuyez sur ⌥⌘M.
+  appuyez sur ⌥⌘M.
 
 La compilation cible Apple Silicon (arm64). Une version notariée s'ouvre d'un
 double-clic. Une compilation non notariée est bloquée par Gatekeeper : cliquez avec le
@@ -67,11 +67,11 @@ bouton droit sur l'application → **Ouvrir** une fois, ou exécutez
 ## Compiler et installer depuis les sources
 
 ```sh
-make test     # suite Swift Testing : codec de trames, réglages, modèle
-make build    # construit dist/Mac-Mic-Mute-AirPods.app (arm64)
-make install  # copie dans /Applications
+make test   # suite Swift Testing : codec de trames, réglages, modèle
+make build  # construit dist/Mac-Mic-Mute-AirPods.app (arm64)
+make install # copie dans /Applications
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # construit un .dmg distribuable avec somme de contrôle SHA-256
+make dmg   # construit un .dmg distribuable avec somme de contrôle SHA-256
 ```
 
 macOS lie l'autorisation du microphone à la signature de code. Les signatures ad-hoc
@@ -126,8 +126,7 @@ n'ont qu'à :
 2. Appuyer sur **Connect**.
 3. Approuver l'invite dans l'application de bureau Discord.
 
-Discord a refusé l'approbation RPC pour cette application partagée (ticket développeur
-#70569101), donc elle fonctionne uniquement pour le propriétaire de l'application et
+Discord a refusé l'approbation RPC pour cette application partagée, donc elle fonctionne uniquement pour le propriétaire de l'application et
 jusqu'à 50 **App Testers** invités. Tout le monde reçoit une erreur d'autorisation avec
 l'ID intégré — utilisez plutôt votre propre application ci-dessous.
 
@@ -139,9 +138,9 @@ pas soumis à la limite de testeurs :
 1. Ouvrez <https://discord.com/developers/applications> et créez une application.
 2. Sous **OAuth2**, ajoutez `http://localhost` comme URI de redirection.
 3. Sous **OAuth2 → Public Client**, activez-la (nécessaire pour le renouvellement du
-   token sans Client Secret).
+  token sans Client Secret).
 4. Copiez le **Client ID**, collez-le dans **Settings → Discord**, et appuyez sur
-   **Connect**.
+  **Connect**.
 
 En compilant depuis les sources, vous pouvez aussi intégrer un ID dans la compilation
 pour que les utilisateurs ne voient jamais cette étape :
@@ -152,13 +151,11 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 
 Scopes demandés : `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 
-> Dans le Developer Portal, OAuth2 → **Public Client** permet au renouvellement
-> hebdomadaire du token de fonctionner sans Client Secret. Sans elle, l'application vous
-> redemandera simplement une autorisation à l'expiration du token.
+> Le RPC de Discord est une bêta privée et ses scopes ne sont pas accordés aux applications publiques. L'ID intégré est donc limité au propriétaire plus 50 testeurs invités ; votre propre application (ci-dessus) n'a pas cette limite. Le muet à l'échelle du système fonctionne dans les deux cas.
 
 > Le RPC de Discord est une bêta privée. En décembre 2026, Discord Developer Support a
 > refusé les scopes `rpc` / `rpc.voice.*` / `identify` pour l'ID d'application intégré
-> partagé (ticket #70569101) : ces scopes « ne sont normalement pas accordés », et la
+> partagé : ces scopes « ne sont normalement pas accordés », et la
 > fonctionnalité qu'ils habilitent « n'est pas destinée à être facilement disponible ».
 > Jusqu'à nouvel avis de Discord, l'ID intégré est limité au propriétaire plus 50 App
 > Testers ; votre propre application (ci-dessus) n'a pas cette limite. Le muet à
@@ -183,27 +180,27 @@ seule l'interface propre de Discord ne reflétera pas l'état. Révoquez l'accè
 Points forts du travail de fiabilité :
 
 - Le gestionnaire de la tige ne rentre jamais dans la file d'AVFAudio (il se diffère vers
-  la file principale).
+ la file principale).
 - Le premier instantané `GET_VOICE_SETTINGS` n'est pas traité comme une action
-  utilisateur, donc la connexion à Discord ne peut pas retourner le microphone.
+ utilisateur, donc la connexion à Discord ne peut pas retourner le microphone.
 - Un marqueur de session récupère après SIGKILL/panique : une sortie sale réactive le son
-  au lancement suivant.
+ au lancement suivant.
 - Le réveil du sommeil reconstruit les observateurs et reconnecte Discord.
 - Discord se reconnecte avec un backoff exponentiel et redémarre lorsque l'application
-  Discord redémarre.
+ Discord redémarre.
 
 ## Dépannage
 
 - **« Stem gesture unavailable »** — l'SPI privée a changé ou a été retirée par une mise
-  à jour macOS. Le muet par barre de menus et raccourci fonctionne toujours. Consultez
-  l'onglet Diagnostics.
+ à jour macOS. Le muet par barre de menus et raccourci fonctionne toujours. Consultez
+ l'onglet Diagnostics.
 - **« Microphone access denied »** — activez l'application dans Réglages Système →
-  Confidentialité et sécurité → Microphone, puis relancez.
+ Confidentialité et sécurité → Microphone, puis relancez.
 - **Discord: setup needed** — aucun Client ID pour l'instant. **Discord: not running** —
-  appuyez sur **Open Discord** à côté du statut ; l'application se reconnecte seule.
-  **Discord: not installed** — récupérez l'application de bureau sur discord.com/download.
+ appuyez sur **Open Discord** à côté du statut ; l'application se reconnecte seule.
+ **Discord: not installed** — récupérez l'application de bureau sur discord.com/download.
 - Journaux : `log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'`
-  ou **Save Log…** dans le menu.
+ ou **Save Log…** dans le menu.
 
 ## Licence
 

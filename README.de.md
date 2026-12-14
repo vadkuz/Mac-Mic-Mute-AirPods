@@ -16,46 +16,46 @@ wird kein GPL-Code verwendet.
 ## Funktionen
 
 - Hardware-Stummschaltung im ganzen System — funktioniert in jeder App, auch in solchen,
-  die Discords Stummschaltung ignorieren.
+ die Discords Stummschaltung ignorieren.
 - AirPods-Stegel drücken schaltet stumm (macOS 26+; die private SPI
-  `privateOptInToStemClickMuting`).
+ `privateOptInToStemClickMuting`).
 - Optionale Discord-RPC-Synchronisation: Stumm/Deafen in beide Richtungen, nach deinen
-  Einstellungen.
+ Einstellungen.
 - Linksklick auf das Menüleistensymbol zum Umschalten; Rechtsklick für das volle Menü.
 - Globaler Hotkey ⌥⌘M (ein-/ausschaltbar).
 - Optionales Sound-Feedback und „beim Anmelden starten“.
 - Ignorierte-Apps-Liste, damit Auto-Recorder den stillen Tap nicht am Leben halten.
 - Crash-Wiederherstellung: Stirbt die App im stummen Zustand, schaltet der nächste Start
-  zuerst die Stummschaltung aus.
+ zuerst die Stummschaltung aus.
 - Diagnosebericht und Log-Export aus dem Menü.
 - Es wird kein Audio aufgezeichnet, gespeichert oder übertragen.
 
 ## Voraussetzungen
 
 - macOS 14 oder neuer (die Stegel-Geste selbst braucht ein aktuelles macOS; die App
-  degradiert elegant auf Stummschaltung über Menü/Hotkey, wenn die private SPI nicht
-  verfügbar ist).
+ degradiert elegant auf Stummschaltung über Menü/Hotkey, wenn die private SPI nicht
+ verfügbar ist).
 - Apple-Silicon-Mac (arm64).
 - AirPods mit druckempfindlichem Stegel und Stummschalt-Steuerung:
-  - AirPods (3. Generation oder neuer)
-  - AirPods Pro (alle Generationen)
-  - AirPods Max (alle Generationen)
+ - AirPods (3. Generation oder neuer)
+ - AirPods Pro (alle Generationen)
+ - AirPods Max (alle Generationen)
 
-  Bei anderen Kopfhörern schalten Menüleiste und Hotkey das Hardware-Mikrofon weiterhin stumm.
+ Bei anderen Kopfhörern schalten Menüleiste und Hotkey das Hardware-Mikrofon weiterhin stumm.
 - Discord-Desktop-App, optional.
 - Zum Bauen: Swift-5.9+-Toolchain. Vollständiges Xcode ist nicht erforderlich; die
-  Command Line Tools funktionieren, einschließlich `swift test` (die Suite nutzt Apples
-  Swift Testing, das mit CLT ausgeliefert wird).
+ Command Line Tools funktionieren, einschließlich `swift test` (die Suite nutzt Apples
+ Swift Testing, das mit CLT ausgeliefert wird).
 
 ## Installation (Release-Build)
 
 1. Öffne `Mac-Mic-Mute-AirPods-<version>.dmg` und ziehe **Mac-Mic-Mute-AirPods** in
-   **Programme**.
+  **Programme**.
 2. Starte sie. Die Anleitung beim ersten Start fragt nach Mikrofonzugriff und bietet die
-   Discord-Synchronisation an. Die App lebt in der Menüleiste — sie hat kein
-   Dock-Symbol.
+  Discord-Synchronisation an. Die App lebt in der Menüleiste — sie hat kein
+  Dock-Symbol.
 3. Klicke links auf das Mikrofon-Symbol zum Stummschalten, rechts für das Menü oder
-   drücke ⌥⌘M.
+  drücke ⌥⌘M.
 
 Der Build zielt auf Apple Silicon (arm64). Ein notarisiertes Release öffnet sich per
 Doppelklick. Ein nicht notarisierter Build wird von Gatekeeper blockiert: Rechtsklick auf
@@ -65,11 +65,11 @@ die App → einmal **Öffnen**, oder führe aus
 ## Aus dem Quellcode bauen und installieren
 
 ```sh
-make test     # Swift-Testing-Suite: Frame-Codec, Einstellungen, Modell
-make build    # baut dist/Mac-Mic-Mute-AirPods.app (arm64)
-make install  # kopiert nach /Applications
+make test   # Swift-Testing-Suite: Frame-Codec, Einstellungen, Modell
+make build  # baut dist/Mac-Mic-Mute-AirPods.app (arm64)
+make install # kopiert nach /Applications
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # baut ein verteilbares .dmg mit SHA-256-Prüfsumme
+make dmg   # baut ein verteilbares .dmg mit SHA-256-Prüfsumme
 ```
 
 macOS bindet die Mikrofon-Erlaubnis an die Codesignatur. Ad-hoc-Signaturen ändern sich
@@ -122,8 +122,7 @@ Tester nur Folgendes tun müssen:
 2. **Connect** drücken.
 3. Die Aufforderung in der Discord-Desktop-App bestätigen.
 
-Discord hat die RPC-Freigabe für diese gemeinsame Anwendung abgelehnt
-(Entwickler-Ticket #70569101), sodass sie nur für den Anwendungsbesitzer und bis zu 50
+Discord hat die RPC-Freigabe für diese gemeinsame Anwendung abgelehnt, sodass sie nur für den Anwendungsbesitzer und bis zu 50
 eingeladene **App Testers** funktioniert. Alle anderen erhalten mit der eingebauten ID
 einen Autorisierungsfehler — verwende stattdessen unten deine eigene Anwendung.
 
@@ -135,9 +134,9 @@ nicht dem Tester-Limit:
 1. Öffne <https://discord.com/developers/applications> und erstelle eine Anwendung.
 2. Füge unter **OAuth2** `http://localhost` als Redirect-URI hinzu.
 3. Aktiviere unter **OAuth2 → Public Client** diese Option (nötig für Token-Refresh ohne
-   Client Secret).
+  Client Secret).
 4. Kopiere die **Client-ID**, füge sie in **Settings → Discord** ein und drücke
-   **Connect**.
+  **Connect**.
 
 Beim Bauen aus dem Quellcode kannst du eine ID auch in den Build einbacken, sodass
 Benutzer diesen Schritt nie sehen:
@@ -148,13 +147,11 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 
 Angeforderte Scopes: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 
-> Im Developer Portal lässt OAuth2 → **Public Client** den wöchentlichen Token-Refresh
-> ohne Client Secret funktionieren. Ohne sie fordert die App einfach erneut zur
-> Autorisierung auf, wenn der Token abläuft.
+> Discord-RPC ist eine private Beta und seine Scopes werden öffentlichen Apps nicht gewährt. Die eingebaute ID ist daher auf den Besitzer plus 50 eingeladene Tester beschränkt; deine eigene Anwendung (oben) hat keine solche Grenze. Die systemweite Stummschaltung funktioniert in beiden Fällen.
 
 > Discord-RPC ist eine private Beta. Im Dezember 2026 lehnte der Discord Developer
 > Support die Scopes `rpc` / `rpc.voice.*` / `identify` für die gemeinsame eingebaute
-> Anwendungs-ID ab (Ticket #70569101): Diese Scopes werden „normalerweise nicht
+> Anwendungs-ID ab: Diese Scopes werden „normalerweise nicht
 > gewährt“, und die von ihnen ermöglichte Funktionalität ist „nicht dafür gedacht, leicht
 > verfügbar zu sein“. Bis Discord etwas anderes sagt, ist die eingebaute ID auf den
 > Besitzer plus 50 App Testers beschränkt; deine eigene Anwendung (oben) hat keine solche
@@ -179,28 +176,28 @@ nur Discords eigene Oberfläche zeigt den Status nicht an. Widerrufe den Zugriff
 Höhepunkte der Zuverlässigkeitsarbeit:
 
 - Der Stegel-Handler betritt niemals die AVFAudio-Warteschlange erneut (er stellt auf die
-  Hauptwarteschlange zurück).
+ Hauptwarteschlange zurück).
 - Der erste `GET_VOICE_SETTINGS`-Snapshot wird nicht als Benutzeraktion behandelt, sodass
-  das Verbinden mit Discord das Mikrofon nicht umschalten kann.
+ das Verbinden mit Discord das Mikrofon nicht umschalten kann.
 - Ein Sitzungsmarker erholt sich von SIGKILL/Panik: Ein unsauberes Beenden schaltet beim
-  nächsten Start die Stummschaltung aus.
+ nächsten Start die Stummschaltung aus.
 - Das Aufwachen aus dem Ruhezustand baut die Beobachter neu auf und verbindet Discord
-  erneut.
+ erneut.
 - Discord verbindet sich mit exponentiellem Backoff neu und startet neu, wenn die
-  Discord-App neu startet.
+ Discord-App neu startet.
 
 ## Fehlerbehebung
 
 - **„Stem gesture unavailable“** — die private SPI wurde geändert oder durch ein
-  macOS-Update entfernt. Stummschaltung über Menüleiste und Hotkey funktioniert weiterhin.
-  Siehe den Tab Diagnostics.
+ macOS-Update entfernt. Stummschaltung über Menüleiste und Hotkey funktioniert weiterhin.
+ Siehe den Tab Diagnostics.
 - **„Microphone access denied“** — aktiviere die App in Systemeinstellungen →
-  Datenschutz & Sicherheit → Mikrofon und starte neu.
+ Datenschutz & Sicherheit → Mikrofon und starte neu.
 - **Discord: setup needed** — noch keine Client-ID. **Discord: not running** — drücke
-  **Open Discord** neben dem Status; die App verbindet sich selbst neu.
-  **Discord: not installed** — hole die Desktop-App von discord.com/download.
+ **Open Discord** neben dem Status; die App verbindet sich selbst neu.
+ **Discord: not installed** — hole die Desktop-App von discord.com/download.
 - Logs: `log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'` oder
-  **Save Log…** im Menü.
+ **Save Log…** im Menü.
 
 ## Lizenz
 

@@ -15,46 +15,46 @@ público do Discord; nenhum código GPL é usado.
 ## Recursos
 
 - Mudo de hardware em todo o sistema — funciona em todos os apps, incluindo os que
-  ignoram o mudo do Discord.
+ ignoram o mudo do Discord.
 - Pressionar a haste dos AirPods alterna o mudo (macOS 26+; a SPI privada
-  `privateOptInToStemClickMuting`).
+ `privateOptInToStemClickMuting`).
 - Sincronização RPC opcional com o Discord: mudo/ensurdecimento em ambas as direções,
-  conforme suas configurações.
+ conforme suas configurações.
 - Clique esquerdo no ícone da barra de menus para alternar; clique direito para o menu
-  completo.
+ completo.
 - Atalho global ⌥⌘M (configurável).
 - Feedback sonoro opcional e "iniciar ao fazer login".
 - Lista de apps ignorados para que gravadores automáticos não mantenham o tap silencioso
-  vivo.
+ vivo.
 - Recuperação de falhas: se o app morrer silenciado, a próxima inicialização remove o
-  mudo primeiro.
+ mudo primeiro.
 - Relatório de diagnóstico e exportação de log pelo menu.
 - Nenhum áudio é gravado, armazenado ou transmitido.
 
 ## Requisitos
 
 - macOS 14 ou mais novo (o gesto da haste em si precisa de um macOS recente; o app degrada
-  graciosamente para mudo pelo menu/atalho quando a SPI privada está indisponível).
+ graciosamente para mudo pelo menu/atalho quando a SPI privada está indisponível).
 - Mac com Apple Silicon (arm64).
 - AirPods com haste sensível à pressão que suporte controle de mudo:
-  - AirPods (3.ª geração ou posterior)
-  - AirPods Pro (todas as gerações)
-  - AirPods Max (todas as gerações)
+ - AirPods (3.ª geração ou posterior)
+ - AirPods Pro (todas as gerações)
+ - AirPods Max (todas as gerações)
 
-  Em outros fones, a barra de menus e o atalho ainda silenciam o microfone de hardware.
+ Em outros fones, a barra de menus e o atalho ainda silenciam o microfone de hardware.
 - App para desktop do Discord, opcional.
 - Para compilar: toolchain Swift 5.9+. Xcode completo não é necessário; as Command Line
-  Tools funcionam, incluindo `swift test` (a suíte usa o Swift Testing da Apple, que vem
-  com o CLT).
+ Tools funcionam, incluindo `swift test` (a suíte usa o Swift Testing da Apple, que vem
+ com o CLT).
 
 ## Instalação (build de release)
 
 1. Abra `Mac-Mic-Mute-AirPods-<version>.dmg` e arraste **Mac-Mic-Mute-AirPods** para
-   **Applications**.
+  **Applications**.
 2. Inicie-o. O guia de primeira execução pede acesso ao microfone e oferece a
-   sincronização com o Discord. O app vive na barra de menus — não tem ícone no Dock.
+  sincronização com o Discord. O app vive na barra de menus — não tem ícone no Dock.
 3. Clique esquerdo no ícone do microfone para silenciar, clique direito para o menu, ou
-   pressione ⌥⌘M.
+  pressione ⌥⌘M.
 
 O build tem como alvo Apple Silicon (arm64). Uma release notarizada abre com um clique
 duplo. Um build não notarizado é bloqueado pelo Gatekeeper: clique com o botão direito no
@@ -64,11 +64,11 @@ app → **Abrir** uma vez, ou execute
 ## Compilar e instalar a partir do código-fonte
 
 ```sh
-make test     # suíte Swift Testing: codec de quadros, configurações, modelo
-make build    # constrói dist/Mac-Mic-Mute-AirPods.app (arm64)
-make install  # copia para /Applications
+make test   # suíte Swift Testing: codec de quadros, configurações, modelo
+make build  # constrói dist/Mac-Mic-Mute-AirPods.app (arm64)
+make install # copia para /Applications
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # constrói um .dmg distribuível com soma de verificação SHA-256
+make dmg   # constrói um .dmg distribuível com soma de verificação SHA-256
 ```
 
 O macOS vincula a permissão do microfone à assinatura de código. Assinaturas ad-hoc
@@ -119,8 +119,7 @@ testadores só precisam:
 2. Pressionar **Connect**.
 3. Aprovar o prompt no app para desktop do Discord.
 
-O Discord recusou a aprovação RPC para esse aplicativo compartilhado (ticket do
-desenvolvedor #70569101), então ele funciona apenas para o proprietário do aplicativo e
+O Discord recusou a aprovação RPC para esse aplicativo compartilhado, então ele funciona apenas para o proprietário do aplicativo e
 para até 50 **App Testers** convidados. Todos os outros receberão um erro de autorização
 com o ID embutido — use o seu próprio aplicativo abaixo.
 
@@ -132,7 +131,7 @@ sujeitos ao limite de testadores:
 1. Abra <https://discord.com/developers/applications> e crie um aplicativo.
 2. Em **OAuth2**, adicione `http://localhost` como URI de redirecionamento.
 3. Em **OAuth2 → Public Client**, ative-o (necessário para a renovação do token sem um
-   Client Secret).
+  Client Secret).
 4. Copie o **Client ID**, cole-o em **Settings → Discord** e pressione **Connect**.
 
 Ao compilar a partir do código-fonte, você também pode embutir um ID no build para que os
@@ -144,13 +143,11 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 
 Scopes solicitados: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 
-> No Developer Portal, OAuth2 → **Public Client** faz a renovação semanal do token
-> funcionar sem um Client Secret. Sem ela, o app simplesmente pede para você autorizar de
-> novo quando o token expirar.
+> O RPC do Discord é um beta privado e seus scopes não são concedidos a aplicativos públicos. Por isso o ID embutido é limitado ao proprietário mais 50 testadores convidados; seu próprio aplicativo (acima) não tem esse limite. O silenciamento em todo o sistema funciona de qualquer forma.
 
 > O RPC do Discord é um beta privado. Em dezembro de 2026, o Discord Developer Support
 > recusou os scopes `rpc` / `rpc.voice.*` / `identify` para o ID de aplicativo embutido
-> compartilhado (ticket #70569101): esses scopes "normalmente não são concedidos", e a
+> compartilhado: esses scopes "normalmente não são concedidos", e a
 > funcionalidade que eles habilitam "não é destinada a ficar prontamente disponível".
 > Até que o Discord diga outra coisa, o ID embutido está limitado ao proprietário mais 50
 > App Testers; o seu próprio aplicativo (acima) não tem esse limite. O silenciamento em
@@ -176,24 +173,24 @@ Destaques do trabalho de confiabilidade:
 
 - O manipulador da haste nunca reentra na fila do AVFAudio (ele adia para a fila principal).
 - O primeiro snapshot de `GET_VOICE_SETTINGS` não é tratado como ação do usuário, então
-  conectar ao Discord não pode inverter o microfone.
+ conectar ao Discord não pode inverter o microfone.
 - Um marcador de sessão se recupera de SIGKILL/pânico: uma saída suja remove o mudo na
-  próxima inicialização.
+ próxima inicialização.
 - Ao acordar do sono, reconstrói os observadores e reconecta ao Discord.
 - O Discord reconecta com backoff exponencial e reinicia quando o app do Discord reinicia.
 
 ## Solução de problemas
 
 - **"Stem gesture unavailable"** — a SPI privada mudou ou foi removida por uma atualização
-  do macOS. O mudo pela barra de menus e pelo atalho continua funcionando. Consulte a aba
-  Diagnostics.
+ do macOS. O mudo pela barra de menus e pelo atalho continua funcionando. Consulte a aba
+ Diagnostics.
 - **"Microphone access denied"** — habilite o app em Ajustes do Sistema → Privacidade e
-  Segurança → Microfone e reinicie.
+ Segurança → Microfone e reinicie.
 - **Discord: setup needed** — ainda sem Client ID. **Discord: not running** — pressione
-  **Open Discord** ao lado do status; o app se reconecta sozinho.
-  **Discord: not installed** — obtenha o app para desktop em discord.com/download.
+ **Open Discord** ao lado do status; o app se reconecta sozinho.
+ **Discord: not installed** — obtenha o app para desktop em discord.com/download.
 - Logs: `log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'` ou
-  **Save Log…** no menu.
+ **Save Log…** no menu.
 
 ## Licença
 

@@ -15,9 +15,9 @@ RPC protocol; dem no use any GPL code.
 ## Wetin e fit do
 
 - Hardware mute for di whole system — e dey work for everi app, even apps wey dey ignore
-  Discord mute.
+ Discord mute.
 - Press AirPods stem to toggle mute (macOS 26+; di private
-  `privateOptInToStemClickMuting` SPI).
+ `privateOptInToStemClickMuting` SPI).
 - Optional Discord RPC sync: mute/deafen for both directions, as your settings dey.
 - Left-click di menu bar icon to toggle; right-click for di full menu.
 - Global hotkey ⌥⌘M (you fit on/off am).
@@ -30,24 +30,24 @@ RPC protocol; dem no use any GPL code.
 ## Wetin you need
 
 - macOS 14 or newer (di stem gesture sef need recent macOS; di app go degrade gracefully
-  to menu/hotkey muting wen di private SPI no dey available).
+ to menu/hotkey muting wen di private SPI no dey available).
 - Apple Silicon Mac (arm64).
 - AirPods wit press-sensitive stem wey support mute control:
-  - AirPods (3rd gen or later)
-  - AirPods Pro (all generations)
-  - AirPods Max (all generations)
+ - AirPods (3rd gen or later)
+ - AirPods Pro (all generations)
+ - AirPods Max (all generations)
 
-  For oda headfones, di menu bar and hotkey still dey mute di hardware mic.
+ For oda headfones, di menu bar and hotkey still dey mute di hardware mic.
 - Discord desktop app, optional.
 - To build: Swift 5.9+ toolchain. You no need full Xcode; Command Line Tools dey work,
-  including `swift test` (di suite dey use Apple Swift Testing wey dey come wit CLT).
+ including `swift test` (di suite dey use Apple Swift Testing wey dey come wit CLT).
 
 ## How to install (release build)
 
 1. Open `Mac-Mic-Mute-AirPods-<version>.dmg` and drag **Mac-Mic-Mute-AirPods** enter
-   **Applications**.
+  **Applications**.
 2. Launch am. Di first-run guide go ask for microphone access and offer Discord sync. Di
-   app dey live for di menu bar — e no get Dock icon.
+  app dey live for di menu bar — e no get Dock icon.
 3. Left-click di mic icon to mute, right-click for di menu, or press ⌥⌘M.
 
 Di build target Apple Silicon (arm64). Notarized release go open wit double-click.
@@ -57,11 +57,11 @@ Unnotarized build Gatekeeper go block am: right-click di app → **Open** once, 
 ## Build and install from source
 
 ```sh
-make test     # Swift Testing suite: frame codec, settings, model
-make build    # dey build dist/Mac-Mic-Mute-AirPods.app (arm64)
-make install  # dey copy am go /Applications
+make test   # Swift Testing suite: frame codec, settings, model
+make build  # dey build dist/Mac-Mic-Mute-AirPods.app (arm64)
+make install # dey copy am go /Applications
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # dey build distributable .dmg wit SHA-256 checksum
+make dmg   # dey build distributable .dmg wit SHA-256 checksum
 ```
 
 macOS dey tie microphone permission to code signature. Ad-hoc signatures dey change for
@@ -110,8 +110,7 @@ Release builds dey come wit shared Discord application ID, so testers only need 
 2. Press **Connect**.
 3. Approve di prompt for Discord desktop app.
 
-Discord don decline RPC approval for dat shared application (developer ticket
-#70569101), so e dey work only for di application owner and up to 50 invited **App
+Discord don decline RPC approval for dat shared application, so e dey work only for di application owner and up to 50 invited **App
 Testers**. Everibody else go get authorization error wit di built-in ID — use your own
 application below instead.
 
@@ -123,7 +122,7 @@ limit:
 1. Open <https://discord.com/developers/applications> and create application.
 2. Under **OAuth2**, add `http://localhost` as redirect URI.
 3. Under **OAuth2 → Public Client**, enable am (e dey needed for token refresh without
-   Client Secret).
+  Client Secret).
 4. Copy di **Client ID**, paste am enter **Settings → Discord**, and press **Connect**.
 
 Wen you dey build from source, you fit also bake ID enter di build so users no go ever see
@@ -139,12 +138,7 @@ Scopes wey dem request: `rpc`, `rpc.voice.read`, `rpc.voice.write`, `identify`.
 > without Client Secret. Without am, di app go just ask you to authorize again wen token
 > expire.
 
-> Discord RPC na private beta. For December 2026, Discord Developer Support don decline
-> di `rpc` / `rpc.voice.*` / `identify` scopes for di shared built-in application ID
-> (ticket #70569101): dem tok say dese scopes “no be normally granted”, and di
-> functionality wey dem enable “no be intended to dey readily available”. Until Discord
-> talk oda thing, di built-in ID dey capped at owner plus 50 App Testers; your own
-> application (wey dey up) no get dat cap. System-wide muting dey work either way.
+> Discord RPC na private beta and dem no dey give im scopes to public apps. So di built-in ID dey limited to di owner plus 50 invited testers; your own application (wey dey up) no get dat limit. System-wide muting dey work either way.
 
 Without Discord integration, di app still dey mute di hardware microphone everiwhere; na
 just Discord own UI no go reflect di state. Revoke access wit **Reset authorization**.
@@ -165,7 +159,7 @@ Highlights of di reliability work:
 
 - Di stem handler no dey ever re-enter AVFAudio queue (e dey defer go main queue).
 - Di first `GET_VOICE_SETTINGS` snapshot no be treated as user action, so connecting to
-  Discord no fit flip di microphone.
+ Discord no fit flip di microphone.
 - Session marker dey recover from SIGKILL/panic: unclean exit go unmute for next launch.
 - Wake-from-sleep dey rebuild di watchers and reconnect Discord.
 - Discord dey reconnect wit exponential backoff and restart wen Discord app restart.
@@ -173,14 +167,14 @@ Highlights of di reliability work:
 ## Troubleshooting
 
 - **“Stem gesture unavailable”** — di private SPI don change or macOS update don remove
-  am. Menu bar and hotkey muting still dey work. Check di Diagnostics tab.
+ am. Menu bar and hotkey muting still dey work. Check di Diagnostics tab.
 - **“Microphone access denied”** — enable di app for System Settings → Privacy &
-  Security → Microphone, then relaunch.
+ Security → Microphone, then relaunch.
 - **Discord: setup needed** — no Client ID yet. **Discord: not running** — press **Open
-  Discord** near di status; di app go reconnect by itself.
-  **Discord: not installed** — get di desktop app from discord.com/download.
+ Discord** near di status; di app go reconnect by itself.
+ **Discord: not installed** — get di desktop app from discord.com/download.
 - Logs: `log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'` or
-  **Save Log…** for di menu.
+ **Save Log…** for di menu.
 
 ## License
 

@@ -16,41 +16,41 @@ Discord 統合は Discord の公開 RPC プロトコルの独立実装であり�
 ## 機能
 
 - システム全体のハードウェアミュート——Discord のミュートを無視するアプリを含め、
-  すべてのアプリで動作します。
+ すべてのアプリで動作します。
 - AirPods のステム押下でミュートを切り替えます（macOS 26+；非公開 SPI
-  `privateOptInToStemClickMuting`）。
+ `privateOptInToStemClickMuting`）。
 - オプションの Discord RPC 同期：設定に応じて両方向にミュート/聞こえなくするを同期。
 - メニューバーアイコンを左クリックで切り替え、右クリックでフルメニューを開きます。
 - グローバルホットキー ⌥⌘M（オン/オフ設定可能）。
 - オプションのサウンドフィードバックと「ログイン時に開始」。
 - 自動録音アプリが無音タップを存続させないための無視アプリリスト。
 - クラッシュ回復：ミュート中にアプリが終了した場合、次回起動時にまずミュートを解除
-  します。
+ します。
 - メニューからの診断レポートとログエクスポート。
 - 音声は録音、保存、送信されません。
 
 ## 要件
 
 - macOS 14 以降（ステムジェスチャ自体には新しい macOS が必要です；非公開 SPI が利用
-  できない場合、アプリはメニュー/ホットキーによるミュートに優雅に劣化します）。
+ できない場合、アプリはメニュー/ホットキーによるミュートに優雅に劣化します）。
 - Apple Silicon Mac（arm64）。
 - ミュートコントロールに対応した圧感ステム付き AirPods：
-  - AirPods（第3世代以降）
-  - AirPods Pro（全世代）
-  - AirPods Max（全世代）
+ - AirPods（第3世代以降）
+ - AirPods Pro（全世代）
+ - AirPods Max（全世代）
 
-  他のヘッドフォンでは、メニューバーとホットキーでハードウェアマイクをミュートできます。
+ 他のヘッドフォンでは、メニューバーとホットキーでハードウェアマイクをミュートできます。
 - Discord デスクトップアプリ（オプション）。
 - ビルドに必要なもの：Swift 5.9+ ツールチェーン。Xcode 本体は不要で、Command Line
-  Tools で十分です（`swift test` を含む。スイートは CLT に付属する Apple の Swift
-  Testing を使用します）。
+ Tools で十分です（`swift test` を含む。スイートは CLT に付属する Apple の Swift
+ Testing を使用します）。
 
 ## インストール（リリースビルド）
 
 1. `Mac-Mic-Mute-AirPods-<version>.dmg` を開き、**Mac-Mic-Mute-AirPods** を
-   **Applications** にドラッグします。
+  **Applications** にドラッグします。
 2. 起動します。初回起動ガイドでマイクアクセスを求め、Discord 同期を案内します。
-   アプリはメニューバーに常駐します——Dock アイコンはありません。
+  アプリはメニューバーに常駐します——Dock アイコンはありません。
 3. マイクアイコンを左クリックでミュート、右クリックでメニュー、または ⌥⌘M を押します。
 
 ビルドは Apple Silicon（arm64）を対象としています。公証済みリリースはダブルクリックで
@@ -61,11 +61,11 @@ Discord 統合は Discord の公開 RPC プロトコルの独立実装であり�
 ## ソースからのビルドとインストール
 
 ```sh
-make test     # Swift Testing スイート：フレームコーデック、設定、モデル
-make build    # dist/Mac-Mic-Mute-AirPods.app をビルド（arm64）
-make install  # /Applications にコピー
+make test   # Swift Testing スイート：フレームコーデック、設定、モデル
+make build  # dist/Mac-Mic-Mute-AirPods.app をビルド（arm64）
+make install # /Applications にコピー
 open /Applications/Mac-Mic-Mute-AirPods.app
-make dmg      # SHA-256 チェックサム付きで配布可能な .dmg をビルド
+make dmg   # SHA-256 チェックサム付きで配布可能な .dmg をビルド
 ```
 
 macOS はマイク許可をコード署名に結びつけます。アドホック署名は再ビルドごとに変わる
@@ -116,8 +116,7 @@ VERSION=1.0.0 ./scripts/package.sh
 2. **Connect** を押す。
 3. Discord デスクトップアプリでプロンプトを承認する。
 
-Discord はその共有アプリケーションに対する RPC 承認を拒否しました（開発者チケット
-#70569101）。そのため、アプリ所有者と招待された最大 50 名の **App Testers** のみで動作
+Discord はその共有アプリケーションに対する RPC 承認を拒否しました。そのため、アプリ所有者と招待された最大 50 名の **App Testers** のみで動作
 します。誰もが組み込み ID では認可エラーを受けます——代わりに以下の自分のアプリを
 使用してください。
 
@@ -129,7 +128,7 @@ Discord はその共有アプリケーションに対する RPC 承認を拒否�
 1. <https://discord.com/developers/applications> を開き、アプリケーションを作成します。
 2. **OAuth2** の下でリダイレクト URI として `http://localhost` を追加します。
 3. **OAuth2 → Public Client** を有効にします（Client Secret なしでトークンをリフレッシュ
-   するために必要です）。
+  するために必要です）。
 4. **Client ID** をコピーし、**Settings → Discord** に貼り付けて **Connect** を押します。
 
 ソースからビルドする場合、ID をビルドに焼き込むこともでき、ユーザーがこの手順を見る
@@ -141,13 +140,11 @@ DISCORD_CLIENT_ID=123456789012345678 make install
 
 要求されるスコープ：`rpc`、`rpc.voice.read`、`rpc.voice.write`、`identify`。
 
-> Developer Portal で OAuth2 → **Public Client** を有効にすると、Client Secret なしで
-> 毎週のトークンリフレッシュが機能します。これがない場合、アプリはトークンの期限切れ
-> 時に単に再認可を求めます。
+> Discord RPC は非公開ベータであり、そのスコープは公開アプリには付与されません。そのため組み込み ID は所有者と招待された50名の App Testers に制限されます。上記の自身のアプリケーションにはこの制限はありません。どちらの場合もシステム全体のミュートが機能します。
 
 > Discord RPC は非公開ベータです。2026 年 12 月、Discord Developer Support は共有の
 > 組み込みアプリケーション ID に対する `rpc` / `rpc.voice.*` / `identify` スコープを
-> 拒否しました（チケット #70569101）：これらのスコープは「通常付与されず」、それが
+> 拒否しました：これらのスコープは「通常付与されず」、それが
 > 可能にする機能は「容易に利用可能にすることを意図していない」とのことです。Discord
 > が別途述べない限り、組み込み ID は所有者と 50 名の App Testers に制限されます。
 > あなた自身のアプリケーション（上記）にはこの制限がありません。システム全体の
@@ -173,25 +170,25 @@ Discord 自体の UI には状態が反映されません。アクセスは **Re
 
 - ステムハンドラは AVFAudio のキューに再入しません（メインキューに延期します）。
 - 最初の `GET_VOICE_SETTINGS` スナップショットはユーザー操作として扱われないため、
-  Discord への接続でマイクが反転することはありません。
+ Discord への接続でマイクが反転することはありません。
 - セッションマーカーは SIGKILL/パニックから回復します：クリーンでない終了の場合、
-  次回起動時にミュートを解除します。
+ 次回起動時にミュートを解除します。
 - スリープからの復帰でウォッチャーを再構築し、Discord に再接続します。
 - Discord は指数バックオフで再接続し、Discord アプリの再起動時に再起動します。
 
 ## トラブルシューティング
 
 - **「Stem gesture unavailable」**——非公開 SPI が macOS アップデートで変更または
-  削除されました。メニューバーとホットキーによるミュートは引き続き動作します。
-  Diagnostics タブを確認してください。
+ 削除されました。メニューバーとホットキーによるミュートは引き続き動作します。
+ Diagnostics タブを確認してください。
 - **「Microphone access denied」**——システム設定 → プライバシーとセキュリティ →
-  マイクでアプリを有効にし、再起動してください。
+ マイクでアプリを有効にし、再起動してください。
 - **Discord: setup needed**——Client ID がまだありません。**Discord: not running**——
-  ステータスの横の **Open Discord** を押してください。アプリは自動的に再接続します。
-  **Discord: not installed**——discord.com/download からデスクトップアプリを取得して
-  ください。
+ ステータスの横の **Open Discord** を押してください。アプリは自動的に再接続します。
+ **Discord: not installed**——discord.com/download からデスクトップアプリを取得して
+ ください。
 - ログ：`log show --last 10m --predicate 'subsystem == "com.macmicmuteairpods.app"'`
-  またはメニューの **Save Log…**。
+ またはメニューの **Save Log…**。
 
 ## ライセンス
 
