@@ -104,7 +104,7 @@ public struct SettingsView: View {
                 break
             case .captured(let button):
                 settings.muteMouseButton = button
-                ui.hotkeyMessage = "Mouse button set to \(MouseButtonName.name(for: button)) — it toggles the mic too."
+                ui.hotkeyMessage = "Mute microphone (mouse) set to \(MouseButtonName.name(for: button)) — it toggles the mic too."
             }
         }
     }
@@ -203,13 +203,8 @@ public struct SettingsView: View {
                             combo: settings.muteHotkey,
                             target: .mute,
                             isDefault: settings.muteHotkey == .defaultMute)
-                        hotkeyRow(
-                            title: "Open Settings",
-                            combo: settings.settingsHotkey,
-                            target: .settings,
-                            isDefault: settings.settingsHotkey == .defaultSettings)
                         HStack {
-                            Text("Mouse button")
+                            Text("Mute microphone (mouse)")
                             Spacer()
                             Text(settings.muteMouseButton >= 1
                                 ? MouseButtonName.name(for: settings.muteMouseButton)
@@ -230,6 +225,12 @@ public struct SettingsView: View {
                                 .accessibilityLabel("Clear the mouse button trigger")
                             }
                         }
+                        .padding(.leading, 16)
+                        hotkeyRow(
+                            title: "Open Settings",
+                            combo: settings.settingsHotkey,
+                            target: .settings,
+                            isDefault: settings.settingsHotkey == .defaultSettings)
                         if let hotkeyMessage = ui.hotkeyMessage {
                             Text(hotkeyMessage)
                                 .font(.caption)
