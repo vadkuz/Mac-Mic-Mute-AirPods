@@ -120,6 +120,13 @@ public struct HotkeyCombination: Equatable {
         keyCode: UInt32(kVK_ANSI_M),
         carbonModifiers: UInt32(cmdKey | optionKey))
     public static let defaultSettings = HotkeyCombination(
+        keyCode: UInt32(kVK_ANSI_S),
+        carbonModifiers: UInt32(cmdKey | optionKey))
+
+    /// Pre-1.1.1 default for Settings (⌥⌘,). The comma reads as an empty
+    /// combination, so installs still on the old default are migrated to
+    /// ⌥⌘S on launch; anyone who recorded their own keeps it.
+    public static let legacyDefaultSettings = HotkeyCombination(
         keyCode: UInt32(kVK_ANSI_Comma),
         carbonModifiers: UInt32(cmdKey | optionKey))
 

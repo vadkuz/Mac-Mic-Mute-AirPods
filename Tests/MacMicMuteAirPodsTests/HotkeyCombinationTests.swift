@@ -8,8 +8,8 @@ struct HotkeyCombinationTests {
     @Test func shippedDefaultsDisplay() {
         #expect(HotkeyCombination.defaultMute.displayString == "⌥⌘M")
         #expect(HotkeyCombination.defaultMute.spokenDescription == "Option-Command-M")
-        #expect(HotkeyCombination.defaultSettings.displayString == "⌥⌘,")
-        #expect(HotkeyCombination.defaultSettings.spokenDescription == "Option-Command-Comma")
+        #expect(HotkeyCombination.defaultSettings.displayString == "⌥⌘S")
+        #expect(HotkeyCombination.defaultSettings.spokenDescription == "Option-Command-S")
     }
 
     @Test func captureConvertsModifiers() {
@@ -75,6 +75,10 @@ struct HotkeyCombinationTests {
         let reloaded = AppSettings(defaults: defaults, secrets: secrets)
         #expect(reloaded.muteHotkey.displayString == "⌥⌘K")
         #expect(reloaded.settingsHotkey.displayString == "⌘O")
+
+        // Installs still on the pre-1.1.1 ⌥⌘, default migrate to ⌥⌘S.
+        settings.settingsHotkey = .legacyDefaultSettings
+        #expect(AppSettings(defaults: defaults, secrets: secrets).settingsHotkey == .defaultSettings)
     }
 }
 

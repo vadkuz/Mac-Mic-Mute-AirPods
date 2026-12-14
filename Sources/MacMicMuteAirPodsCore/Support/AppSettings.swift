@@ -48,7 +48,7 @@ public final class AppSettings: ObservableObject {
         }
     }
 
-    /// Global open-Settings combination (⌥⌘, unless recorded otherwise).
+    /// Global open-Settings combination (⌥⌘S unless recorded otherwise).
     @Published public var settingsHotkey: HotkeyCombination {
         didSet {
             defaults.set(Int(settingsHotkey.keyCode), forKey: Keys.settingsHotkeyKeyCode)
@@ -107,10 +107,13 @@ public final class AppSettings: ObservableObject {
             keyCode: defaults.integer(forKey: Keys.muteHotkeyKeyCode),
             modifiers: defaults.integer(forKey: Keys.muteHotkeyModifiers),
             fallback: .defaultMute)
-        settingsHotkey = Self.loadCombination(
+        let loadedSettingsHotkey = Self.loadCombination(
             keyCode: defaults.integer(forKey: Keys.settingsHotkeyKeyCode),
             modifiers: defaults.integer(forKey: Keys.settingsHotkeyModifiers),
             fallback: .defaultSettings)
+        settingsHotkey = loadedSettingsHotkey == .legacyDefaultSettings
+            ? .defaultSettings
+            : loadedSettingsHotkey
         mirrorDiscordMute = defaults.bool(forKey: Keys.mirror)
         undeafenOnUnmute = defaults.bool(forKey: Keys.undeafen)
         discordEnabled = defaults.bool(forKey: Keys.discordEnabled)
