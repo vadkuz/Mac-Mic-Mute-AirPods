@@ -20,7 +20,9 @@ public enum LoginItem {
                 if SMAppService.mainApp.status != .enabled {
                     try SMAppService.mainApp.register()
                 }
-            } else if SMAppService.mainApp.status == .enabled {
+            } else if SMAppService.mainApp.status != .notRegistered {
+                // Also unregister a merely pending (.requiresApproval) item,
+                // or a later approval would silently launch the app again.
                 try SMAppService.mainApp.unregister()
             }
             return true

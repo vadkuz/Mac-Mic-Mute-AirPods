@@ -21,6 +21,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var cancellables = Set<AnyCancellable>()
     private var pollTimer: Timer?
+    private var pollInFlight = false
     /// Programmatic AVAudioApplication mute changes produce stem-handler
     /// callbacks; ignore those echoes so they don't toggle the mic again.
     private var ignoreStemEventsUntil = Date.distantPast
@@ -80,7 +81,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         watcher.start()
         if watcher.othersUsingMic {
-            callStream.start()
+            startKeeper()
         }
 
         configureHotKey(settings.hotkeyEnabled)
@@ -168,7 +169,12 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         mic.onDeviceChanged = { [weak self] _ in
             guard let self else { return }
+            // A device appearing after an unclean exit completes any pending
+            // crash recovery, and the per-app AVAudio state is re-synced (a
+            // stale state can swallow the first stem press after a switch).
+            self.crashGuard.retryRecovery(mic: self.mic)
             self.callStream.restart()
+            self.setInputMutedSilently(self.mic.isMuted)
             self.refreshUI()
         }
         mic.onExternalMuteChange = { [weak self] muted in
@@ -179,12 +185,14 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             guard let self else { return }
             if active {
                 self.streamFailureCount = 0
-                self.callStream.start()
+                self.startKeeper()
             } else {
                 self.callStream.stop()
             }
             self.refreshUI()
         }
+
+        callStream.onStarted = { [weak self] in self?.streamFailureCount = 0 }
 
         callStream.onFailure = { [weak self] in
             guard let self else { return }
@@ -199,8 +207,10 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
                 guard let self else { return }
                 guard self.watcher.othersUsingMic, !self.callStream.isActive else { return }
-                self.callStream.start()
-                if self.callStream.isActive { self.streamFailureCount = 0 }
+                // Counter resets in onStarted once the retry actually
+                // installs; checking isActive right after async start()
+                // would always read false and never reset.
+                self.startKeeper()
             }
         }
 
@@ -355,6 +365,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private func handleStemGesture(muted: Bool) {
         // AVFAudio calls the handler for our own setInputMuted calls too, and
         // for the initial state synchronization. Neither is a stem press.
+        let localMuted = mic.isMuted
+        let suppressed = Date() < ignoreStemEventsUntil
+        Log.app.info("Stem gesture event: muted=\(muted) local=\(localMuted) suppressed=\(suppressed)")
         guard Date() >= ignoreStemEventsUntil else { return }
         guard muted != mic.isMuted else { return }
         Log.app.info("Stem gesture: muted=\(muted)")
@@ -518,7 +531,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             """
             alert.addButton(withTitle: "Open System Settings")
             alert.addButton(withTitle: "Later")
-            NSApp.activate(ignoringOtherApps: true)
+            NSApp.activate()
             if alert.runModal() == .alertFirstButtonReturn {
                 self.openPrivacySettings()
             }
@@ -532,6 +545,17 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         NSWorkspace.shared.open(url)
     }
 
+    /// Arms the keeper stream unless microphone permission was denied —
+    /// without permission the stem gesture cannot be delivered anyway, and
+    /// retrying a doomed AUHAL start only churns the failure backoff.
+    private func startKeeper() {
+        if model.permission == .denied {
+            Log.app.info("Microphone permission denied; not arming the keeper stream")
+            return
+        }
+        callStream.start()
+    }
+
     // MARK: - Hotkey
 
     private func configureHotKey(_ enabled: Bool) {
@@ -540,8 +564,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         if !hotKey.register() {
+            // Keep the setting enabled: the combination may free up later
+            // (registration retries on wake and on combination change).
             model.lastError = "Hotkey \(settings.muteHotkey.displayString) is already in use"
-            settings.hotkeyEnabled = false
             refreshUI()
         }
     }
@@ -781,12 +806,18 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         let timer = Timer(timeInterval: interval, repeats: false) { [weak self] _ in
             self?.pollTick()
         }
+        timer.tolerance = min(0.5, interval * 0.1)
         RunLoop.main.add(timer, forMode: .common)
         pollTimer = timer
     }
 
     private func pollTick() {
         guard !terminating else { return }
+        // Coalesce: a re-entrant tick (HAL callback during the poll) is
+        // skipped and retried shortly instead of stacking duplicated work.
+        guard !pollInFlight else { schedulePoll(after: 1); return }
+        pollInFlight = true
+        defer { pollInFlight = false }
         refreshPermissionStatus()
         let before = pollSignature()
         mic.poll()
@@ -812,7 +843,13 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             Log.app.info("Woke from sleep; rebuilding audio listeners")
             self.watcher.restart()
             self.callStream.restart()
-            self.mic.reinstallMuteListener()
+            self.mic.reinstallListeners()
+            if self.settings.hotkeyEnabled, !self.hotKey.isRegistered {
+                self.configureHotKey(true)
+            }
+            if !self.settingsHotKey.isRegistered {
+                _ = self.settingsHotKey.register()
+            }
             self.mic.poll()
             self.discord.reconnectIfNeeded()
             self.refreshUI()

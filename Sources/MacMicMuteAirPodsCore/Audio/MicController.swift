@@ -16,6 +16,7 @@ public final class MicController {
     private let log = Log.audio
     private var savedVolumes: [AudioObjectPropertyElement: Float32] = [:]
     private var muteListener: AudioObjectPropertyListenerBlock?
+    private var deviceListener: AudioObjectPropertyListenerBlock?
     /// AirPods report the old mute value for a moment after a write. Ignore
     /// listener/poll echoes in that window, or the state flips back and forth.
     private var lastLocalChange: Date?
@@ -119,6 +120,15 @@ public final class MicController {
         installMuteListener()
     }
 
+    /// Wake recovery for both listeners: HAL can silently drop either one
+    /// across sleep, including the default-device-change listener.
+    public func reinstallListeners() {
+        removeDefaultDeviceListener()
+        installDefaultDeviceListener()
+        removeMuteListener()
+        installMuteListener()
+    }
+
     // MARK: - Volume fallback
 
     private func setVolumeFallback(muted: Bool) {
@@ -207,11 +217,24 @@ public final class MicController {
             mSelector: kAudioHardwarePropertyDefaultInputDevice,
             mScope: kAudioObjectPropertyScopeGlobal,
             mElement: kAudioObjectPropertyElementMain)
-        AudioObjectAddPropertyListenerBlock(
-            AudioObjectID(kAudioObjectSystemObject), &address, .main
-        ) { [weak self] _, _ in
+        let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
             self?.handleDefaultDeviceChange()
         }
+        if AudioObjectAddPropertyListenerBlock(
+            AudioObjectID(kAudioObjectSystemObject), &address, .main, block) == noErr {
+            deviceListener = block
+        }
+    }
+
+    private func removeDefaultDeviceListener() {
+        guard let block = deviceListener else { return }
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultInputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain)
+        AudioObjectRemovePropertyListenerBlock(
+            AudioObjectID(kAudioObjectSystemObject), &address, .main, block)
+        deviceListener = nil
     }
 
     private func handleDefaultDeviceChange() {

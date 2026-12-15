@@ -8,7 +8,7 @@ public final class SettingsWindowController {
 
     public func show(settings: AppSettings, model: AppModel, actions: SettingsActions) {
         if let window {
-            NSApp.activate(ignoringOtherApps: true)
+            NSApp.activate()
             window.makeKeyAndOrderFront(nil)
             return
         }
@@ -28,7 +28,7 @@ public final class SettingsWindowController {
         window.isReleasedWhenClosed = false
         window.center()
         window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
+        NSApp.activate()
         self.window = window
     }
 }

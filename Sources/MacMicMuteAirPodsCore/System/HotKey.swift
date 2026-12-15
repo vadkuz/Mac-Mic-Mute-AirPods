@@ -9,6 +9,8 @@ public final class HotKey {
     private var handlerRef: EventHandlerRef?
     private var registered = false
 
+    public var isRegistered: Bool { registered }
+
     private let signature: OSType = 0x4D43504C // 'MCPL'
     private let identifier: UInt32
     private let keyCode: UInt32

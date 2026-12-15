@@ -11,6 +11,8 @@ import CoreAudio
 /// main queue behind a generation counter (a stop() racing the build wins).
 public final class CallStream {
     public var onFailure: (() -> Void)?
+    /// Fired on the main queue once a built keeper is actually installed.
+    public var onStarted: (() -> Void)?
 
     private var keeper: InputStreamKeeper?
     private var lastDevice: AudioDeviceID = kAudioObjectUnknown
@@ -39,6 +41,7 @@ public final class CallStream {
                 if let newKeeper {
                     self.keeper = newKeeper
                     Log.audio.info("Input stream started")
+                    self.onStarted?()
                 } else {
                     Log.audio.error("Failed to start input stream on device \(device)")
                     self.onFailure?()
@@ -51,8 +54,11 @@ public final class CallStream {
         wantActive = false
         generation += 1
         starting = false
-        guard keeper != nil else { return }
+        guard let oldKeeper = keeper else { return }
         keeper = nil
+        // Teardown runs AudioUnitUninitialize/Dispose in deinit; keep it off
+        // the main thread (stop() is called from main-queue callbacks).
+        DispatchQueue.global(qos: .utility).async { _ = oldKeeper }
         Log.audio.info("Input stream stopped")
     }
 

@@ -78,6 +78,17 @@ public final class CrashGuard {
         }
     }
 
+    /// If launch-time recovery was deferred because no input device existed,
+    /// complete it once a device appears during this session.
+    public func retryRecovery(mic: MicController) {
+        guard active, let session = readSession(), !session.clean, session.muted,
+              mic.deviceID != kAudioObjectUnknown
+        else { return }
+        Log.app.warning("Input device appeared after launch; completing crash recovery unmute")
+        mic.setMuted(false)
+        writeSessionNow(muted: false)
+    }
+
     /// Unmute and remove the marker. Safe to call more than once.
     public func cleanExit(mic: MicController) {
         guard active else { return }

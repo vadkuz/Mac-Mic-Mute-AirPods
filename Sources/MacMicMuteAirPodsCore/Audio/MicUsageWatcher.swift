@@ -28,6 +28,9 @@ public final class MicUsageWatcher {
     private var pendingOff: DispatchWorkItem?
     private let offDelay: TimeInterval = 3
     private var started = false
+    private var lastSyncAt = Date.distantPast
+    private var lastIgnored: Set<String>?
+    private var processInfoCache: [pid_t: (bundleID: String, name: String?)] = [:]
 
     public init() {}
 
@@ -82,7 +85,11 @@ public final class MicUsageWatcher {
         let objects = Self.processObjects()
         let objectSet = Set(objects)
 
-        if !force, let cached = cachedObjects, cached == objectSet, pollsSinceSync < 15 {
+        // Ignore-list changes must apply immediately, not at the next
+        // periodic rebuild (which can be a minute away at the slowest poll).
+        let ignoreChanged = ignoredBundleIDsProvider() != lastIgnored
+        if !force, let cached = cachedObjects, cached == objectSet, !ignoreChanged,
+           Date().timeIntervalSince(lastSyncAt) < 30 {
             // Same process set as last time: per-process listeners still
             // track changes. Skip the full re-scan (and its IPC) until the
             // periodic forced rebuild below, which also resurrects any
@@ -92,12 +99,14 @@ public final class MicUsageWatcher {
         let rebuildAll = force || cachedObjects == objectSet
         cachedObjects = objectSet
         pollsSinceSync = 0
+        lastSyncAt = Date()
         if rebuildAll {
             for (object, block) in processListeners {
                 var address = Self.globalAddress(kAudioProcessPropertyIsRunningInput)
                 AudioObjectRemovePropertyListenerBlock(object, &address, .main, block)
             }
             processListeners.removeAll()
+            processInfoCache.removeAll()
         }
 
         for gone in Set(processListeners.keys).subtracting(objects) {
@@ -120,6 +129,7 @@ public final class MicUsageWatcher {
 
     private func recompute() {
         let ignored = ignoredBundleIDsProvider()
+        lastIgnored = ignored
         let ownPID = getpid()
         var users: [MicUser] = []
         var seen = Set<String>()
@@ -128,9 +138,17 @@ public final class MicUsageWatcher {
             guard Self.uint32(of: object, kAudioProcessPropertyIsRunningInput) == 1 else { continue }
             let pid = Self.pid(of: object)
             guard pid != ownPID else { continue }
-            let bundleID = Self.bundleID(of: object) ?? ""
-            let name = NSRunningApplication(processIdentifier: pid)?.localizedName
-                ?? (bundleID.isEmpty ? "pid \(pid)" : bundleID)
+            let bundleID: String
+            let resolvedName: String?
+            if let info = processInfoCache[pid] {
+                bundleID = info.bundleID
+                resolvedName = info.name
+            } else {
+                bundleID = Self.bundleID(of: object) ?? ""
+                resolvedName = NSRunningApplication(processIdentifier: pid)?.localizedName
+                processInfoCache[pid] = (bundleID, resolvedName)
+            }
+            let name = resolvedName ?? (bundleID.isEmpty ? "pid \(pid)" : bundleID)
             // Unbundled CLI processes have no bundle ID to ignore by;
             // matching the displayed name covers them as well.
             guard !ignored.contains(bundleID), !ignored.contains(name) else { continue }

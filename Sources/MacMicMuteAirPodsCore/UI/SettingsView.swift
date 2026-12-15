@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 public struct SettingsActions {
@@ -83,6 +84,17 @@ public struct SettingsView: View {
         .onDisappear { ui.recorder.stop() }
     }
 
+    private func announce(_ message: String) {
+        let element: AnyObject = (NSApp.mainWindow as AnyObject?) ?? NSApp
+        NSAccessibility.post(
+            element: element,
+            notification: .announcementRequested,
+            userInfo: [
+                .announcement: message,
+                .priority: NSAccessibilityPriorityLevel.high.rawValue
+            ])
+    }
+
     private func toggleRecording(_ target: RecordingTarget) {
         if ui.recordingTarget == target {
             ui.recorder.cancel()
@@ -90,13 +102,15 @@ public struct SettingsView: View {
         }
         ui.recordingTarget = target
         ui.hotkeyMessage = nil
+        announce("Recording \(target == .mute ? "mute" : "Settings") hotkey. Press a combination, or Escape to cancel.")
         ui.recorder.start { outcome in
             ui.recordingTarget = nil
             switch outcome {
             case .cancelled:
-                break
+                announce("Hotkey recording cancelled.")
             case .invalid(let message):
                 ui.hotkeyMessage = message
+                announce(message)
             case .captured(let combination):
                 applyRecorded(combination, to: target)
             }
@@ -119,6 +133,9 @@ public struct SettingsView: View {
                 settings.settingsHotkey = combination
                 ui.hotkeyMessage = "Settings hotkey set to \(combination.displayString)."
             }
+        }
+        if let message = ui.hotkeyMessage {
+            announce(message)
         }
     }
 
@@ -167,6 +184,8 @@ public struct SettingsView: View {
                             set: { newValue in
                                 if LoginItem.setEnabled(newValue) {
                                     settings.launchAtLogin = newValue
+                                } else {
+                                    model.lastError = "Couldn't change the Start at Login setting"
                                 }
                             }
                         ))
@@ -281,6 +300,8 @@ public struct SettingsView: View {
             Text(value)
                 .foregroundStyle(good ? Color.primary : Color.red)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title): \(value)")
     }
 
     // MARK: - Ignored apps
