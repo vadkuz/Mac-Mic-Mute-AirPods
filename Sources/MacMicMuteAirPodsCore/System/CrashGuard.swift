@@ -24,6 +24,10 @@ public final class CrashGuard {
     private var signalSources: [DispatchSourceSignal] = []
     private var active = false
     private var lastMuted: Bool?
+    /// True only when launch-time recovery was deferred for lack of a
+    /// device. The live session marker also reads clean=false/muted=true,
+    /// so recovery must key off this flag, never the marker alone.
+    private var deferredRecovery = false
     private var lockFD: Int32 = -1
 
     public init() {
@@ -64,6 +68,7 @@ public final class CrashGuard {
         }
         lastMuted = mic.isMuted
         active = true
+        deferredRecovery = !recovered
         if recovered {
             writeSessionNow(muted: mic.isMuted)
         }
@@ -81,18 +86,20 @@ public final class CrashGuard {
     /// If launch-time recovery was deferred because no input device existed,
     /// complete it once a device appears during this session.
     public func retryRecovery(mic: MicController) {
-        guard active, let session = readSession(), !session.clean, session.muted,
-              mic.deviceID != kAudioObjectUnknown
-        else { return }
+        guard active, deferredRecovery, mic.deviceID != kAudioObjectUnknown else { return }
+        deferredRecovery = false
         Log.app.warning("Input device appeared after launch; completing crash recovery unmute")
         mic.setMuted(false)
-        writeSessionNow(muted: false)
+        ioQueue.async { [weak self] in
+            self?.writeSessionNow(muted: false)
+        }
     }
 
     /// Unmute and remove the marker. Safe to call more than once.
     public func cleanExit(mic: MicController) {
         guard active else { return }
         active = false
+        deferredRecovery = false
         if mic.isMuted {
             mic.setMuted(false)
         }

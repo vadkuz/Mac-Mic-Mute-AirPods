@@ -28,6 +28,13 @@ public final class HotkeyRecorder {
                 finish(.cancelled)
                 return nil
             }
+            // VoiceOver commands are Ctrl+Option+key: never capture or
+            // consume them, or VoiceOver users cannot navigate out of
+            // recording mode.
+            let flags = event.modifierFlags
+            if flags.contains(.control), flags.contains(.option), !flags.contains(.command) {
+                return event
+            }
             switch HotkeyCombination.capture(keyCode: event.keyCode, modifierFlags: event.modifierFlags) {
             case .success(let combination):
                 finish(.captured(combination))

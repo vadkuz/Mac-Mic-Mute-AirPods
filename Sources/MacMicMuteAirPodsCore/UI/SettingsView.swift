@@ -219,6 +219,7 @@ public struct SettingsView: View {
                 HStack {
                     Button(model.isMuted ? "Unmute Now" : "Mute Now") {
                         actions.onToggleMute()
+                        announce(model.isMuted ? "Microphone muted." : "Microphone unmuted.")
                     }
                     Spacer()
                     Text("Keyboard: \(settings.muteHotkey.displayString) toggles from anywhere.")
@@ -235,9 +236,11 @@ public struct SettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Button {
                     if model.permission == .denied {
+                        announce("Opening Microphone settings.")
                         actions.onOpenPrivacy()
                     } else {
                         actions.onToggleMute()
+                        announce(model.isMuted ? "Microphone muted." : "Microphone unmuted.")
                     }
                 } label: {
                     HStack(spacing: 10) {
@@ -259,8 +262,8 @@ public struct SettingsView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(model.permission == .denied
-                    ? "\(model.statusTitle). Activate to open Microphone settings."
-                    : "\(model.statusTitle). Activate to toggle the microphone.")
+                    ? "\(model.statusTitle), \(model.deviceName ?? "No input device"). Activate to open Microphone settings."
+                    : "\(model.statusTitle), \(model.deviceName ?? "No input device"). Activate to toggle the microphone.")
                 .accessibilityHint(model.permission == .denied
                     ? "Opens System Settings, Privacy and Security, Microphone."
                     : "Keyboard shortcut \(settings.muteHotkey.spokenDescription) also toggles.")

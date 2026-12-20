@@ -36,8 +36,21 @@ public final class CallStream {
             let newKeeper = InputStreamKeeper(device: device)
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
+                guard gen == self.generation else {
+                    // Superseded by a newer stop/start: a stale completion
+                    // must not clear the newer build's `starting` flag (that
+                    // would let a third build start concurrently), and the
+                    // discarded unit is released off the main thread.
+                    let discarded = newKeeper
+                    DispatchQueue.global(qos: .utility).async { _ = discarded }
+                    return
+                }
                 self.starting = false
-                guard gen == self.generation, self.wantActive else { return }
+                guard self.wantActive else {
+                    let discarded = newKeeper
+                    DispatchQueue.global(qos: .utility).async { _ = discarded }
+                    return
+                }
                 if let newKeeper {
                     self.keeper = newKeeper
                     Log.audio.info("Input stream started")
