@@ -10,7 +10,7 @@ Discord status: Discord does not grant RPC scopes to public applications, so the
 
 ## Links
 
-- [Download Mac-Mic-Mute-AirPods 1.2.4 (DMG, Apple Silicon)](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.2.4/Mac-Mic-Mute-AirPods-1.2.4.dmg): latest release installer, 1.9 MB, SHA-256 b24a2c3cd738ee8111c10f2f861fd3b8defcabe223f59b547d4ab82e5e289787
+- [Download Mac-Mic-Mute-AirPods 1.2.5 (DMG, Apple Silicon)](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases/download/v1.2.5/Mac-Mic-Mute-AirPods-1.2.5.dmg): latest release installer, 1.9 MB, SHA-256 be92ef213605d3c9edc07536651bafb05a520d84e53c59acc57f070cbd473bbf
 - [GitHub repository](https://github.com/vadkuz/Mac-Mic-Mute-AirPods): source code (Swift, SwiftPM, no external dependencies)
 - [Releases](https://github.com/vadkuz/Mac-Mic-Mute-AirPods/releases): all versions with DMG downloads and checksums
 - [Full README text (machine-readable)](https://mac-mic-mute-airpods.vercel.app/llms-full.txt): complete documentation in one file
@@ -33,7 +33,7 @@ Discord status: Discord does not grant RPC scopes to public applications, so the
 
 - Platform: macOS 14 or newer, Apple Silicon only (arm64)
 - Price: free; license: MIT
-- Current version: 1.2.4
+- Current version: 1.2.5
 - Input devices: AirPods (3rd gen or later), AirPods Pro (all gens), AirPods Max (all gens) for the gesture; any input device for menu/hotkey muting
 - Discord: optional; uses local RPC socket, OAuth2+PKCE, scopes rpc, rpc.voice.read, rpc.voice.write, identify
 - Privacy: no audio recording/storage/transmission, no telemetry, no accounts; OAuth tokens in a local 0600 file
