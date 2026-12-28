@@ -217,9 +217,10 @@ public struct SettingsView: View {
                 }
 
                 HStack {
+                    // No local announcement: the AppDelegate observer on
+                    // $micState speaks every change exactly once.
                     Button(model.isMuted ? "Unmute Now" : "Mute Now") {
                         actions.onToggleMute()
-                        announce(model.isMuted ? "Microphone muted." : "Microphone unmuted.")
                     }
                     Spacer()
                     Text("Keyboard: \(settings.muteHotkey.displayString) toggles from anywhere.")
@@ -239,8 +240,14 @@ public struct SettingsView: View {
                         announce("Opening Microphone settings.")
                         actions.onOpenPrivacy()
                     } else {
+                        let wasMuted = model.isMuted
                         actions.onToggleMute()
-                        announce(model.isMuted ? "Microphone muted." : "Microphone unmuted.")
+                        // Only announce a real change; a no-op toggle (e.g.
+                        // device unavailable) must stay silent here — the
+                        // central $micState observer already fired otherwise.
+                        if wasMuted != model.isMuted {
+                            announce(model.isMuted ? "Microphone muted." : "Microphone unmuted.")
+                        }
                     }
                 } label: {
                     HStack(spacing: 10) {

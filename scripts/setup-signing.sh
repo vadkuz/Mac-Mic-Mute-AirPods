@@ -40,7 +40,9 @@ if security find-identity -p codesigning "$KEYCHAIN" 2>/dev/null | grep -q "$IDE
 fi
 
 if [[ -z "$PASS" ]]; then
-  PASS="$(openssl rand -hex 24)"
+  # LibreSSL's `openssl rand` has no -hex flag; fall back to hex-encoding
+  # random bytes with od. Same output shape either way (48 hex chars).
+  PASS="$(openssl rand -hex 24 2>/dev/null || od -An -tx1 -N24 /dev/urandom | tr -d ' \n')"
   store_pass
   echo "Generated a new signing keychain password (stored in $PASS_FILE, mode 0600)"
 fi
